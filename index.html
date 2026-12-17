@@ -1,323 +1,3 @@
-
-Gemini
-Nuova chat
-Raccolta
-Pianificato
-Personalizza
-
-Video
-Nuovo notebook
-Rimozione Sconto Offerta
-Calcolo prezzo scontato
-Completamento Codice HTML
-Aggiornare Link Apps Script
-Analisi codice Apps Script
-Gestione Factoring Cash Flow
-Analisi Cluster Clienti e Report Fornitori da File Excel Certamente! Ho analizzato la struttura del file (`Cartel1.xlsx`, in
-Analisi statistiche vendite
-Codice GitHub Riordino
-Articoli Riordinati DDT
-Aggiornamento script Excel
-Script Cash Flow Dafra
-Stampa remota Starlink
-Analisi Consumi Articoli
-Analisi script import movimentazione
-Analisi Documenti Contabili/Gestionali - Dafra Green Solutions S.R.L. ### 1. Ispezione del file e legg
-Sviluppo Web App Gestionale
-Web App Riordino
-Gestione Riordino Fornitori
-Calcolo Margine Profitto
-Progetto Riordino Drive
-Analisi Fabbisogno Magazzino
-Sviluppo ERP Magazzino
-Analysis of Consumption: September, October, and November (24 Days) To perform a rigorous and meaningful analysis, let's first inspect the structure of
-Risoluzione Login GitHub
-Risoluzione crash login
-Analisi e correzione di index Tonyus
-"Sto sviluppando un portale catalogo B2B in un singolo file index.html (pubblicato su GitHub Pages)
-Unificazione Codici Catalogo
-Correzione perdite dati su Netlify e aggiornamento configuratore offerte (Filtri stampa separati e sintesi ST max 3 righe per
-Optimization of Extraction Engine and PDF Management for B2B Sales Catalog ### Description of Changes I have significantly refined the **Technical Sheet (ST) extraction engine
-Confrontare PDF in Gmail
-
-Attività
-Roma, Italia
-Dal tuo indirizzo IP
-Conversazione con Gemini
-nella stampa di un'offerta fatta servendomi di questo script mi compare una riga con lo sconto.... io nella stampa non lo voglio, puoi dirmi perchè?
-
-
-Compare la riga "Sconto Complessivo" nella stampa dell'offerta perché è codificata in modo fisso all'interno della funzione printQuoteRecord(record) (senza un'opzione o spunta per nasconderla).   
-index.txt
-
-Dove viene generata nel codice
-Nella funzione printQuoteRecord(record), il box riepilogativo dei totali in basso a destra costruisce tre righe in HTML:
-
-Totale Listino: (record.totalList)
-
-Sconto Complessivo: (- ${formatCurrency(saved)} (${totalDiscountPct}%))
-
-TOTALE NETTO: (record.totalNet)
-
-
-index.txt
-Poiché non c'è alcuna condizione if o impostazione legata a quello sconto in stampa, quella riga viene stampata sempre, anche quando lo sconto è 0 (- € 0,00 (0%)).   
-index.txt
-
-Come rimuoverla dalla stampa
-In printQuoteRecord(record), ti basta eliminare (o commentare) la riga relativa a "Sconto Complessivo:" all'interno del contenitore dei totali:   
-index.txt
-
-HTML
-<div class="w-64 bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5 text-xs shrink-0">
-  <div class="flex justify-between text-slate-600"><span>Totale Listino:</span><span>${formatCurrency(record.totalList)}</span></div>
-  <!-- Rimuovi questa riga per non mostrare mai lo sconto in stampa: -->
-  <!-- <div class="flex justify-between text-emerald-700"><span>Sconto Complessivo:</span><span>- ${formatCurrency(saved)} (${totalDiscountPct}%)</span></div> -->
-  <div class="flex justify-between text-sm font-extrabold text-slate-900 pt-1.5 border-t border-slate-300"><span>TOTALE NETTO:</span><span class="text-indigo-700">${formatCurrency(record.totalNet)}</span></div>
-</div>
-(Opzione alternativa: se vuoi mostrarla solo quando c'è effettivamente uno sconto maggiore di zero, puoi avvolgere quella riga in ${saved > 0 ? \...` : ''}direttamente nel template string diprintQuoteRecord`.)   
-index.txt
-
-Vuoi che mostri anche lo sconto solo quando è maggiore di zero o che nasconda completamente anche il "Totale Listino" quando non ci sono sconti?
-
-non voglio riferimenti a sconti, io uso questo file per fare quotazioni e non voglio fare vedere gli sconti, voglio semplicemente che mi sommi le voci per come li mette chi sta facendo l'offerta
-
-Chiarissimo: vuoi fare quotazioni dirette dove l'agente imposta i prezzi che vuole e in stampa deve apparire solo la somma delle voci (TOTALE OFFERTA / TOTALE NETTO), senza alcun riferimento a sconti o listini.
-
-Cosa succede ora in stampa e nel riepilogo
-Attualmente, nella funzione printQuoteRecord(record) il box dei totali mostra:
-
-Totale Listino
-
-Sconto Complessivo (con valore e percentuale)
-
-TOTALE NETTO
-
-
-index.txt
-Per mostrare solo la somma delle voci così come inserite dall'agente (senza accenni a sconti o listini), ti basta sostituire quel box in printQuoteRecord(record) con il solo totale calcolato sulle righe (record.totalNet, che è già sum(offeredPrice * qty)):
-
-HTML
-<div class="w-64 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs shrink-0">
-  <div class="flex justify-between text-sm font-extrabold text-slate-900">
-    <span>TOTALE OFFERTA:</span>
-    <span class="text-indigo-700">${formatCurrency(record.totalNet)}</span>
-  </div>
-</div>
-Controllo rapido sul resto del file
-Calcolo del totale: record.totalNet somma già item.offeredPrice * item.qty per ogni articolo presente nell'offerta, quindi rispecchia esattamente i prezzi inseriti da chi fa la quotazione.
-
-Altri riferimenti a sconti: se vuoi eliminare del tutto l'idea di sconto anche mentre compili l'offerta a schermo, puoi rimuovere anche il campo Sc% in testata (global-discount-input), la colonna percentuale nella singola riga dell'offerta e la voce Sc: nel riepilogo in basso a destra.
-
-
-index.txt
-Vuoi che ti mostri anche come togliere i campi/colonne legati allo sconto nella schermata di compilazione dell'offerta prima della stampa?
-
-no, l'agente deve poter continuare a gestire gli sconti in fase di emissione, ma non voglio sulla stampa da inviare al cliente nessun riferimento allo sconto sia se applicato sia se no.
-
-Perfetto, ora il quadro è chiarissimo: in fase di compilazione/emissione l'agente mantiene tutte le funzioni di sconto (Sc% globale, sconto % per riga, modifica prezzo offerto e riepilogo interno), mentre nella stampa per il cliente (printQuoteRecord(record)) non deve apparire mai alcun riferimento allo sconto né al listino, sia che ci sia uno sconto applicato sia che non ci sia.   
-index.txt
-
-Cosa modificare nella stampa (printQuoteRecord)
-In printQuoteRecord(record), il box di destra accanto alle note attualmente mostra Totale Listino, Sconto Complessivo e TOTALE NETTO. Sostituiscilo con questo blocco, che stampa esclusivamente il totale finale (che continua a essere calcolato da record.totalNet, comprensivo degli eventuali sconti applicati dall'agente):   
-index.txt
-
-HTML
-<div class="w-64 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs shrink-0">
-  <div class="flex justify-between text-sm font-extrabold text-slate-900">
-    <span>TOTALE:</span>
-    <span class="text-indigo-700">${formatCurrency(record.totalNet)}</span>
-  </div>
-</div>
-Cosa resta invariato per l'agente
-Il campo Sc% in alto a destra e il tasto OK (applyGlobalDiscount()) continuano a funzionare come prima.
-
-La casella dello sconto % e il prezzo unitario offerto su ogni singolo articolo nella lista dell'offerta restano attivi.
-
-Il box di riepilogo a schermo nell'interfaccia dell'agente continua a mostrare Listino, Sc: e Netto.
-
-Il calcolo di record.totalNet in buildQuoteRecord() continua a sommare item.offeredPrice * item.qty, quindi il totale stampato rispecchia esattamente quanto concordato/scontato dall'agente.
-
-
-index.txt
-(Nota: in printQuoteRecord c'è anche una variabile const itemDiscount = ... calcolata sopra le righe della tabella: attualmente non viene stampata, ma se in futuro volessi ritoccare le colonne della tabella fai attenzione a non includerla nel markup stampato.)   
-index.txt
-
-Vuoi che controlli se ci sono altre voci o etichette in stampa (ad esempio nella tabella articoli o nelle note) che possano far intuire uno sconto?
-
-parli della funzione che inizia in riga 2080 e devo commentare questa linea? const totalDiscountPct = record.totalList > 0 ? ((saved / record.totalList) * 100).toFixed(1) : 0;
-
-Sì, mi riferisco proprio alla funzione printQuoteRecord(record) (dove viene impostato il riquadro dei totali verso la fine della funzione).   
-index.txt
-
-Riguardo a quella riga:
-
-JavaScript
-const totalDiscountPct = record.totalList > 0 ? ((saved / record.totalList) * 100).toFixed(1) : 0;
-Non è obbligatorio commentarla perché calcola solo una variabile locale dentro printQuoteRecord(record) e non altera il totale record.totalNet.
-
-Puoi commentarla tranquillamente se la rimuovi dal codice HTML stampato, così eviti calcoli inutili e non lasci riferimenti alla percentuale di sconto neppure nel codice di stampa (fai solo attenzione a commentare insieme anche const saved = record.totalList - record.totalNet; se non ti serve più lì dentro).
-
-
-index.txt
-Il punto fondamentale per non far comparire nulla sul foglio stampato è togliere la riga Sconto Complessivo: (e Totale Listino:) dall'HTML generato da printQuoteRecord(record), lasciando solo il totale finale record.totalNet.   
-index.txt
-
-Se preferisci che ti mostri esattamente le poche righe finali di printQuoteRecord(record) già sistemate così puoi incollarle senza dubbi, dimmelo pure!
-
-si giramele
-
-Ecco la parte finale di printQuoteRecord(record) già sistemata per mostrare al cliente solo il totale finale (record.totalNet), senza riferimenti a listino o sconti, mentre l'agente continua a gestirli liberamente prima della stampa:   
-index.txt
-
-JavaScript
- function printQuoteRecord(record) {
- const comp = record.companySnapshot || companyInfo;
-
- const rowsHtml = record.items.map(item => {
- const fresh = catalog.find(c => c.sku === item.sku) || item;
- const imgAsset = resolveProductAsset(fresh, 'image');
- const stUrl = resolvePublicDocUrl(fresh, 'st');
- const ssUrl = resolvePublicDocUrl(fresh, 'sds');
- const parsedSt = stTextCache[fresh.sku] || { description: '' };
- const stDesc = item.stDescription || fresh.techDesc || parsedSt.description || '';
- const certs = getProductCertifications(fresh, parsedSt);
- const qrBlock = record.includeDetails ? buildDualQrAndLinksBlock(stUrl, ssUrl, false) : '';
-
- return `
- <tr class="border-b border-slate-200 print-row">
- ${record.includeImages ? `
- <td class="py-2 px-1.5 w-20 align-top">
- <div class="w-16 h-16 rounded-lg border border-slate-200 bg-white flex items-center justify-center p-0.5 overflow-hidden">
- ${imgAsset.url ? `<img src="${imgAsset.url}" class="max-h-full max-w-full object-contain" />` : `<span class="text-[8px] font-mono text-slate-400">${escapeHtml(fresh.alias || fresh.sku)}</span>`}
- </div>
- </td>` : ''}
- <td class="py-2 px-1.5 align-top">
- <div class="font-mono text-[10px] font-bold text-indigo-700">
- ${escapeHtml(fresh.sku)}
- ${fresh.alias ? `<span class="text-slate-500 font-normal ml-1">(${escapeHtml(fresh.alias)})</span>` : ''}
- </div>
- <div class="font-bold text-slate-900 text-xs">${escapeHtml(fresh.name)}</div>
- ${(certs.isEcolabel || certs.isPmc) ? `
- <div class="mt-0.5 flex flex-wrap gap-1">
- ${certs.isEcolabel ? `<span class="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 text-[8px] font-bold">ECOLABEL</span>` : ''}
- ${certs.isPmc ? `<span class="px-1.5 py-0.2 rounded bg-rose-100 text-rose-800 text-[8px] font-bold">PMC</span>` : ''}
- </div>
- ` : ''}
- ${record.includeDetails && stDesc ? `<div class="text-[10px] text-slate-600 mt-1 leading-snug">${escapeHtml(stDesc)}</div>` : ''}
- </td>
- <td class="py-2 px-1.5 text-center font-semibold text-xs align-top">${item.qty} ${escapeHtml(fresh.unit || 'PZ')}</td>
- <td class="py-2 px-1.5 text-right font-bold text-slate-900 text-xs align-top">${formatCurrency(item.offeredPrice)}</td>
- <td class="py-2 px-1.5 text-right font-extrabold text-indigo-700 text-xs align-top">${formatCurrency(item.offeredPrice * item.qty)}</td>
- ${record.includeDetails ? `<td class="py-2 px-1 text-center align-top">${qrBlock}</td>` : ''}
- </tr>
- `;
- }).join('');
-
- const printArea = document.getElementById('print-area');
- printArea.innerHTML = `
- <div class="max-w-4xl mx-auto p-6 bg-white text-slate-900">
- <div class="flex justify-between items-start border-b-2 border-slate-900 pb-4 mb-5">
- <div class="flex items-center gap-3.5">
- ${comp.logo ? `<div class="h-14 w-32 flex items-center"><img src="${comp.logo}" class="max-h-full max-w-full object-contain" /></div>` : ''}
- <div>
- <h1 class="text-lg font-extrabold text-slate-900">${escapeHtml(comp.name)}</h1>
- ${comp.tagline ? `<p class="text-[11px] font-medium text-indigo-600">${escapeHtml(comp.tagline)}</p>` : ''}
- <p class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(comp.address)} • ${escapeHtml(comp.vat)}</p>
- <p class="text-[10px] text-slate-500">${escapeHtml(comp.contact)}</p>
- </div>
- </div>
- <div class="text-right">
- <div class="inline-block bg-indigo-600 text-white text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full mb-1">Offerta Commerciale</div>
- <div class="text-base font-extrabold">${escapeHtml(record.id)}</div>
- <div class="text-[11px] text-slate-500">Data: ${escapeHtml(record.date)}</div>
- ${record.validUntil ? `<div class="text-[11px] text-slate-500">Validità: ${new Date(record.validUntil).toLocaleDateString('it-IT')}</div>` : ''}
- </div>
- </div>
-
- <div class="grid grid-cols-2 gap-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-5 text-xs">
- <div>
- <div class="text-[10px] uppercase font-bold text-slate-400">Spett.le Cliente</div>
- <div class="font-bold text-sm text-slate-900">${escapeHtml(record.client)}</div>
- ${record.clientAddress ? `<div class="text-[11px] text-slate-600">${escapeHtml(record.clientAddress)}</div>` : ''}
- ${record.clientVat ? `<div class="text-[11px] text-slate-600">P.IVA / C.F.: ${escapeHtml(record.clientVat)}</div>` : ''}
- ${record.clientContact ? `<div class="text-[11px] text-slate-600">Alla c.a. di: <strong>${escapeHtml(record.clientContact)}</strong></div>` : ''}
- ${record.clientEmail ? `<div class="text-[11px] text-slate-600">${escapeHtml(record.clientEmail)}</div>` : ''}
- </div>
- 
- <div class="text-right">
- <div class="text-[10px] uppercase font-bold text-slate-400">Agente di Riferimento</div>
- <div class="font-semibold text-slate-800">${escapeHtml(record.agent)}</div>
- </div>
- </div>
-
- <table class="w-full text-left border-collapse mb-5">
- <thead>
- <tr class="bg-slate-900 text-white text-[10px] uppercase tracking-wider">
- ${record.includeImages ? `<th class="py-2 px-1.5 rounded-tl-lg">Foto</th>` : ''}
- <th class="py-2 px-1.5 ${!record.includeImages ? 'rounded-tl-lg' : ''}">Articolo</th>
- <th class="py-2 px-1.5 text-center">Q.tà</th>
- <th class="py-2 px-1.5 text-right">Prezzo Un.</th>
- <th class="py-2 px-1.5 text-right ${!record.includeDetails ? 'rounded-tr-lg' : ''}">Totale</th>
- ${record.includeDetails ? `<th class="py-2 px-1 text-center rounded-tr-lg">QR & Link ST/SS</th>` : ''}
- </tr>
- </thead>
- <tbody>${rowsHtml}</tbody>
- </table>
-
- <div class="flex justify-between items-start gap-6">
- <div class="flex-1 text-xs space-y-2">
-${record.freeShippingTerms ? `<div class="px-3 py-2 bg-indigo-50/70 rounded-xl border border-indigo-200 text-indigo-950 font-semibold"><i class="fa-solid fa-truck text-indigo-600 mr-1.5"></i>${escapeHtml(record.freeShippingTerms)}</div>` : ''}
-${record.notes ? `<div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><div class="font-bold text-slate-700 mb-1">Note e Condizioni:</div><p class="text-slate-600 whitespace-pre-line">${escapeHtml(record.notes)}</p></div>` : ''}
-<p class="text-[10px] text-slate-400">Prezzi IVA esclusa. Inquadra i QR Code ST/SS o clicca sui tasti blu/arancio nel PDF per scaricare Schede Tecniche e di Sicurezza.</p>
- </div>
- <div class="w-64 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs shrink-0">
- <div class="flex justify-between text-sm font-extrabold text-slate-900"><span>TOTALE:</span><span class="text-indigo-700">${formatCurrency(record.totalNet)}</span></div>
- </div>
- </div>
- </div>
- `;
-
- printArea.classList.remove('hidden');
- setTimeout(() => { window.print(); printArea.classList.add('hidden'); }, 350);
- }
-```[cite: 1]
-
-Ho rinominato anche l'intestazione della colonna prezzo unitario nella tabella di stampa da `Netto Un.` a `Prezzo Un.`, così suona naturale anche quando lo sconto è a zero[cite: 1]. Se ti va bene così, non serve toccare altro!
-l'index che mi alleghi è quello corretto per intero?
-
-Nel messaggio precedente non ti ho allegato alcun file index completo: ho solo incollato la funzione printQuoteRecord(record) già aggiornata (mentre l'unico file index.txt presente in questa conversazione è quello che hai caricato tu all'inizio, con ancora la riga dello sconto in stampa).   
-index.txt
-
-Se vuoi, posso riscriverti l'intero file index.html completo, già pronto da salvare e sostituire al tuo. Vuoi che te lo generi per intero?   
-index.txt
-
-si
-
-Your HTML file is ready
-
-Icona HTML
-index
- HTML 
-Ecco il file index.html completo e aggiornato, pronto per sostituire il tuo attuale.   
-index.txt
-
-Riepilogo della modifica inclusa
-Stampa offerta (printQuoteRecord): rimossi i riferimenti a Totale Listino e Sconto Complessivo, lasciando unicamente il totale finale calcolato (record.totalNet) e l'intestazione Prezzo Un..
-
-Gestione sconti per l'agente: mantenuti attivi in fase di compilazione/emissione (sconto globale Sc%, sconto % per riga, prezzo unitario offerto e riepilogo a schermo nell'interfaccia dell'agente).
-
-
-index.txt
-
-
-
-
-
-
-Le tue chat con Green Clean Italia non vengono utilizzate per migliorare i nostri modelli. Gemini è un'AI e può fare errori, anche in merito a persone. La tua privacy e GeminiSi apre in una nuova finestra
-
-Analisi in corso…
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -612,14 +292,14 @@ Analisi in corso…
  </div>
  </div>
 
- <div class="grid grid-cols-12 gap-1.5 items-center">
- <select onchange="if(this.value) document.getElementById('quote-free-shipping').value = this.value" class="col-span-5 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] font-semibold text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
- <option value="Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)">Consegna: Standard</option>
- <option value="Consegna gratuita per ordini superiori a € 50 (Roma)">Consegna: Roma (€ 50)</option>
- <option value="Consegna gratuita per ordini superiori a € 300 (Fuori Roma)">Consegna: Fuori Roma (€ 300)</option>
- </select>
- <input type="text" id="quote-free-shipping" value="Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)" placeholder="Condizioni minimo consegna gratuita..." class="col-span-7 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
- </div>
+  <div class="grid grid-cols-12 gap-1.5 items-center">
+  <select onchange="if(this.value) document.getElementById('quote-free-shipping').value = this.value" class="col-span-5 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] font-semibold text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+    <option value="Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)">Consegna: Standard</option>
+    <option value="Consegna gratuita per ordini superiori a € 50 (Roma)">Consegna: Roma (€ 50)</option>
+    <option value="Consegna gratuita per ordini superiori a € 300 (Fuori Roma)">Consegna: Fuori Roma (€ 300)</option>
+  </select>
+  <input type="text" id="quote-free-shipping" value="Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)" placeholder="Condizioni minimo consegna gratuita..." class="col-span-7 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+</div>
 
  <!-- TASTI DI STAMPA & CONDIVISIONE SEMPRE VISIBILI ANCHE SU 1366x768 -->
  <div class="grid grid-cols-12 gap-1.5">
@@ -799,7 +479,7 @@ function doPost(e) {
  <input type="text" id="set-company-address" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm" />
  </div>
  <div class="admin-only-tonyus hidden sm:col-span-2 bg-blue-50/70 p-4 rounded-xl border border-blue-200 space-y-1.5">
- <label class="block text-xs font-bold text-blue-90">URL Base Pubblico Schede ST / SS (opzionale, solo se non usi i link singoli Drive)</label>
+ <label class="block text-xs font-bold text-blue-900">URL Base Pubblico Schede ST / SS (opzionale, solo se non usi i link singoli Drive)</label>
  <input type="url" id="set-docs-base-url" placeholder="Es. https://www.tuosito.it/schede/" class="w-full px-3.5 py-2 bg-white border border-blue-200 rounded-xl text-xs" />
  </div>
  </div>
@@ -1612,8 +1292,8 @@ function doPost(e) {
  prod.techDesc || '',
  parsedSt ? parsedSt.description : ''
  ].join(' ');
- const isEcolabel = (parsedSt && parsedSt.isEcolabel) || / (eu\s*)?ecolabel /i.test(haystack);
- const isPmc = (parsedSt && parsedSt.isPmc) || / p\.?\s*m\.?\s*c\.? |presidio\s+medico[-\s]+chirurgico|aut\.?\s*min/i.test(haystack);
+ const isEcolabel = (parsedSt && parsedSt.isEcolabel) || /\b(eu\s*)?ecolabel\b/i.test(haystack);
+ const isPmc = (parsedSt && parsedSt.isPmc) || /\bp\.?\s*m\.?\s*c\.?\b|presidio\s+medico[-\s]+chirurgico|aut\.?\s*min/i.test(haystack);
  return { isEcolabel, isPmc };
  }
 
@@ -1627,8 +1307,8 @@ function doPost(e) {
 
  function parseTechnicalSheetData(pagesData, fullText, prod) {
  const combined = [fullText, prod ? prod.name : '', prod ? prod.subCategory : ''].join(' ');
- const isEcolabel = / (eu\s*)?ecolabel /i.test(combined);
- const isPmc = / p\.?\s*m\.?\s*c\.? |presidio\s+medico[-\s]+chirurgico|aut\.?\s*min/i.test(combined);
+ const isEcolabel = /\b(eu\s*)?ecolabel\b/i.test(combined);
+ const isPmc = /\bp\.?\s*m\.?\s*c\.?\b|presidio\s+medico[-\s]+chirurgico|aut\.?\s*min/i.test(combined);
  let lines = pagesData.flatMap(p => p.lines || []);
  const cleanLines = lines
  .map(l => l.replace(/^[■▪•●◆►▸\-–—*]+\s*/g, '').replace(/\s+/g, ' ').trim())
@@ -1775,7 +1455,7 @@ function doPost(e) {
  const icon = FAMILY_ICONS[fam] || 'fa-layer-group';
 
  return `
- <button onclick="selectFamilyCard('${fam.replace(/'/g, "\'")}')" class="group text-left rounded-xl border p-2 transition flex flex-col justify-between bg-gradient-to-br ${grad} ${isSelected ? 'ring-2 ring-indigo-600 shadow-md' : 'hover:shadow-sm'}">
+ <button onclick="selectFamilyCard('${fam.replace(/'/g, "\\'")}')" class="group text-left rounded-xl border p-2 transition flex flex-col justify-between bg-gradient-to-br ${grad} ${isSelected ? 'ring-2 ring-indigo-600 shadow-md' : 'hover:shadow-sm'}">
  <div class="h-10 w-full bg-white/90 rounded-lg p-1 flex items-center justify-center overflow-hidden mb-1">
  ${imgUrl ? `<img src="${imgUrl}" alt="${escapeHtml(fam)}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" />` : `<i class="fa-solid ${icon} text-base opacity-60"></i>`}
  </div>
@@ -1805,7 +1485,7 @@ function doPost(e) {
  const isSelected = activeSub === sub;
  const isEco = /ecolabel/i.test(sub);
  return `
- <button onclick="selectSubfamilyCard('${sub.replace(/'/g, "\'")}')" class="bg-white rounded-xl border ${isSelected ? 'border-indigo-600 ring-2 ring-indigo-100' : 'border-slate-200 hover:border-indigo-300'} p-2 flex items-center gap-2 text-left shadow-sm transition">
+ <button onclick="selectSubfamilyCard('${sub.replace(/'/g, "\\'")}')" class="bg-white rounded-xl border ${isSelected ? 'border-indigo-600 ring-2 ring-indigo-100' : 'border-slate-200 hover:border-indigo-300'} p-2 flex items-center gap-2 text-left shadow-sm transition">
  <div class="w-8 h-8 rounded-lg bg-slate-50 border border-slate-100 p-1 flex items-center justify-center shrink-0 overflow-hidden">
  ${imgUrl ? `<img src="${imgUrl}" class="max-h-full max-w-full object-contain" />` : `<i class="fa-solid ${isEco ? 'fa-leaf text-emerald-600' : 'fa-tags text-indigo-400'} text-xs"></i>`}
  </div>
@@ -1841,7 +1521,7 @@ function doPost(e) {
  const certBadges = renderCertBadgesHtml(certs);
  const descText = prod.techDesc || parsedSt.description || '';
  const domId = 'st-preview-' + prod.sku.replace(/[^a-zA-Z0-9_-]/g, '_');
- const safeSku = prod.sku.replace(/\/g, '\\').replace(/'/g, "\'");
+ const safeSku = prod.sku.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
  const displayStatus = prod.status || 'In uso';
 
  if (stAsset.url && stTextCache[prod.sku] === undefined) {
@@ -2177,8 +1857,8 @@ function doPost(e) {
  } else {
  parts = [line];
  }
- } else if (/	/.test(line)) {
- parts = line.split(/	+/).map(s => s.trim());
+ } else if (/\t/.test(line)) {
+ parts = line.split(/\t+/).map(s => s.trim());
  } else {
  parts = line.split(/\s+/).map(s => s.trim());
  }
@@ -2227,9 +1907,7 @@ function doPost(e) {
 
  const rawText = document.getElementById('import-codes-textarea').value || '';
  const replaceExisting = !!document.getElementById('import-codes-replace').checked;
- const lines = rawText.split(/
-?
-/);
+ const lines = rawText.split(/\r?\n/);
 
  const parsedRows = lines.map(parseCodeLine).filter(Boolean);
  if (!parsedRows.length) {
@@ -2294,7 +1972,7 @@ function doPost(e) {
  }
  }
 
- // ==================== STAMPE PDF (DOPPIO QR CODE ST/SS + PULSANTI LINK CLICCABILI) ====================
+  // ==================== STAMPE PDF (DOPPIO QR CODE ST/SS + PULSANTI LINK CLICCABILI) ====================
  function buildQuoteRecord() {
  if (!currentQuote.length) { showToast("Aggiungi almeno un articolo!"); return null; }
  const client = document.getElementById('quote-client').value.trim();
@@ -2332,8 +2010,8 @@ function doPost(e) {
  client,
  clientEmail: document.getElementById('quote-client-email').value.trim(),
  clientAddress: document.getElementById('quote-client-address').value.trim(),
- clientVat: document.getElementById('quote-client-vat').value.trim(),
- clientContact: document.getElementById('quote-client-contact').value.trim(),
+clientVat: document.getElementById('quote-client-vat').value.trim(),
+clientContact: document.getElementById('quote-client-contact').value.trim(),
  agent: document.getElementById('quote-agent').value.trim() || sessionStorage.getItem(AUTH_SESSION_KEY) || 'Direzione Commerciale',
  notes: document.getElementById('quote-notes').value.trim(),
  freeShippingTerms: document.getElementById('quote-free-shipping').value.trim(),
@@ -2465,13 +2143,13 @@ function doPost(e) {
 
  <div class="grid grid-cols-2 gap-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-5 text-xs">
  <div>
- <div class="text-[10px] uppercase font-bold text-slate-400">Spett.le Cliente</div>
- <div class="font-bold text-sm text-slate-900">${escapeHtml(record.client)}</div>
- ${record.clientAddress ? `<div class="text-[11px] text-slate-600">${escapeHtml(record.clientAddress)}</div>` : ''}
- ${record.clientVat ? `<div class="text-[11px] text-slate-600">P.IVA / C.F.: ${escapeHtml(record.clientVat)}</div>` : ''}
- ${record.clientContact ? `<div class="text-[11px] text-slate-600">Alla c.a. di: <strong>${escapeHtml(record.clientContact)}</strong></div>` : ''}
- ${record.clientEmail ? `<div class="text-[11px] text-slate-600">${escapeHtml(record.clientEmail)}</div>` : ''}
- </div>
+  <div class="text-[10px] uppercase font-bold text-slate-400">Spett.le Cliente</div>
+  <div class="font-bold text-sm text-slate-900">${escapeHtml(record.client)}</div>
+  ${record.clientAddress ? `<div class="text-[11px] text-slate-600">${escapeHtml(record.clientAddress)}</div>` : ''}
+  ${record.clientVat ? `<div class="text-[11px] text-slate-600">P.IVA / C.F.: ${escapeHtml(record.clientVat)}</div>` : ''}
+  ${record.clientContact ? `<div class="text-[11px] text-slate-600">Alla c.a. di: <strong>${escapeHtml(record.clientContact)}</strong></div>` : ''}
+  ${record.clientEmail ? `<div class="text-[11px] text-slate-600">${escapeHtml(record.clientEmail)}</div>` : ''}
+</div>
 
  <div class="text-right">
  <div class="text-[10px] uppercase font-bold text-slate-400">Agente di Riferimento</div>
@@ -2485,7 +2163,7 @@ function doPost(e) {
  ${record.includeImages ? `<th class="py-2 px-1.5 rounded-tl-lg">Foto</th>` : ''}
  <th class="py-2 px-1.5 ${!record.includeImages ? 'rounded-tl-lg' : ''}">Articolo</th>
  <th class="py-2 px-1.5 text-center">Q.tà</th>
- <th class="py-2 px-1.5 text-right">Prezzo Un.</th>
+ <th class="py-2 px-1.5 text-right">Netto Un.</th>
  <th class="py-2 px-1.5 text-right ${!record.includeDetails ? 'rounded-tr-lg' : ''}">Totale</th>
  ${record.includeDetails ? `<th class="py-2 px-1 text-center rounded-tr-lg">QR & Link ST/SS</th>` : ''}
  </tr>
@@ -2500,7 +2178,7 @@ ${record.notes ? `<div class="p-3 bg-slate-50 rounded-xl border border-slate-200
 <p class="text-[10px] text-slate-400">Prezzi IVA esclusa. Inquadra i QR Code ST/SS o clicca sui tasti blu/arancio nel PDF per scaricare Schede Tecniche e di Sicurezza.</p>
  </div>
  <div class="w-64 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs shrink-0">
- <div class="flex justify-between text-sm font-extrabold text-slate-900"><span>TOTALE:</span><span class="text-indigo-700">${formatCurrency(record.totalNet)}</span></div>
+ <div class="flex justify-between text-sm font-extrabold text-slate-900"><span>TOTALE NETTO:</span><span class="text-indigo-700">${formatCurrency(record.totalNet)}</span></div>
  </div>
  </div>
  </div>
@@ -2713,31 +2391,12 @@ ${record.notes ? `<div class="p-3 bg-slate-50 rounded-xl border border-slate-200
 
  const itemsLines = record.items.map(i => {
  let line = `• ${i.sku} - ${i.name} | Q.tà: ${i.qty} ${i.unit || 'PZ'} | Prezzo Offerto: ${formatCurrency(i.offeredPrice)} (Tot: ${formatCurrency(i.offeredPrice * i.qty)})`;
- if (i.publicStUrl) line += `
- Scheda Tecnica (ST): ${i.publicStUrl}`;
- if (i.publicSsUrl) line += `
- Scheda Sicurezza (SS): ${i.publicSsUrl}`;
+ if (i.publicStUrl) line += `\n Scheda Tecnica (ST): ${i.publicStUrl}`;
+ if (i.publicSsUrl) line += `\n Scheda Sicurezza (SS): ${i.publicSsUrl}`;
  return line;
- }).join('
+ }).join('\n\n');
 
-');
-
- const body = `Gentile ${record.client},
-
-in allegato e al link seguente trova la nostra Offerta Commerciale n. ${record.id} del ${record.date}:
-${shareUrl}
-
-RIEPILOGO ARTICOLI:
-${itemsLines}
-
-TOTALE NETTO OFFERTA: ${formatCurrency(record.totalNet)} (IVA esclusa)
-${record.notes ? `
-Note: ${record.notes}
-` : ''}
-Cordiali saluti,
-${record.agent}
-${companyInfo.name}
-${companyInfo.contact}`;
+ const body = `Gentile ${record.client},\n\nin allegato e al link seguente trova la nostra Offerta Commerciale n. ${record.id} del ${record.date}:\n${shareUrl}\n\nRIEPILOGO ARTICOLI:\n${itemsLines}\n\nTOTALE NETTO OFFERTA: ${formatCurrency(record.totalNet)} (IVA esclusa)\n${record.notes ? `\nNote: ${record.notes}\n` : ''}\nCordiali saluti,\n${record.agent}\n${companyInfo.name}\n${companyInfo.contact}`;
 
  document.getElementById('share-email-body').value = body;
  document.getElementById('email-share-modal').classList.remove('hidden');
@@ -2955,8 +2614,8 @@ ${companyInfo.contact}`;
  document.getElementById('quote-client').value = q.client;
  document.getElementById('quote-client-email').value = q.clientEmail || '';
  document.getElementById('quote-client-address').value = q.clientAddress || '';
- document.getElementById('quote-client-vat').value = q.clientVat || '';
- document.getElementById('quote-client-contact').value = q.clientContact || '';
+document.getElementById('quote-client-vat').value = q.clientVat || '';
+document.getElementById('quote-client-contact').value = q.clientContact || '';
  document.getElementById('quote-agent').value = q.agent;
  document.getElementById('quote-notes').value = q.notes;
  document.getElementById('quote-free-shipping').value = q.freeShippingTerms !== undefined ? q.freeShippingTerms : 'Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)';
@@ -3007,9 +2666,7 @@ ${companyInfo.contact}`;
  const parsed = JSON.parse(content);
  if (Array.isArray(parsed)) catalog = parsed;
  } else {
- const lines = content.split(/
-?
-/).filter(l => l.trim().length > 0);
+ const lines = content.split(/\r?\n/).filter(l => l.trim().length > 0);
  if (lines.length < 2) return showToast("File CSV vuoto.");
  const delimiter = (lines[0].match(/;/g) || []).length >= (lines[0].match(/,/g) || []).length ? ';' : ',';
  const headers = parseCSVLine(lines[0], delimiter).map(h => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
@@ -3029,9 +2686,9 @@ ${companyInfo.contact}`;
  const sku = (cols[0] || '').trim();
  const name = (cols[1] || '').trim();
  if (!sku && !name) continue;
- let rawStatus = (cols[2] || 'In uso').trim();
- if (/dismess/i.test(rawStatus)) continue;
- if (/in\s*produzione/i.test(rawStatus)) rawStatus = 'A richiesta';
+let rawStatus = (cols[2] || 'In uso').trim();
+if (/dismess/i.test(rawStatus)) continue;
+if (/in\s*produzione/i.test(rawStatus)) rawStatus = 'A richiesta';
 
  const grossPurchase = parseItalianNumber(cols[4]);
  const sc1 = parseItalianNumber(cols[5]);
@@ -3062,464 +2719,5 @@ ${companyInfo.contact}`;
  sdsUrl: cols[17] ? cols[17].trim() : (existing ? existing.sdsUrl : ''),
  techDesc: existing ? (existing.techDesc || '') : ''
  });
- } else {
- const findCol = (keys) => headers.findIndex(h => keys.some(k => h === k || h.includes(k)));
- const idxAlias = findCol(['alias', 'codiceinterno', 'interno']);
- const idxSku = findCol(['codicearticolo', 'codice', 'sku', 'art']);
- const idxName = findCol(['descrizionearticolo', 'descrizione', 'articolo', 'nome']);
- const idxFam = findCol(['descrizionefamiglia', 'famiglia', 'categoria']);
- const idxSubFam = findCol(['descrizionesottofamiglia', 'sottofamiglia', 'sottocategoria']);
- const idxStatus = findCol(['stato', 'status']);
- const idxCostNet = findCol(['nettoacquisto', 'netto', 'costo']);
- const idxPrice = findCol(['prezzolistino', 'listino', 'prezzo']);
- const idxUnit = findCol(['um', 'unita']);
- const idxImage = findCol(['immagine', 'foto', 'image', 'urlimmagine']);
- const idxSt = findCol(['schedatecnica', 'st', 'urlst']);
- const idxSds = findCol(['schedasicurezza', 'sds', 'ss', 'urlss']);
-
- const sku = (idxSku !== -1 ? cols[idxSku] : cols[1]) || '';
- const alias = (idxAlias !== -1 ? cols[idxAlias] : cols[0]) || '';
- const name = (idxName !== -1 ? cols[idxName] : cols[2]) || '';
- if (!sku && !name) continue;
- let rawStatus = (idxStatus !== -1 && cols[idxStatus] ? cols[idxStatus] : 'In uso').trim();
- if (/dismess/i.test(rawStatus)) continue;
- if (/in\s*produzione/i.test(rawStatus)) rawStatus = 'A richiesta';
- const existing = catalog.find(p => p.sku === sku.trim());
-
- imported.push({
- sku: sku.trim(),
- alias: alias.trim(),
- name: name.trim(),
- category: (idxFam !== -1 && cols[idxFam] ? cols[idxFam] : 'Generale').trim(),
- subCategory: (idxSubFam !== -1 && cols[idxSubFam] ? cols[idxSubFam] : '').trim(),
- status: rawStatus,
- purchaseNet: idxCostNet !== -1 ? parseItalianNumber(cols[idxCostNet]) : 0,
- price: idxPrice !== -1 ? parseItalianNumber(cols[idxPrice]) : 0,
- unit: (idxUnit !== -1 && cols[idxUnit] ? cols[idxUnit] : 'PZ').trim().toUpperCase(),
- image: idxImage !== -1 && cols[idxImage] ? cols[idxImage].trim() : (existing ? existing.image : ''),
- stUrl: idxSt !== -1 && cols[idxSt] ? cols[idxSt].trim() : (existing ? existing.stUrl : ''),
- sdsUrl: idxSds !== -1 && cols[idxSds] ? cols[idxSds].trim() : (existing ? existing.sdsUrl : ''),
- techDesc: existing ? (existing.techDesc || '') : ''
- });
- }
- }
- if (imported.length) catalog = imported;
- }
- await saveAllState(true);
- refreshAllUI();
- showToast(`Importati ${catalog.length} articoli!`);
- } catch (err) {
- showToast("Errore durante l'importazione.");
- }
- event.target.value = '';
- };
- reader.readAsText(file, 'UTF-8');
- }
-
- async function handleDriveLinksImport(event) {
- if (!isTonyusAdmin()) return;
- const file = event.target.files[0];
- if (!file) return;
- if (!catalog.length) {
- showToast("Importa prima il Listino Prodotti!");
- event.target.value = '';
- return;
- }
-
- const reader = new FileReader();
- reader.onload = async function(e) {
- try {
- const content = e.target.result;
- const lines = content.split(/
-?
-/).filter(l => l.trim().length > 0);
- if (lines.length < 2) return showToast("File CSV Link Drive vuoto.");
-
- const delimiter = (lines[0].match(/;/g) || []).length >= (lines[0].match(/,/g) || []).length ? ';' : ',';
- const headers = parseCSVLine(lines[0], delimiter).map(h => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
-
- const idxFile = headers.findIndex(h => h.includes('nomefile') || h === 'file' || h === 'nome');
- const idxType = headers.findIndex(h => h === 'tipo' || h === 'type' || h === 'categoria');
- const idxCode = headers.findIndex(h => h === 'codice' || h.includes('sku') || h.includes('alias') || h.includes('articolo'));
- const idxUrl = headers.findIndex(h => h.includes('linkdrive') || h.includes('link') || h.includes('url'));
-
- let matchedCount = 0;
-
- for (let i = 1; i < lines.length; i++) {
- const cols = parseCSVLine(lines[i], delimiter);
- const rawFileName = idxFile !== -1 ? (cols[idxFile] || '').trim() : (cols[0] || '').trim();
- const rawType = idxType !== -1 ? (cols[idxType] || '').trim().toUpperCase() : (cols[1] || '').trim().toUpperCase();
- const rawCode = idxCode !== -1 ? (cols[idxCode] || '').trim() : (cols[2] || '').trim();
- const rawUrl = idxUrl !== -1 ? (cols[idxUrl] || '').trim() : (cols[3] || '').trim();
-
- if (!rawUrl || !rawUrl.startsWith('http')) continue;
-
- const combinedCheck = `${rawFileName} ${rawCode}`.toLowerCase();
- let docType = '';
-
- if (rawType === 'IMG' || rawType.includes('IMMAGIN') || rawType.includes('FOTO') || /\.(jpg|jpeg|png|webp|gif)$/i.test(rawFileName)) {
- docType = 'IMG';
- } else if (
- rawType === 'SS' || rawType === 'SDS' || rawType === 'MSDS' || rawType.includes('SICUREZ') ||
- /(^|[^a-z0-9])(ss|sds|msds|sicurezza)([^a-z0-9]|$)/i.test(combinedCheck)
- ) {
- docType = 'SS';
- } else {
- docType = 'ST';
- }
-
- // Pulisce il codice rimuovendo estensione e suffissi/prefissi ST, SS, TDS, MSDS, REV...
- let codeCandidate = (rawCode || rawFileName)
- .replace(/\.[^.]+$/, '')
- .replace(/\s*-\s*(msds|tds|st|ss|sds)\s*-\s*it .*$/i, '')
- .replace(/^(st|ss|sds|msds|tds|img)[_\-\s]+/i, '')
- .replace(/[_\-\s]+(st|ss|sds|msds|tds|img)$/i, '')
- .trim();
-
- const normCode = normalizeToken(codeCandidate);
- if (!normCode) continue;
-
- let matchingProducts = catalog.filter(p =>
- normalizeToken(p.sku) === normCode || normalizeToken(p.alias) === normCode
- );
-
- // Fallback per schede nominate con il nome commerciale (es. "GC GRILL CLEAN - TDS - IT - 504")
- if (!matchingProducts.length && docType !== 'IMG' && normCode.length >= 6) {
- matchingProducts = catalog.filter(p => normalizeToken(p.name).includes(normCode));
- }
-
- matchingProducts.forEach(prod => {
- if (docType === 'ST') {
- prod.stUrl = rawUrl;
- matchedCount++;
- } else if (docType === 'SS') {
- prod.sdsUrl = rawUrl;
- matchedCount++;
- } else if (docType === 'IMG') {
- prod.image = rawUrl;
- matchedCount++;
- }
- });
- }
-
- await saveAllState(true);
- refreshAllUI();
- showToast(`Collegati ${matchedCount} file Drive (ST / SS / IMG) al catalogo!`);
- } catch (err) {
- showToast("Errore nella lettura del CSV Link Drive.");
- }
- event.target.value = '';
- };
- reader.readAsText(file, 'UTF-8');
- }
-
- // ==================== GESTIONE PRODOTTI & COPERTINE (SOLO TONYUS) ====================
- function renderFamilyMediaManager() {
- if (!isTonyusAdmin()) return;
- const container = document.getElementById('family-media-manager');
- const families = [...new Set(catalog.map(p => p.category).filter(Boolean))].sort();
- if (!families.length) {
- container.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-400 text-sm">Importa prima un listino per gestire le copertine delle famiglie.</div>`;
- return;
- }
-
- container.innerHTML = families.map(fam => {
- const imgUrl = resolveCategoryImage(fam);
- const safeKey = fam.replace(/'/g, "\'");
- return `
- <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center gap-4">
- <div class="w-20 h-16 rounded-xl bg-slate-50 border border-slate-200 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
- ${imgUrl ? `<img src="${imgUrl}" class="max-h-full max-w-full object-contain" />` : `<i class="fa-regular fa-image text-slate-300 text-xl"></i>`}
- </div>
- <div class="flex-1 min-w-0">
- <div class="text-[10px] uppercase font-bold text-indigo-600">Famiglia</div>
- <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(fam)}</h4>
- <label class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold cursor-pointer transition">
- <i class="fa-solid fa-upload"></i> Carica Foto
- <input type="file" accept="image/*" onchange="uploadCategoryImage(event, '${safeKey}')" class="hidden" />
- </label>
- </div>
- </div>
- `;
- }).join('');
- }
-
- function renderManageTable() {
- if (!isTonyusAdmin()) return;
- const q = (document.getElementById('manage-search')?.value || '').toLowerCase().trim();
- const filtered = catalog.filter(p =>
- !q || [p.sku, p.alias, p.name, p.category, p.subCategory].join(' ').toLowerCase().includes(q)
- );
- document.getElementById('manage-count-label').textContent = `${filtered.length} articoli`;
- document.getElementById('manage-table-body').innerHTML = filtered.slice(0, 150).map(p => {
- const realIdx = catalog.findIndex(item => item.sku === p.sku);
- const stAsset = resolveProductAsset(p, 'st');
- const ssAsset = resolveProductAsset(p, 'sds');
- const imgAsset = resolveProductAsset(p, 'image');
- return `
- <tr class="hover:bg-slate-50">
- <td class="py-2.5 px-4 font-mono text-xs">
- <div class="font-bold text-indigo-600">${escapeHtml(p.sku)}</div>
- ${p.alias ? `<div class="text-slate-400">${escapeHtml(p.alias)}</div>` : ''}
- </td>
- <td class="py-2.5 px-4">
- <div class="font-semibold text-slate-800 text-xs">${escapeHtml(p.name)}</div>
- <div class="flex items-center gap-1.5 mt-1">
- <span class="text-[10px] px-1.5 py-0.2 rounded ${getStatusBadgeStyle(p.status)}">${escapeHtml(p.status || 'In uso')}</span>
- ${imgAsset.url ? `<span class="text-[10px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-700 font-bold">IMG ✓</span>` : ''}
- ${stAsset.url ? `<a href="${stAsset.url}" target="_blank" class="text-[10px] px-1.5 py-0.2 rounded bg-blue-100 text-blue-700 font-bold hover:underline">ST ✓</a>` : ''}
- ${ssAsset.url ? `<a href="${ssAsset.url}" target="_blank" class="text-[10px] px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-bold hover:underline">SS ✓</a>` : ''}
- </div>
- </td>
- <td class="py-2.5 px-4 text-xs text-slate-600">
- <div class="font-semibold">${escapeHtml(p.category)}</div>
- ${p.subCategory ? `<div class="text-[11px] text-slate-400">${escapeHtml(p.subCategory)}</div>` : ''}
- </td>
- <td class="py-2.5 px-4 text-right text-xs text-slate-600">${formatCurrency(p.purchaseNet)}</td>
- <td class="py-2.5 px-4 text-right font-bold text-slate-900 text-xs">${formatCurrency(p.price)}</td>
- <td class="py-2.5 px-4 text-right space-x-1">
- <button onclick="openProductModal(${realIdx})" class="p-1.5 text-slate-400 hover:text-indigo-600" title="Modifica articolo e link ST/SS"><i class="fa-solid fa-pen"></i></button>
- <button onclick="deleteProduct(${realIdx})" class="p-1.5 text-slate-400 hover:text-rose-600" title="Elimina"><i class="fa-solid fa-trash"></i></button>
- </td>
- </tr>
- `;
- }).join('');
- }
-
- function openProductModal(index = -1) {
- if (!isTonyusAdmin()) return;
- document.getElementById('prod-edit-index').value = index;
- if (index >= 0) {
- const p = catalog[index];
- document.getElementById('modal-title').textContent = 'Modifica Articolo';
- document.getElementById('prod-sku').value = p.sku || '';
- document.getElementById('prod-alias').value = p.alias || '';
- document.getElementById('prod-category').value = p.category || '';
- document.getElementById('prod-subcategory').value = p.subCategory || '';
- document.getElementById('prod-name').value = p.name || '';
- document.getElementById('prod-tech-desc').value = p.techDesc || '';
- document.getElementById('prod-cost-net').value = p.purchaseNet || 0;
- document.getElementById('prod-price').value = p.price || 0;
- document.getElementById('prod-unit').value = p.unit || 'PZ';
- document.getElementById('prod-status').value = p.status || 'In uso';
- document.getElementById('prod-image').value = p.image || '';
- document.getElementById('prod-st').value = p.stUrl || '';
- document.getElementById('prod-sds').value = p.sdsUrl || '';
- } else {
- document.getElementById('modal-title').textContent = 'Nuovo Articolo';
- document.getElementById('product-form').reset();
- }
- document.getElementById('product-modal').classList.remove('hidden');
- }
-
- function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
-
- async function saveProductFromModal(e) {
- e.preventDefault();
- if (!isTonyusAdmin()) return;
- const idx = parseInt(document.getElementById('prod-edit-index').value, 10);
- const prodObj = {
- sku: document.getElementById('prod-sku').value.trim().toUpperCase(),
- alias: document.getElementById('prod-alias').value.trim().toUpperCase(),
- category: document.getElementById('prod-category').value.trim() || 'Generale',
- subCategory: document.getElementById('prod-subcategory').value.trim(),
- name: document.getElementById('prod-name').value.trim(),
- techDesc: document.getElementById('prod-tech-desc').value.trim(),
- purchaseNet: parseFloat(document.getElementById('prod-cost-net').value) || 0,
- price: parseFloat(document.getElementById('prod-price').value) || 0,
- unit: document.getElementById('prod-unit').value.trim().toUpperCase() || 'PZ',
- status: document.getElementById('prod-status').value,
- image: document.getElementById('prod-image').value.trim(),
- stUrl: document.getElementById('prod-st').value.trim(),
- sdsUrl: document.getElementById('prod-sds').value.trim()
- };
- if (idx >= 0) catalog[idx] = prodObj;
- else catalog.unshift(prodObj);
- await saveAllState(true);
- closeProductModal();
- refreshAllUI();
- showToast("Articolo salvato!");
- }
-
- async function deleteProduct(idx) {
- if (!isTonyusAdmin()) return;
- if (!confirm("Eliminare questo articolo?")) return;
- catalog.splice(idx, 1);
- await saveAllState(true);
- refreshAllUI();
- }
-
- async function clearCatalogData() {
- if (!isTonyusAdmin()) return;
- if (!confirm("Svuotare l'intero catalogo?")) return;
- catalog = [];
- await saveAllState(true);
- refreshAllUI();
- }
-
- function exportCatalogCSV() {
- const headers = ['Codice Interno', 'Codice Articolo', 'Descrizione Articolo', 'Famiglia', 'Sottofamiglia', 'Stato', 'Netto Acquisto', 'Prezzo Listino', 'UM', 'Immagine', 'Scheda Tecnica', 'Scheda Sicurezza'];
- const rows = catalog.map(p => [
- p.alias || '', p.sku, `"${(p.name || '').replace(/"/g, '""')}"`, p.category, p.subCategory || '', p.status || 'In uso',
- (p.purchaseNet || 0).toFixed(4).replace('.', ','), (p.price || 0).toFixed(2).replace('.', ','), p.unit || 'PZ',
- p.image || '', p.stUrl || '', p.sdsUrl || ''
- ].join(';'));
- const blob = new Blob(['﻿' + [headers.join(';'), ...rows].join('
-')], { type: 'text/csv;charset=utf-8;' });
- const a = document.createElement('a');
- a.href = URL.createObjectURL(blob);
- a.download = `listino_b2b_${new Date().toISOString().slice(0,10)}.csv`;
- a.click();
- }
-
- function exportCatalogJSON() {
- const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: 'application/json' });
- const a = document.createElement('a');
- a.href = URL.createObjectURL(blob);
- a.download = `catalogo_b2b_${new Date().toISOString().slice(0,10)}.json`;
- a.click();
- }
-
- // ==================== IMPOSTAZIONI AZIENDA & NAVIGAZIONE ====================
- function toggleGasGuide() {
- document.getElementById('gas-guide-box').classList.toggle('hidden');
- }
-
- function loadSettingsFields() {
- document.getElementById('set-company-name').value = companyInfo.name || '';
- document.getElementById('set-company-tagline').value = companyInfo.tagline || '';
- document.getElementById('set-company-vat').value = companyInfo.vat || '';
- document.getElementById('set-company-contact').value = companyInfo.contact || '';
- document.getElementById('set-company-address').value = companyInfo.address || '';
- document.getElementById('set-docs-base-url').value = companyInfo.docsBaseUrl || '';
- document.getElementById('set-cloud-api-url').value = companyInfo.cloudApiUrl || '';
- renderLogoPreview();
- }
-
- function renderLogoPreview() {
- const preview = document.getElementById('settings-logo-preview');
- const placeholder = document.getElementById('settings-logo-placeholder');
- const removeBtn = document.getElementById('btn-remove-logo');
- if (companyInfo.logo) {
- preview.src = companyInfo.logo;
- preview.classList.remove('hidden');
- placeholder.classList.add('hidden');
- removeBtn.classList.remove('hidden');
- } else {
- preview.src = '';
- preview.classList.add('hidden');
- placeholder.classList.remove('hidden');
- removeBtn.classList.add('hidden');
- }
- }
-
- function handleLogoUpload(event) {
- const file = event.target.files[0];
- if (!file) return;
- const reader = new FileReader();
- reader.onload = function(e) {
- const img = new Image();
- img.onload = function() {
- const canvas = document.createElement('canvas');
- const ratio = Math.min(450 / img.width, 160 / img.height, 1);
- canvas.width = Math.round(img.width * ratio);
- canvas.height = Math.round(img.height * ratio);
- canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
- companyInfo.logo = canvas.toDataURL('image/png');
- renderLogoPreview();
- updateCompanyBrandingUI();
- };
- img.src = e.target.result;
- };
- reader.readAsDataURL(file);
- }
-
- function removeCompanyLogo() {
- companyInfo.logo = '';
- renderLogoPreview();
- updateCompanyBrandingUI();
- }
-
- async function saveCompanySettings() {
- companyInfo.name = document.getElementById('set-company-name').value.trim() || 'La Tua Azienda S.r.l.';
- companyInfo.tagline = document.getElementById('set-company-tagline').value.trim();
- companyInfo.vat = document.getElementById('set-company-vat').value.trim();
- companyInfo.contact = document.getElementById('set-company-contact').value.trim();
- companyInfo.address = document.getElementById('set-company-address').value.trim();
- if (isTonyusAdmin()) {
- companyInfo.docsBaseUrl = document.getElementById('set-docs-base-url').value.trim();
- companyInfo.cloudApiUrl = document.getElementById('set-cloud-api-url').value.trim();
- }
- await saveAllState(true);
- updateCompanyBrandingUI();
- if (companyInfo.cloudApiUrl) {
- document.getElementById('btn-cloud-sync').classList.remove('hidden');
- document.getElementById('btn-cloud-sync').classList.add('flex');
- }
- showToast("Impostazioni salvate!");
- }
-
- function updateCompanyBrandingUI() {
- const banner = document.getElementById('quote-company-banner');
- if (!banner) return;
- banner.innerHTML = `
- ${companyInfo.logo
- ? `<div class="h-6 w-12 bg-slate-50 rounded border border-slate-100 p-0.5 flex items-center justify-center shrink-0"><img src="${companyInfo.logo}" class="max-h-full max-w-full object-contain" /></div>`
- : `<div class="w-6 h-6 rounded bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 text-[10px]"><i class="fa-solid fa-building"></i></div>`
- }
- <div class="min-w-0 flex-1">
- <div class="text-[11px] font-bold text-slate-800 truncate">${escapeHtml(companyInfo.name)}</div>
- </div>
- <i class="fa-solid fa-pen text-[9px] text-slate-400"></i>
- `;
- }
-
- function switchTab(tabName) {
- // Protezione accesso ai tab amministrativi solo per Tonyus
- if ((tabName === 'manage' || tabName === 'families') && !isTonyusAdmin()) {
- showToast("Accesso riservato all'amministratore.");
- return;
- }
-
- ['catalog', 'families', 'manage', 'history', 'settings'].forEach(t => {
- const sec = document.getElementById(`tab-${t}`);
- const btn = document.getElementById(`nav-${t}`);
- if (!sec || !btn) return;
- if (t === tabName) {
- sec.classList.remove('hidden');
- btn.classList.add('bg-indigo-600', 'text-white', 'shadow');
- btn.classList.remove('text-slate-300', 'hover:bg-slate-700');
- } else {
- sec.classList.add('hidden');
- btn.classList.remove('bg-indigo-600', 'text-white', 'shadow');
- btn.classList.add('text-slate-300', 'hover:bg-slate-700');
- }
- });
- if (tabName === 'manage') renderManageTable();
- if (tabName === 'families') renderFamilyMediaManager();
- if (tabName === 'history') renderHistory();
- }
-
- document.addEventListener('DOMContentLoaded', () => {
- const draftIds = [
- 'quote-client', 'quote-client-email', 'quote-client-address',
- 'quote-client-vat', 'quote-client-contact', 'quote-agent',
- 'quote-valid-until', 'global-discount-input', 'quote-notes',
- 'quote-free-shipping', 'include-images-in-pdf', 'include-details-in-pdf'
- ];
- draftIds.forEach(id => {
- const el = document.getElementById(id);
- if (el) {
- const evt = (el.type === 'checkbox' || el.tagName === 'SELECT' || el.type === 'date') ? 'change' : 'input';
- el.addEventListener(evt, () => saveAllState(false));
- }
- });
- });
-
- </script>
-</body>
-</html>
-index.html
-Visualizzazione di index.html.
 
 
