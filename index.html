@@ -250,7 +250,7 @@
 
  <input type="text" id="quote-client-address" placeholder="Sede Legale Cliente" class="col-span-5 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
  <input type="text" id="quote-client-vat" placeholder="P.IVA / C.F." class="col-span-3 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
- <input type="text" id="quote-client-contact" placeholder="Referente" class="col-span-4 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+ <input type="text" id="quote-client-contact" placeholder="Referente" class="col-span-4 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none" /> 
  <input type="text" id="quote-agent" placeholder="Agente" class="col-span-4 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] font-semibold text-indigo-900 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
  <input type="date" id="quote-valid-until" class="col-span-4 px-1.5 py-1 bg-white border border-slate-200 rounded-lg text-[11px] text-slate-600 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
  <div class="col-span-4 flex items-center bg-indigo-50 border border-indigo-200 rounded-lg px-1.5 py-0.5">
@@ -292,15 +292,15 @@
  </div>
  </div>
 
- <div class="grid grid-cols-12 gap-1.5 items-center">
- <select onchange="if(this.value) document.getElementById('quote-free-shipping').value = this.value" class="col-span-5 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] font-semibold text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
- <option value="Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)">Consegna: Standard</option>
- <option value="Consegna gratuita per ordini superiori a € 50 (Roma)">Consegna: Roma (€ 50)</option>
- <option value="Consegna gratuita per ordini superiori a € 300 (Fuori Roma)">Consegna: Fuori Roma (€ 300)</option>
- </select>
- <input type="text" id="quote-free-shipping" value="Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)" placeholder="Condizioni minimo consegna gratuita..." class="col-span-7 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
- </div>
-
+  <div class="grid grid-cols-12 gap-1.5 items-center">
+  <select onchange="if(this.value) document.getElementById('quote-free-shipping').value = this.value" class="col-span-5 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] font-semibold text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+    <option value="Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)">Consegna: Standard</option>
+    <option value="Consegna gratuita per ordini superiori a € 50 (Roma)">Consegna: Roma (€ 50)</option>
+    <option value="Consegna gratuita per ordini superiori a € 300 (Fuori Roma)">Consegna: Fuori Roma (€ 300)</option>
+  </select>
+  <input type="text" id="quote-free-shipping" value="Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)" placeholder="Condizioni minimo consegna gratuita..." class="col-span-7 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+</div>
+  
  <!-- TASTI DI STAMPA & CONDIVISIONE SEMPRE VISIBILI ANCHE SU 1366x768 -->
  <div class="grid grid-cols-12 gap-1.5">
  <button onclick="generateAndPrintQuote()" class="col-span-5 px-2 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shadow-sm transition flex items-center justify-center gap-1.5" title="Salva l'offerta e genera il PDF con QR Code e tasti link ST/SS">
@@ -347,10 +347,10 @@
  <i class="fa-brands fa-google-drive"></i> Importa Link Drive (CSV)
  <input type="file" id="import-drive-links-input" accept=".csv" onchange="handleDriveLinksImport(event)" class="hidden" />
  </label>
- <button onclick="exportCatalogCSV()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-3.5 py-2.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5">
+ <button onclick="exportCatalogCSV()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-3 py-2.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5">
  <i class="fa-solid fa-file-csv text-emerald-600"></i> CSV
  </button>
- <button onclick="exportCatalogJSON()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-3.5 py-2.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5">
+ <button onclick="exportCatalogJSON()" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-3 py-2.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5">
  <i class="fa-solid fa-download text-indigo-600"></i> JSON
  </button>
  </div>
@@ -1845,10 +1845,12 @@ function doPost(e) {
  const line = String(rawLine || '').trim();
  if (!line) return null;
 
+ // Split by ; , tab or whitespace
  let parts = [];
  if (line.includes(';')) {
  parts = line.split(';').map(s => s.trim());
  } else if (line.includes(',')) {
+ // Only split by comma if there are at least 2 parts and the second looks like a number
  const commaParts = line.split(',').map(s => s.trim());
  if (commaParts.length >= 2 && !isNaN(parseItalianNumber(commaParts[1]))) {
  parts = commaParts;
@@ -1864,6 +1866,7 @@ function doPost(e) {
  const code = (parts[0] || '').trim();
  if (!code) return null;
 
+ // Skip obvious header rows
  const lowerCode = code.toLowerCase();
  if (['codice', 'sku', 'codicearticolo', 'articolo', 'code'].includes(lowerCode)) return null;
 
@@ -1969,7 +1972,7 @@ function doPost(e) {
  }
  }
 
- // ==================== STAMPE PDF (DOPPIO QR CODE ST/SS + PULSANTI LINK CLICCABILI) ====================
+  // ==================== STAMPE PDF (DOPPIO QR CODE ST/SS + PULSANTI LINK CLICCABILI) ====================
  function buildQuoteRecord() {
  if (!currentQuote.length) { showToast("Aggiungi almeno un articolo!"); return null; }
  const client = document.getElementById('quote-client').value.trim();
@@ -2007,8 +2010,8 @@ function doPost(e) {
  client,
  clientEmail: document.getElementById('quote-client-email').value.trim(),
  clientAddress: document.getElementById('quote-client-address').value.trim(),
- clientVat: document.getElementById('quote-client-vat').value.trim(),
- clientContact: document.getElementById('quote-client-contact').value.trim(),
+clientVat: document.getElementById('quote-client-vat').value.trim(),
+clientContact: document.getElementById('quote-client-contact').value.trim(),
  agent: document.getElementById('quote-agent').value.trim() || sessionStorage.getItem(AUTH_SESSION_KEY) || 'Direzione Commerciale',
  notes: document.getElementById('quote-notes').value.trim(),
  freeShippingTerms: document.getElementById('quote-free-shipping').value.trim(),
@@ -2076,12 +2079,15 @@ function doPost(e) {
 
  function printQuoteRecord(record) {
  const comp = record.companySnapshot || companyInfo;
+ 
+ 
 
  const rowsHtml = record.items.map(item => {
  const fresh = catalog.find(c => c.sku === item.sku) || item;
  const imgAsset = resolveProductAsset(fresh, 'image');
  const stUrl = resolvePublicDocUrl(fresh, 'st') || item.publicStUrl || '';
  const ssUrl = resolvePublicDocUrl(fresh, 'sds') || item.publicSsUrl || '';
+ 
  const parsedSt = stTextCache[fresh.sku] || { description: '' };
  const stDesc = item.stDescription || fresh.techDesc || parsedSt.description || '';
  const certs = getProductCertifications(fresh, parsedSt);
@@ -2140,14 +2146,15 @@ function doPost(e) {
 
  <div class="grid grid-cols-2 gap-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-5 text-xs">
  <div>
- <div class="text-[10px] uppercase font-bold text-slate-400">Spett.le Cliente</div>
- <div class="font-bold text-sm text-slate-900">${escapeHtml(record.client)}</div>
- ${record.clientAddress ? `<div class="text-[11px] text-slate-600">${escapeHtml(record.clientAddress)}</div>` : ''}
- ${record.clientVat ? `<div class="text-[11px] text-slate-600">P.IVA / C.F.: ${escapeHtml(record.clientVat)}</div>` : ''}
- ${record.clientContact ? `<div class="text-[11px] text-slate-600">Alla c.a. di: <strong>${escapeHtml(record.clientContact)}</strong></div>` : ''}
- ${record.clientEmail ? `<div class="text-[11px] text-slate-600">${escapeHtml(record.clientEmail)}</div>` : ''}
- </div>
-
+ 
+  <div class="text-[10px] uppercase font-bold text-slate-400">Spett.le Cliente</div>
+  <div class="font-bold text-sm text-slate-900">${escapeHtml(record.client)}</div>
+  ${record.clientAddress ? `<div class="text-[11px] text-slate-600">${escapeHtml(record.clientAddress)}</div>` : ''}
+  ${record.clientVat ? `<div class="text-[11px] text-slate-600">P.IVA / C.F.: ${escapeHtml(record.clientVat)}</div>` : ''}
+  ${record.clientContact ? `<div class="text-[11px] text-slate-600">Alla c.a. di: <strong>${escapeHtml(record.clientContact)}</strong></div>` : ''}
+  ${record.clientEmail ? `<div class="text-[11px] text-slate-600">${escapeHtml(record.clientEmail)}</div>` : ''}
+</div>
+ 
  <div class="text-right">
  <div class="text-[10px] uppercase font-bold text-slate-400">Agente di Riferimento</div>
  <div class="font-semibold text-slate-800">${escapeHtml(record.agent)}</div>
@@ -2170,15 +2177,1004 @@ function doPost(e) {
 
  <div class="flex justify-between items-start gap-6">
  <div class="flex-1 text-xs space-y-2">
- ${record.freeShippingTerms ? `<div class="px-3 py-2 bg-indigo-50/70 rounded-xl border border-indigo-200 text-indigo-950 font-semibold"><i class="fa-solid fa-truck text-indigo-600 mr-1.5"></i>${escapeHtml(record.freeShippingTerms)}</div>` : ''}
- ${record.notes ? `<div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><div class="font-bold text-slate-700 mb-1">Note e Condizioni:</div><p class="text-slate-600 whitespace-pre-line">${escapeHtml(record.notes)}</p></div>` : ''}
- <p class="text-[10px] text-slate-400">Prezzi IVA esclusa. Inquadra i QR Code ST/SS o clicca sui tasti blu/arancio nel PDF per scaricare Schede Tecniche e di Sicurezza.</p>
+${record.freeShippingTerms ? `<div class="px-3 py-2 bg-indigo-50/70 rounded-xl border border-indigo-200 text-indigo-950 font-semibold"><i class="fa-solid fa-truck text-indigo-600 mr-1.5"></i>${escapeHtml(record.freeShippingTerms)}</div>` : ''}
+${record.notes ? `<div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><div class="font-bold text-slate-700 mb-1">Note e Condizioni:</div><p class="text-slate-600 whitespace-pre-line">${escapeHtml(record.notes)}</p></div>` : ''}
+<p class="text-[10px] text-slate-400">Prezzi IVA esclusa. Inquadra i QR Code ST/SS o clicca sui tasti blu/arancio nel PDF per scaricare Schede Tecniche e di Sicurezza.</p>
  </div>
  <div class="w-64 bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5 text-xs shrink-0">
  <div class="flex justify-between text-sm font-extrabold text-slate-900"><span>TOTALE NETTO OFFERTA:</span><span class="text-indigo-700">${formatCurrency(record.totalNet)}</span></div>
+ 
  </div>
  </div>
  </div>
  `;
 
- printArea.classList.remove
+ printArea.classList.remove('hidden');
+ setTimeout(() => { window.print(); printArea.classList.add('hidden'); }, 350);
+ }
+
+ // ==================== STAMPA CATALOGO ACCESSORIA CON SELEZIONE FAMIGLIA & LAYOUT SPAZIOSO ====================
+ function openCatalogPrintModal() {
+ const famSelect = document.getElementById('print-cat-family');
+ const currentMainFam = document.getElementById('category-filter').value;
+ const categories = [...new Set(catalog.map(p => p.category).filter(Boolean))].sort();
+
+ famSelect.innerHTML = '<option value="ALL">Tutte le Famiglie</option>' +
+ categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+
+ if (categories.includes(currentMainFam)) {
+ famSelect.value = currentMainFam;
+ }
+ updatePrintModalSubfamilies();
+ document.getElementById('catalog-print-modal').classList.remove('hidden');
+ }
+
+ function closeCatalogPrintModal() {
+ document.getElementById('catalog-print-modal').classList.add('hidden');
+ }
+
+ function updatePrintModalSubfamilies() {
+ const fam = document.getElementById('print-cat-family').value;
+ const subSelect = document.getElementById('print-cat-subfamily');
+ const currentMainSub = document.getElementById('subcategory-filter').value;
+ const items = fam === 'ALL' ? catalog : catalog.filter(p => p.category === fam);
+ const subs = [...new Set(items.map(p => p.subCategory).filter(Boolean))].sort();
+
+ subSelect.innerHTML = '<option value="ALL">Tutte le Sottofamiglie</option>' +
+ subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+
+ if (subs.includes(currentMainSub)) {
+ subSelect.value = currentMainSub;
+ }
+ }
+
+ function executeCatalogPrint() {
+ const selectedFam = document.getElementById('print-cat-family').value;
+ const selectedSub = document.getElementById('print-cat-subfamily').value;
+ const perPage = parseInt(document.getElementById('print-cat-per-page')?.value || '6', 10);
+
+ const itemsToPrint = catalog.filter(p => {
+ if (selectedFam !== 'ALL' && p.category !== selectedFam) return false;
+ if (selectedSub !== 'ALL' && (p.subCategory || '') !== selectedSub) return false;
+ return true;
+ });
+
+ if (!itemsToPrint.length) {
+ showToast("Nessun articolo trovato per la famiglia selezionata.");
+ return;
+ }
+
+ closeCatalogPrintModal();
+
+ const isCompact = perPage >= 8;
+ const gridColsClass = perPage === 4 ? 'grid-cols-2 gap-5' : (perPage === 6 ? 'grid-cols-2 gap-3.5' : 'grid-cols-2 gap-2.5');
+ const cardHeightClass = perPage === 4 ? 'h-[410px] p-4' : (perPage === 6 ? 'h-[285px] p-3' : 'h-[210px] p-2.5');
+ const imgBoxClass = perPage === 4 ? 'h-36 mb-2.5' : (perPage === 6 ? 'h-24 mb-1.5' : 'h-16 mb-1');
+ const qrLarge = perPage === 4;
+
+ const pagesHtml = [];
+ for (let i = 0; i < itemsToPrint.length; i += perPage) {
+ const chunk = itemsToPrint.slice(i, i + perPage);
+ const pageNum = Math.floor(i / perPage) + 1;
+ const totalPages = Math.ceil(itemsToPrint.length / perPage);
+
+ const cardsHtml = chunk.map(prod => {
+ const imgAsset = resolveProductAsset(prod, 'image');
+ const stUrl = resolvePublicDocUrl(prod, 'st');
+ const ssUrl = resolvePublicDocUrl(prod, 'sds');
+ const parsedSt = stTextCache[prod.sku] || { description: '' };
+ const descText = prod.techDesc || parsedSt.description || '';
+ const certs = getProductCertifications(prod, parsedSt);
+ const qrAndLinks = buildDualQrAndLinksBlock(stUrl, ssUrl, qrLarge);
+
+ return `
+ <div class="border border-slate-300 rounded-xl flex flex-col justify-between bg-white print-card ${cardHeightClass}">
+ <div>
+ <div class="flex items-center justify-between gap-1.5 mb-1">
+ <div class="flex items-center gap-1 min-w-0">
+ <span class="font-mono text-[10px] font-extrabold text-white bg-slate-900 px-1.5 py-0.5 rounded truncate">${escapeHtml(prod.sku)}</span>
+ ${prod.alias ? `<span class="font-mono text-[10px] font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 truncate">${escapeHtml(prod.alias)}</span>` : ''}
+ </div>
+ <div class="flex items-center gap-1 shrink-0">
+ ${certs.isEcolabel ? `<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[8px] font-bold">ECOLABEL</span>` : ''}
+ ${certs.isPmc ? `<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[8px] font-bold">PMC</span>` : ''}
+ </div>
+ </div>
+
+ <div class="${imgBoxClass} w-full bg-white rounded-lg border border-slate-100 p-1 flex items-center justify-center overflow-hidden">
+ ${imgAsset.url
+ ? `<img src="${imgAsset.url}" class="max-h-full max-w-full object-contain" />`
+ : `<div class="text-slate-300 text-[10px] font-mono">${escapeHtml(prod.alias || prod.sku)}</div>`
+ }
+ </div>
+
+ <div class="text-[9px] font-semibold uppercase tracking-wider text-indigo-600 truncate">
+ ${escapeHtml(prod.category)}${prod.subCategory ? ' • ' + escapeHtml(prod.subCategory) : ''}
+ </div>
+ <h3 class="font-extrabold text-slate-900 ${isCompact ? 'text-xs' : 'text-[13px]'} leading-snug mt-0.5 line-clamp-1">${escapeHtml(prod.name)}</h3>
+ ${(!isCompact && descText) ? `<p class="text-[10px] text-slate-600 leading-snug mt-0.5 line-clamp-1">${escapeHtml(descText)}</p>` : ''}
+ </div>
+
+ <div class="pt-1.5 mt-1 border-t border-slate-200 flex items-end justify-between gap-2">
+ <div>
+ <span class="text-[9px] uppercase font-bold text-slate-400 block">Listino / ${escapeHtml(prod.unit || 'PZ')}</span>
+ <span class="${isCompact ? 'text-base' : 'text-lg'} font-black text-slate-900 leading-none">${formatCurrency(prod.price)}</span>
+ </div>
+ <div class="shrink-0 scale-90 origin-bottom-right">
+ ${qrAndLinks}
+ </div>
+ </div>
+ </div>
+ `;
+ }).join('');
+
+ pagesHtml.push(`
+ <div class="max-w-4xl mx-auto p-5 bg-white text-slate-900 ${i > 0 ? 'print-page-break' : ''}">
+ <div class="flex justify-between items-center border-b-2 border-slate-900 pb-2.5 mb-3.5">
+ <div class="flex items-center gap-3">
+ ${companyInfo.logo ? `<img src="${companyInfo.logo}" class="h-10 object-contain" />` : ''}
+ <div>
+ <h1 class="text-sm font-extrabold text-slate-900">${escapeHtml(companyInfo.name)}</h1>
+ <p class="text-[10px] text-indigo-700 font-bold">
+ Catalogo Prodotti ${selectedFam !== 'ALL' ? '— ' + escapeHtml(selectedFam) : 'Completo'}
+ ${selectedSub !== 'ALL' ? ' (' + escapeHtml(selectedSub) + ')' : ''}
+ </p>
+ </div>
+ </div>
+ <div class="text-right text-[10px] text-slate-500">
+ <div class="font-bold text-slate-700">Pagina ${pageNum} di ${totalPages}</div>
+ <div>Aggiornato al ${new Date().toLocaleDateString('it-IT')}</div>
+ </div>
+ </div>
+
+ <div class="grid ${gridColsClass}">
+ ${cardsHtml}
+ </div>
+ </div>
+ `);
+ }
+
+ const printArea = document.getElementById('print-area');
+ printArea.innerHTML = pagesHtml.join('');
+ printArea.classList.remove('hidden');
+ setTimeout(() => { window.print(); printArea.classList.add('hidden'); }, 400);
+ }
+
+ // ==================== INVIO EMAIL / LINK CONDIVISIBILE AL CLIENTE ====================
+ function encodeOfferForUrl(record) {
+ const compact = {
+ id: record.id,
+ d: record.date,
+ v: record.validUntil,
+ c: record.client,
+ a: record.agent,
+ n: record.notes,
+ co: {
+ name: record.companySnapshot?.name || companyInfo.name,
+ vat: record.companySnapshot?.vat || companyInfo.vat,
+ contact: record.companySnapshot?.contact || companyInfo.contact,
+ address: record.companySnapshot?.address || companyInfo.address
+ },
+ it: record.items.map(i => ({
+ s: i.sku,
+ al: i.alias || '',
+ nm: i.name,
+ u: i.unit || 'PZ',
+ q: i.qty,
+ lp: i.listPrice,
+ op: i.offeredPrice,
+ st: i.publicStUrl || '',
+ ss: i.publicSsUrl || '',
+ eco: i.isEcolabel ? 1 : 0,
+ pmc: i.isPmc ? 1 : 0
+ }))
+ };
+ const jsonStr = JSON.stringify(compact);
+ const bytes = new TextEncoder().encode(jsonStr);
+ let bin = '';
+ for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+ return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+ }
+
+ function openEmailShareModal(historyRecord = null) {
+ const record = historyRecord || buildQuoteRecord();
+ if (!record) return;
+ if (!historyRecord) {
+ quoteHistory.unshift(record);
+ saveAllState(true);
+ renderHistory();
+ }
+ activeShareRecord = record;
+
+ const baseUrl = window.location.origin + window.location.pathname;
+ const encoded = encodeOfferForUrl(record);
+ const shareUrl = `${baseUrl}?offerta=${encoded}`;
+
+ document.getElementById('share-email-to').value = record.clientEmail || '';
+ document.getElementById('share-email-subject').value = `Offerta Commerciale ${record.id} - ${companyInfo.name}`;
+ document.getElementById('share-offer-url').value = shareUrl;
+
+ const itemsLines = record.items.map(i => {
+ let line = `• ${i.sku} - ${i.name} | Q.tà: ${i.qty} ${i.unit || 'PZ'} | Prezzo Offerto: ${formatCurrency(i.offeredPrice)} (Tot: ${formatCurrency(i.offeredPrice * i.qty)})`;
+ if (i.publicStUrl) line += `\n Scheda Tecnica (ST): ${i.publicStUrl}`;
+ if (i.publicSsUrl) line += `\n Scheda Sicurezza (SS): ${i.publicSsUrl}`;
+ return line;
+ }).join('\n\n');
+
+ const body = `Gentile ${record.client},\n\nin allegato e al link seguente trova la nostra Offerta Commerciale n. ${record.id} del ${record.date}:\n${shareUrl}\n\nRIEPILOGO ARTICOLI:\n${itemsLines}\n\nTOTALE NETTO OFFERTA: ${formatCurrency(record.totalNet)} (IVA esclusa)\n${record.notes ? `\nNote: ${record.notes}\n` : ''}\nCordiali saluti,\n${record.agent}\n${companyInfo.name}\n${companyInfo.contact}`;
+
+ document.getElementById('share-email-body').value = body;
+ document.getElementById('email-share-modal').classList.remove('hidden');
+ }
+
+ function closeEmailShareModal() {
+ document.getElementById('email-share-modal').classList.add('hidden');
+ }
+
+ function copyShareLink() {
+ const input = document.getElementById('share-offer-url');
+ input.select();
+ navigator.clipboard.writeText(input.value);
+ showToast("Link offerta copiato negli appunti!");
+ }
+
+ function copyEmailText() {
+ const textarea = document.getElementById('share-email-body');
+ textarea.select();
+ navigator.clipboard.writeText(textarea.value);
+ showToast("Testo email copiato!");
+ }
+
+ function launchMailClient() {
+ const to = encodeURIComponent(document.getElementById('share-email-to').value.trim());
+ const subject = encodeURIComponent(document.getElementById('share-email-subject').value.trim());
+ const body = encodeURIComponent(document.getElementById('share-email-body').value);
+ window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+ }
+
+ function downloadClientOfferHtml() {
+ if (!activeShareRecord) return;
+ const r = activeShareRecord;
+ const comp = r.companySnapshot || companyInfo;
+ const rows = r.items.map(i => `
+ <tr>
+ <td style="padding:10px;border-bottom:1px solid #e2e8f0;"><strong>${escapeHtml(i.sku)}</strong><br>${escapeHtml(i.name)}</td>
+ <td style="padding:10px;border-bottom:1px solid #e2e8f0;text-align:center;">${i.qty} ${escapeHtml(i.unit || 'PZ')}</td>
+ <td style="padding:10px;border-bottom:1px solid #e2e8f0;text-align:right;">${formatCurrency(i.offeredPrice)}</td>
+ <td style="padding:10px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:bold;">${formatCurrency(i.offeredPrice * i.qty)}</td>
+ <td style="padding:10px;border-bottom:1px solid #e2e8f0;text-align:center;">
+ ${i.publicStUrl ? `<a href="${escapeHtml(i.publicStUrl)}" target="_blank" style="display:inline-block;padding:4px 8px;background:#2563eb;color:#fff;border-radius:6px;text-decoration:none;font-size:11px;font-weight:bold;margin:2px;">Scheda Tecnica (ST)</a>` : ''}
+ ${i.publicSsUrl ? `<a href="${escapeHtml(i.publicSsUrl)}" target="_blank" style="display:inline-block;padding:4px 8px;background:#d97706;color:#fff;border-radius:6px;text-decoration:none;font-size:11px;font-weight:bold;margin:2px;">Scheda Sicurezza (SS)</a>` : ''}
+ </td>
+ </tr>
+ `).join('');
+
+ const htmlDoc = `<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><title>Offerta ${escapeHtml(r.id)}</title></head><body style="font-family:Arial,sans-serif;background:#f8fafc;padding:24px;color:#0f172a;">
+ <div style="max-width:850px;margin:auto;background:#fff;padding:28px;border-radius:16px;border:1px solid #cbd5e1;">
+ <h2 style="margin:0 0 4px 0;">${escapeHtml(comp.name)}</h2>
+ <p style="margin:0 0 16px 0;color:#64748b;font-size:12px;">${escapeHtml(comp.address)} | ${escapeHtml(comp.vat)} | ${escapeHtml(comp.contact)}</p>
+ <div style="background:#f1f5f9;padding:14px;border-radius:10px;margin-bottom:20px;">
+ <strong>Offerta:</strong> ${escapeHtml(r.id)} del ${escapeHtml(r.date)}<br>
+ <strong>Cliente:</strong> ${escapeHtml(r.client)}<br>
+ <strong>Agente:</strong> ${escapeHtml(r.agent)}
+ </div>
+ <table style="width:100%;border-collapse:collapse;font-size:13px;">
+ <thead><tr style="background:#0f172a;color:#fff;"><th style="padding:10px;text-align:left;">Articolo</th><th style="padding:10px;">Q.tà</th><th style="padding:10px;text-align:right;">Prezzo Un.</th><th style="padding:10px;text-align:right;">Totale</th><th style="padding:10px;">Documenti ST / SS</th></tr></thead>
+ <tbody>${rows}</tbody>
+ </table>
+ <h3 style="text-align:right;margin-top:20px;color:#4338ca;">Totale Netto Offerta: ${formatCurrency(r.totalNet)} (IVA esclusa)</h3>
+ </div></body></html>`;
+
+ const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+ const a = document.createElement('a');
+ a.href = URL.createObjectURL(blob);
+ a.download = `${r.id}_${r.client.replace(/[^a-zA-Z0-9]/g, '_')}.html`;
+ a.click();
+ }
+
+ function renderSharedOfferPage(encodedPayload) {
+ const viewer = document.getElementById('shared-offer-viewer');
+ viewer.classList.remove('hidden');
+ try {
+ const normB64 = encodedPayload.replace(/-/g, '+').replace(/_/g, '/');
+ const padLen = (4 - (normB64.length % 4)) % 4;
+ const binStr = atob(normB64 + '='.repeat(padLen));
+ const bytes = new Uint8Array(binStr.length);
+ for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+ const jsonStr = new TextDecoder().decode(bytes);
+ const data = JSON.parse(jsonStr);
+ const totalNet = data.it.reduce((s, i) => s + (i.op * i.q), 0);
+
+ const rowsHtml = data.it.map(i => `
+ <tr class="border-b border-slate-200">
+ <td class="py-3 px-3">
+ <div class="font-mono text-xs font-bold text-indigo-600">${escapeHtml(i.s)} ${i.al ? `(${escapeHtml(i.al)})` : ''}</div>
+ <div class="font-bold text-slate-900 text-sm">${escapeHtml(i.nm)}</div>
+ </td>
+ <td class="py-3 px-3 text-center font-semibold text-sm">${i.q} ${escapeHtml(i.u)}</td>
+ <td class="py-3 px-3 text-right font-bold text-slate-900 text-sm">${formatCurrency(i.op)}</td>
+ <td class="py-3 px-3 text-right font-extrabold text-indigo-700 text-sm">${formatCurrency(i.op * i.q)}</td>
+ <td class="py-3 px-3 text-center">
+ <div class="flex flex-wrap justify-center gap-1.5">
+ ${i.st ? `<a href="${escapeHtml(i.st)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs"><i class="fa-solid fa-file-pdf mr-1"></i> ST</a>` : ''}
+ ${i.ss ? `<a href="${escapeHtml(i.ss)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs"><i class="fa-solid fa-triangle-exclamation mr-1"></i> SS</a>` : ''}
+ ${(!i.st && !i.ss) ? `<span class="text-xs text-slate-400">—</span>` : ''}
+ </div>
+ </td>
+ </tr>
+ `).join('');
+
+ viewer.innerHTML = `
+ <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8 space-y-6">
+ <div class="flex flex-col sm:flex-row justify-between items-start gap-4 border-b border-slate-200 pb-5">
+ <div>
+ <h1 class="text-xl font-extrabold text-slate-900">${escapeHtml(data.co?.name || 'Offerta Commerciale')}</h1>
+ <p class="text-xs text-slate-500">${escapeHtml(data.co?.address || '')} • ${escapeHtml(data.co?.vat || '')}</p>
+ <p class="text-xs text-slate-500">${escapeHtml(data.co?.contact || '')}</p>
+ </div>
+ <div class="sm:text-right">
+ <span class="inline-block bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-1">Offerta ${escapeHtml(data.id)}</span>
+ <div class="text-xs text-slate-500">Data: ${escapeHtml(data.d)}</div>
+ </div>
+ </div>
+ <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-wrap justify-between gap-4 text-sm">
+ <div><span class="text-xs text-slate-400 uppercase font-bold block">Cliente</span><strong>${escapeHtml(data.c)}</strong></div>
+ <div><span class="text-xs text-slate-400 uppercase font-bold block">Agente</span><strong>${escapeHtml(data.a)}</strong></div>
+ </div>
+ <div class="overflow-x-auto">
+ <table class="w-full text-left border-collapse">
+ <thead>
+ <tr class="bg-slate-900 text-white text-xs uppercase">
+ <th class="py-2.5 px-3 rounded-tl-xl">Articolo</th>
+ <th class="py-2.5 px-3 text-center">Q.tà</th>
+ <th class="py-2.5 px-3 text-right">Prezzo Un.</th>
+ <th class="py-2.5 px-3 text-right">Totale</th>
+ <th class="py-2.5 px-3 text-center rounded-tr-xl">Schede ST / SS</th>
+ </tr>
+ </thead>
+ <tbody>${rowsHtml}</tbody>
+ </table>
+ </div>
+ <div class="flex justify-between items-center pt-4 border-t border-slate-200">
+ <div class="text-xs text-slate-500">${data.n ? `<strong>Note:</strong> ${escapeHtml(data.n)}` : 'Prezzi IVA esclusa.'}</div>
+ <div class="text-right">
+ <span class="text-xs text-slate-500 block">Totale Netto Offerta</span>
+ <span class="text-2xl font-extrabold text-indigo-700">${formatCurrency(totalNet)}</span>
+ </div>
+ </div>
+ </div>
+ `;
+ } catch (e) {
+ viewer.innerHTML = `<div class="max-w-md mx-auto bg-white p-6 rounded-2xl shadow text-center text-rose-600 font-bold">Link offerta non valido o corrotto.</div>`;
+ }
+ }
+
+ // ==================== STORICO OFFERTE ====================
+ function renderHistory() {
+ const container = document.getElementById('history-list');
+ const clearBtn = document.getElementById('btn-clear-history');
+ document.getElementById('badge-history-count').textContent = quoteHistory.length;
+
+ if (!quoteHistory.length) {
+ if (clearBtn) clearBtn.classList.add('hidden');
+ container.innerHTML = `<div class="col-span-full bg-white p-10 rounded-2xl border border-dashed border-slate-300 text-center text-slate-400 text-sm">Nessuna offerta salvata nello storico.</div>`;
+ return;
+ }
+
+ if (clearBtn) clearBtn.classList.remove('hidden');
+
+ container.innerHTML = quoteHistory.map((q, idx) => `
+ <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3 hover:border-indigo-200 transition">
+ <div>
+ <div class="flex justify-between items-center text-xs mb-1">
+ <span class="font-mono font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">${escapeHtml(q.id)}</span>
+ <span class="text-slate-400">${escapeHtml(q.date)}</span>
+ </div>
+ <h4 class="font-bold text-slate-900 text-base">${escapeHtml(q.client)}</h4>
+ <p class="text-xs text-slate-500 mt-0.5">Agente: ${escapeHtml(q.agent)} • ${q.items.length} articoli</p>
+ </div>
+ <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-1.5">
+ <span class="font-extrabold text-slate-900 text-sm">${formatCurrency(q.totalNet)}</span>
+ <div class="flex items-center gap-1">
+ <button onclick="printQuoteRecord(quoteHistory[${idx}])" class="px-2 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-semibold" title="Stampa PDF">
+ <i class="fa-solid fa-print"></i>
+ </button>
+ <button onclick="openEmailShareModal(quoteHistory[${idx}])" class="px-2 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-xs font-semibold" title="Invia Email / Link">
+ <i class="fa-solid fa-envelope"></i>
+ </button>
+ <button onclick="loadQuoteFromHistory(${idx})" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold" title="Carica nel configuratore">
+ <i class="fa-solid fa-copy"></i>
+ </button>
+ <button onclick="deleteQuoteFromHistory(${idx})" class="px-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-xs font-semibold" title="Elimina">
+ <i class="fa-solid fa-trash-can"></i>
+ </button>
+ </div>
+ </div>
+ </div>
+ `).join('');
+ }
+
+ async function deleteQuoteFromHistory(idx) {
+ const target = quoteHistory[idx];
+ if (!target) return;
+ if (!confirm(`Vuoi eliminare definitivamente l'offerta ${target.id} per "${target.client}"?`)) return;
+ quoteHistory.splice(idx, 1);
+ await saveAllState(true);
+ renderHistory();
+ showToast(`Offerta ${target.id} eliminata.`);
+ }
+
+ async function clearAllHistory() {
+ if (!quoteHistory.length) return;
+ if (!confirm(`Sei sicuro di voler eliminare tutte le ${quoteHistory.length} offerte dallo storico?`)) return;
+ quoteHistory = [];
+ await saveAllState(true);
+ renderHistory();
+ showToast("Storico offerte svuotato.");
+ }
+
+ function loadQuoteFromHistory(idx) {
+ const q = quoteHistory[idx];
+ currentQuote = JSON.parse(JSON.stringify(q.items));
+ document.getElementById('quote-client').value = q.client;
+ document.getElementById('quote-client-email').value = q.clientEmail || '';
+ document.getElementById('quote-client-address').value = q.clientAddress || '';
+document.getElementById('quote-client-vat').value = q.clientVat || '';
+document.getElementById('quote-client-contact').value = q.clientContact || '';
+ document.getElementById('quote-agent').value = q.agent;
+ document.getElementById('quote-notes').value = q.notes;
+ document.getElementById('quote-free-shipping').value = q.freeShippingTerms !== undefined ? q.freeShippingTerms : 'Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)';
+ saveAllState(false);
+ renderCatalog();
+ renderQuote();
+ switchTab('catalog');
+ showToast(`Offerta ${q.id} caricata!`);
+ }
+
+ // ==================== IMPORTAZIONE LISTINO CSV & IMPORT LINK GOOGLE DRIVE (ST / SS / IMG) ====================
+ function parseCSVLine(line, delimiter = ';') {
+ const result = [];
+ let current = '', inQuotes = false;
+ for (let i = 0; i < line.length; i++) {
+ const ch = line[i];
+ if (ch === '"') {
+ if (inQuotes && line[i + 1] === '"') { current += '"'; i++; }
+ else inQuotes = !inQuotes;
+ } else if (ch === delimiter && !inQuotes) {
+ result.push(current.trim());
+ current = '';
+ } else current += ch;
+ }
+ result.push(current.trim());
+ return result;
+ }
+
+ function parseItalianNumber(val) {
+ if (typeof val === 'number') return val;
+ if (!val) return 0;
+ let str = String(val).replace(/[€$\s]/g, '').trim();
+ if (str.includes(',') && str.includes('.')) str = str.replace(/\./g, '').replace(',', '.');
+ else if (str.includes(',')) str = str.replace(',', '.');
+ const num = parseFloat(str);
+ return isNaN(num) ? 0 : num;
+ }
+
+ async function handleFileImport(event) {
+ if (!isTonyusAdmin()) return;
+ const file = event.target.files[0];
+ if (!file) return;
+ const reader = new FileReader();
+ reader.onload = async function(e) {
+ try {
+ const content = e.target.result;
+ if (file.name.toLowerCase().endsWith('.json')) {
+ const parsed = JSON.parse(content);
+ if (Array.isArray(parsed)) catalog = parsed;
+ } else {
+ const lines = content.split(/\r?\n/).filter(l => l.trim().length > 0);
+ if (lines.length < 2) return showToast("File CSV vuoto.");
+ const delimiter = (lines[0].match(/;/g) || []).length >= (lines[0].match(/,/g) || []).length ? ';' : ',';
+ const headers = parseCSVLine(lines[0], delimiter).map(h => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
+
+ // Rilevamento tracciato gestionale a 15 colonne:
+ // Col A (0)=Codice art, B (1)=Descrizione, C (2)=Stato, D (3)=UM, E (4)=Prezzo lordo acq,
+ // F..I (5..8)=4 sconti acquisto, J (9)=Codice interno/Alias, K (10)=Cod fam, L (11)=Desc fam,
+ // M (12)=Cod sottofam, N (13)=Desc sottofam, O (14)=Prezzo lordo vendita
+ const isTracciatoGestionale = headers.length >= 15 && headers[0].startsWith('codiceart') && headers[4].startsWith('prezzolord');
+
+ const imported = [];
+ for (let i = 1; i < lines.length; i++) {
+ const cols = parseCSVLine(lines[i], delimiter);
+ if (cols.length < 2) continue;
+
+ if (isTracciatoGestionale) {
+ const sku = (cols[0] || '').trim();
+ const name = (cols[1] || '').trim();
+ if (!sku && !name) continue;
+let rawStatus = (cols[2] || 'In uso').trim();
+if (/dismess/i.test(rawStatus)) continue;
+if (/in\s*produzione/i.test(rawStatus)) rawStatus = 'A richiesta';
+
+ const grossPurchase = parseItalianNumber(cols[4]);
+ const sc1 = parseItalianNumber(cols[5]);
+ const sc2 = parseItalianNumber(cols[6]);
+ const sc3 = parseItalianNumber(cols[7]);
+ const sc4 = parseItalianNumber(cols[8]);
+ const purchaseNet = grossPurchase * (1 - sc1 / 100) * (1 - sc2 / 100) * (1 - sc3 / 100) * (1 - sc4 / 100);
+
+ const alias = (cols[9] || '').trim();
+ const category = (cols[11] || cols[10] || 'Generale').trim();
+ const subCategory = (cols[13] || cols[12] || '').trim();
+ const sellPrice = parseItalianNumber(cols[14]);
+
+ const existing = catalog.find(p => p.sku === sku);
+
+ imported.push({
+ sku: sku,
+ alias: alias,
+ name: name,
+ category: category,
+ subCategory: subCategory,
+ status: rawStatus,
+ purchaseNet: parseFloat(purchaseNet.toFixed(4)),
+ price: sellPrice,
+ unit: (cols[3] || 'PZ').trim().toUpperCase(),
+ image: cols[15] ? cols[15].trim() : (existing ? existing.image : ''),
+ stUrl: cols[16] ? cols[16].trim() : (existing ? existing.stUrl : ''),
+ sdsUrl: cols[17] ? cols[17].trim() : (existing ? existing.sdsUrl : ''),
+ techDesc: existing ? (existing.techDesc || '') : ''
+ });
+ } else {
+ const findCol = (keys) => headers.findIndex(h => keys.some(k => h === k || h.includes(k)));
+ const idxAlias = findCol(['alias', 'codiceinterno', 'interno']);
+ const idxSku = findCol(['codicearticolo', 'codice', 'sku', 'art']);
+ const idxName = findCol(['descrizionearticolo', 'descrizione', 'articolo', 'nome']);
+ const idxFam = findCol(['descrizionefamiglia', 'famiglia', 'categoria']);
+ const idxSubFam = findCol(['descrizionesottofamiglia', 'sottofamiglia', 'sottocategoria']);
+ const idxStatus = findCol(['stato', 'status']);
+ const idxCostNet = findCol(['nettoacquisto', 'netto', 'costo']);
+ const idxPrice = findCol(['prezzolistino', 'listino', 'prezzo']);
+ const idxUnit = findCol(['um', 'unita']);
+ const idxImage = findCol(['immagine', 'foto', 'image', 'urlimmagine']);
+ const idxSt = findCol(['schedatecnica', 'st', 'urlst']);
+ const idxSds = findCol(['schedasicurezza', 'sds', 'ss', 'urlss']);
+
+ const sku = (idxSku !== -1 ? cols[idxSku] : cols[1]) || '';
+ const alias = (idxAlias !== -1 ? cols[idxAlias] : cols[0]) || '';
+ const name = (idxName !== -1 ? cols[idxName] : cols[2]) || '';
+ if (!sku && !name) continue;
+let rawStatus = (idxStatus !== -1 && cols[idxStatus] ? cols[idxStatus] : 'In uso').trim();
+if (/dismess/i.test(rawStatus)) continue;
+if (/in\s*produzione/i.test(rawStatus)) rawStatus = 'A richiesta';
+ const existing = catalog.find(p => p.sku === sku.trim());
+
+ imported.push({
+ sku: sku.trim(),
+ alias: alias.trim(),
+ name: name.trim(),
+ category: (idxFam !== -1 && cols[idxFam] ? cols[idxFam] : 'Generale').trim(),
+ subCategory: (idxSubFam !== -1 && cols[idxSubFam] ? cols[idxSubFam] : '').trim(),
+ status: rawStatus,
+ purchaseNet: idxCostNet !== -1 ? parseItalianNumber(cols[idxCostNet]) : 0,
+ price: idxPrice !== -1 ? parseItalianNumber(cols[idxPrice]) : 0,
+ unit: (idxUnit !== -1 && cols[idxUnit] ? cols[idxUnit] : 'PZ').trim().toUpperCase(),
+ image: idxImage !== -1 && cols[idxImage] ? cols[idxImage].trim() : (existing ? existing.image : ''),
+ stUrl: idxSt !== -1 && cols[idxSt] ? cols[idxSt].trim() : (existing ? existing.stUrl : ''),
+ sdsUrl: idxSds !== -1 && cols[idxSds] ? cols[idxSds].trim() : (existing ? existing.sdsUrl : ''),
+ techDesc: existing ? (existing.techDesc || '') : ''
+ });
+ }
+ }
+ if (imported.length) catalog = imported;
+ }
+ await saveAllState(true);
+ refreshAllUI();
+ showToast(`Importati ${catalog.length} articoli!`);
+ } catch (err) {
+ showToast("Errore durante l'importazione.");
+ }
+ event.target.value = '';
+ };
+ reader.readAsText(file, 'UTF-8');
+ }
+
+ async function handleDriveLinksImport(event) {
+ if (!isTonyusAdmin()) return;
+ const file = event.target.files[0];
+ if (!file) return;
+ if (!catalog.length) {
+ showToast("Importa prima il Listino Prodotti!");
+ event.target.value = '';
+ return;
+ }
+
+ const reader = new FileReader();
+ reader.onload = async function(e) {
+ try {
+ const content = e.target.result;
+ const lines = content.split(/\r?\n/).filter(l => l.trim().length > 0);
+ if (lines.length < 2) return showToast("File CSV Link Drive vuoto.");
+
+ const delimiter = (lines[0].match(/;/g) || []).length >= (lines[0].match(/,/g) || []).length ? ';' : ',';
+ const headers = parseCSVLine(lines[0], delimiter).map(h => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
+
+ const idxFile = headers.findIndex(h => h.includes('nomefile') || h === 'file' || h === 'nome');
+ const idxType = headers.findIndex(h => h === 'tipo' || h === 'type' || h === 'categoria');
+ const idxCode = headers.findIndex(h => h === 'codice' || h.includes('sku') || h.includes('alias') || h.includes('articolo'));
+ const idxUrl = headers.findIndex(h => h.includes('linkdrive') || h.includes('link') || h.includes('url'));
+
+ let matchedCount = 0;
+
+ for (let i = 1; i < lines.length; i++) {
+ const cols = parseCSVLine(lines[i], delimiter);
+ const rawFileName = idxFile !== -1 ? (cols[idxFile] || '').trim() : (cols[0] || '').trim();
+ const rawType = idxType !== -1 ? (cols[idxType] || '').trim().toUpperCase() : (cols[1] || '').trim().toUpperCase();
+ const rawCode = idxCode !== -1 ? (cols[idxCode] || '').trim() : (cols[2] || '').trim();
+ const rawUrl = idxUrl !== -1 ? (cols[idxUrl] || '').trim() : (cols[3] || '').trim();
+
+ if (!rawUrl || !rawUrl.startsWith('http')) continue;
+
+ const combinedCheck = `${rawFileName} ${rawCode}`.toLowerCase();
+ let docType = '';
+
+ if (rawType === 'IMG' || rawType.includes('IMMAGIN') || rawType.includes('FOTO') || /\.(jpg|jpeg|png|webp|gif)$/i.test(rawFileName)) {
+ docType = 'IMG';
+ } else if (
+ rawType === 'SS' || rawType === 'SDS' || rawType === 'MSDS' || rawType.includes('SICUREZ') ||
+ /(^|[^a-z0-9])(ss|sds|msds|sicurezza)([^a-z0-9]|$)/i.test(combinedCheck)
+ ) {
+ docType = 'SS';
+ } else {
+ docType = 'ST';
+ }
+
+ // Pulisce il codice rimuovendo estensione e suffissi/prefissi ST, SS, TDS, MSDS, REV...
+ let codeCandidate = (rawCode || rawFileName)
+ .replace(/\.[^.]+$/, '')
+ .replace(/\s*-\s*(msds|tds|st|ss|sds)\s*-\s*it\b.*$/i, '')
+ .replace(/^(st|ss|sds|msds|tds|img)[_\-\s]+/i, '')
+ .replace(/[_\-\s]+(st|ss|sds|msds|tds|img)$/i, '')
+ .trim();
+
+ const normCode = normalizeToken(codeCandidate);
+ if (!normCode) continue;
+
+ let matchingProducts = catalog.filter(p =>
+ normalizeToken(p.sku) === normCode || normalizeToken(p.alias) === normCode
+ );
+
+ // Fallback per schede nominate con il nome commerciale (es. "GC GRILL CLEAN - TDS - IT - 504")
+ if (!matchingProducts.length && docType !== 'IMG' && normCode.length >= 6) {
+ matchingProducts = catalog.filter(p => normalizeToken(p.name).includes(normCode));
+ }
+
+ matchingProducts.forEach(prod => {
+ if (docType === 'ST') {
+ prod.stUrl = rawUrl;
+ matchedCount++;
+ } else if (docType === 'SS') {
+ prod.sdsUrl = rawUrl;
+ matchedCount++;
+ } else if (docType === 'IMG') {
+ prod.image = rawUrl;
+ matchedCount++;
+ }
+ });
+ }
+
+ await saveAllState(true);
+ refreshAllUI();
+ showToast(`Collegati ${matchedCount} file Drive (ST / SS / IMG) al catalogo!`);
+ } catch (err) {
+ showToast("Errore nella lettura del CSV Link Drive.");
+ }
+ event.target.value = '';
+ };
+ reader.readAsText(file, 'UTF-8');
+ }
+
+ // ==================== GESTIONE PRODOTTI & COPERTINE (SOLO TONYUS) ====================
+ function renderFamilyMediaManager() {
+ if (!isTonyusAdmin()) return;
+ const container = document.getElementById('family-media-manager');
+ const families = [...new Set(catalog.map(p => p.category).filter(Boolean))].sort();
+ if (!families.length) {
+ container.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-400 text-sm">Importa prima un listino per gestire le copertine delle famiglie.</div>`;
+ return;
+ }
+
+ container.innerHTML = families.map(fam => {
+ const imgUrl = resolveCategoryImage(fam);
+ const safeKey = fam.replace(/'/g, "\\'");
+ return `
+ <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center gap-4">
+ <div class="w-20 h-16 rounded-xl bg-slate-50 border border-slate-200 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+ ${imgUrl ? `<img src="${imgUrl}" class="max-h-full max-w-full object-contain" />` : `<i class="fa-regular fa-image text-slate-300 text-xl"></i>`}
+ </div>
+ <div class="flex-1 min-w-0">
+ <div class="text-[10px] uppercase font-bold text-indigo-600">Famiglia</div>
+ <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(fam)}</h4>
+ <label class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold cursor-pointer transition">
+ <i class="fa-solid fa-upload"></i> Carica Foto
+ <input type="file" accept="image/*" onchange="uploadCategoryImage(event, '${safeKey}')" class="hidden" />
+ </label>
+ </div>
+ </div>
+ `;
+ }).join('');
+ }
+
+ function renderManageTable() {
+ if (!isTonyusAdmin()) return;
+ const q = (document.getElementById('manage-search')?.value || '').toLowerCase().trim();
+ const filtered = catalog.filter(p =>
+ !q || [p.sku, p.alias, p.name, p.category, p.subCategory].join(' ').toLowerCase().includes(q)
+ );
+ document.getElementById('manage-count-label').textContent = `${filtered.length} articoli`;
+ document.getElementById('manage-table-body').innerHTML = filtered.slice(0, 150).map(p => {
+ const realIdx = catalog.findIndex(item => item.sku === p.sku);
+ const stAsset = resolveProductAsset(p, 'st');
+ const ssAsset = resolveProductAsset(p, 'sds');
+ const imgAsset = resolveProductAsset(p, 'image');
+ return `
+ <tr class="hover:bg-slate-50">
+ <td class="py-2.5 px-4 font-mono text-xs">
+ <div class="font-bold text-indigo-600">${escapeHtml(p.sku)}</div>
+ ${p.alias ? `<div class="text-slate-400">${escapeHtml(p.alias)}</div>` : ''}
+ </td>
+ <td class="py-2.5 px-4">
+ <div class="font-semibold text-slate-800 text-xs">${escapeHtml(p.name)}</div>
+ <div class="flex items-center gap-1.5 mt-1">
+ <span class="text-[10px] px-1.5 py-0.2 rounded ${getStatusBadgeStyle(p.status)}">${escapeHtml(p.status || 'In uso')}</span>
+ ${imgAsset.url ? `<span class="text-[10px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-700 font-bold">IMG ✓</span>` : ''}
+ ${stAsset.url ? `<a href="${stAsset.url}" target="_blank" class="text-[10px] px-1.5 py-0.2 rounded bg-blue-100 text-blue-700 font-bold hover:underline">ST ✓</a>` : ''}
+ ${ssAsset.url ? `<a href="${ssAsset.url}" target="_blank" class="text-[10px] px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-bold hover:underline">SS ✓</a>` : ''}
+ </div>
+ </td>
+ <td class="py-2.5 px-4 text-xs text-slate-600">
+ <div class="font-semibold">${escapeHtml(p.category)}</div>
+ ${p.subCategory ? `<div class="text-[11px] text-slate-400">${escapeHtml(p.subCategory)}</div>` : ''}
+ </td>
+ <td class="py-2.5 px-4 text-right text-xs text-slate-600">${formatCurrency(p.purchaseNet)}</td>
+ <td class="py-2.5 px-4 text-right font-bold text-slate-900 text-xs">${formatCurrency(p.price)}</td>
+ <td class="py-2.5 px-4 text-right space-x-1">
+ <button onclick="openProductModal(${realIdx})" class="p-1.5 text-slate-400 hover:text-indigo-600" title="Modifica articolo e link ST/SS"><i class="fa-solid fa-pen"></i></button>
+ <button onclick="deleteProduct(${realIdx})" class="p-1.5 text-slate-400 hover:text-rose-600" title="Elimina"><i class="fa-solid fa-trash"></i></button>
+ </td>
+ </tr>
+ `;
+ }).join('');
+ }
+
+ function openProductModal(index = -1) {
+ if (!isTonyusAdmin()) return;
+ document.getElementById('prod-edit-index').value = index;
+ if (index >= 0) {
+ const p = catalog[index];
+ document.getElementById('modal-title').textContent = 'Modifica Articolo';
+ document.getElementById('prod-sku').value = p.sku || '';
+ document.getElementById('prod-alias').value = p.alias || '';
+ document.getElementById('prod-category').value = p.category || '';
+ document.getElementById('prod-subcategory').value = p.subCategory || '';
+ document.getElementById('prod-name').value = p.name || '';
+ document.getElementById('prod-tech-desc').value = p.techDesc || '';
+ document.getElementById('prod-cost-net').value = p.purchaseNet || 0;
+ document.getElementById('prod-price').value = p.price || 0;
+ document.getElementById('prod-unit').value = p.unit || 'PZ';
+ document.getElementById('prod-status').value = p.status || 'In uso';
+ document.getElementById('prod-image').value = p.image || '';
+ document.getElementById('prod-st').value = p.stUrl || '';
+ document.getElementById('prod-sds').value = p.sdsUrl || '';
+ } else {
+ document.getElementById('modal-title').textContent = 'Nuovo Articolo';
+ document.getElementById('product-form').reset();
+ }
+ document.getElementById('product-modal').classList.remove('hidden');
+ }
+
+ function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
+
+ async function saveProductFromModal(e) {
+ e.preventDefault();
+ if (!isTonyusAdmin()) return;
+ const idx = parseInt(document.getElementById('prod-edit-index').value, 10);
+ const prodObj = {
+ sku: document.getElementById('prod-sku').value.trim().toUpperCase(),
+ alias: document.getElementById('prod-alias').value.trim().toUpperCase(),
+ category: document.getElementById('prod-category').value.trim() || 'Generale',
+ subCategory: document.getElementById('prod-subcategory').value.trim(),
+ name: document.getElementById('prod-name').value.trim(),
+ techDesc: document.getElementById('prod-tech-desc').value.trim(),
+ purchaseNet: parseFloat(document.getElementById('prod-cost-net').value) || 0,
+ price: parseFloat(document.getElementById('prod-price').value) || 0,
+ unit: document.getElementById('prod-unit').value.trim().toUpperCase() || 'PZ',
+ status: document.getElementById('prod-status').value,
+ image: document.getElementById('prod-image').value.trim(),
+ stUrl: document.getElementById('prod-st').value.trim(),
+ sdsUrl: document.getElementById('prod-sds').value.trim()
+ };
+ if (idx >= 0) catalog[idx] = prodObj;
+ else catalog.unshift(prodObj);
+ await saveAllState(true);
+ closeProductModal();
+ refreshAllUI();
+ showToast("Articolo salvato!");
+ }
+
+ async function deleteProduct(idx) {
+ if (!isTonyusAdmin()) return;
+ if (!confirm("Eliminare questo articolo?")) return;
+ catalog.splice(idx, 1);
+ await saveAllState(true);
+ refreshAllUI();
+ }
+
+ async function clearCatalogData() {
+ if (!isTonyusAdmin()) return;
+ if (!confirm("Svuotare l'intero catalogo?")) return;
+ catalog = [];
+ await saveAllState(true);
+ refreshAllUI();
+ }
+
+ function exportCatalogCSV() {
+ const headers = ['Codice Interno', 'Codice Articolo', 'Descrizione Articolo', 'Famiglia', 'Sottofamiglia', 'Stato', 'Netto Acquisto', 'Prezzo Listino', 'UM', 'Immagine', 'Scheda Tecnica', 'Scheda Sicurezza'];
+ const rows = catalog.map(p => [
+ p.alias || '', p.sku, `"${(p.name || '').replace(/"/g, '""')}"`, p.category, p.subCategory || '', p.status || 'In uso',
+ (p.purchaseNet || 0).toFixed(4).replace('.', ','), (p.price || 0).toFixed(2).replace('.', ','), p.unit || 'PZ',
+ p.image || '', p.stUrl || '', p.sdsUrl || ''
+ ].join(';'));
+ const blob = new Blob(['\uFEFF' + [headers.join(';'), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+ const a = document.createElement('a');
+ a.href = URL.createObjectURL(blob);
+ a.download = `listino_b2b_${new Date().toISOString().slice(0,10)}.csv`;
+ a.click();
+ }
+
+ function exportCatalogJSON() {
+ const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: 'application/json' });
+ const a = document.createElement('a');
+ a.href = URL.createObjectURL(blob);
+ a.download = `catalogo_b2b_${new Date().toISOString().slice(0,10)}.json`;
+ a.click();
+ }
+
+ // ==================== IMPOSTAZIONI AZIENDA & NAVIGAZIONE ====================
+ function toggleGasGuide() {
+ document.getElementById('gas-guide-box').classList.toggle('hidden');
+ }
+
+ function loadSettingsFields() {
+ document.getElementById('set-company-name').value = companyInfo.name || '';
+ document.getElementById('set-company-tagline').value = companyInfo.tagline || '';
+ document.getElementById('set-company-vat').value = companyInfo.vat || '';
+ document.getElementById('set-company-contact').value = companyInfo.contact || '';
+ document.getElementById('set-company-address').value = companyInfo.address || '';
+ document.getElementById('set-docs-base-url').value = companyInfo.docsBaseUrl || '';
+ document.getElementById('set-cloud-api-url').value = companyInfo.cloudApiUrl || '';
+ renderLogoPreview();
+ }
+
+ function renderLogoPreview() {
+ const preview = document.getElementById('settings-logo-preview');
+ const placeholder = document.getElementById('settings-logo-placeholder');
+ const removeBtn = document.getElementById('btn-remove-logo');
+ if (companyInfo.logo) {
+ preview.src = companyInfo.logo;
+ preview.classList.remove('hidden');
+ placeholder.classList.add('hidden');
+ removeBtn.classList.remove('hidden');
+ } else {
+ preview.src = '';
+ preview.classList.add('hidden');
+ placeholder.classList.remove('hidden');
+ removeBtn.classList.add('hidden');
+ }
+ }
+
+ function handleLogoUpload(event) {
+ const file = event.target.files[0];
+ if (!file) return;
+ const reader = new FileReader();
+ reader.onload = function(e) {
+ const img = new Image();
+ img.onload = function() {
+ const canvas = document.createElement('canvas');
+ const ratio = Math.min(450 / img.width, 160 / img.height, 1);
+ canvas.width = Math.round(img.width * ratio);
+ canvas.height = Math.round(img.height * ratio);
+ canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+ companyInfo.logo = canvas.toDataURL('image/png');
+ renderLogoPreview();
+ updateCompanyBrandingUI();
+ };
+ img.src = e.target.result;
+ };
+ reader.readAsDataURL(file);
+ }
+
+ function removeCompanyLogo() {
+ companyInfo.logo = '';
+ renderLogoPreview();
+ updateCompanyBrandingUI();
+ }
+
+ async function saveCompanySettings() {
+ companyInfo.name = document.getElementById('set-company-name').value.trim() || 'La Tua Azienda S.r.l.';
+ companyInfo.tagline = document.getElementById('set-company-tagline').value.trim();
+ companyInfo.vat = document.getElementById('set-company-vat').value.trim();
+ companyInfo.contact = document.getElementById('set-company-contact').value.trim();
+ companyInfo.address = document.getElementById('set-company-address').value.trim();
+ if (isTonyusAdmin()) {
+ companyInfo.docsBaseUrl = document.getElementById('set-docs-base-url').value.trim();
+ companyInfo.cloudApiUrl = document.getElementById('set-cloud-api-url').value.trim();
+ }
+ await saveAllState(true);
+ updateCompanyBrandingUI();
+ if (companyInfo.cloudApiUrl) {
+ document.getElementById('btn-cloud-sync').classList.remove('hidden');
+ document.getElementById('btn-cloud-sync').classList.add('flex');
+ }
+ showToast("Impostazioni salvate!");
+ }
+
+ function updateCompanyBrandingUI() {
+ const banner = document.getElementById('quote-company-banner');
+ if (!banner) return;
+ banner.innerHTML = `
+ ${companyInfo.logo
+ ? `<div class="h-6 w-12 bg-slate-50 rounded border border-slate-100 p-0.5 flex items-center justify-center shrink-0"><img src="${companyInfo.logo}" class="max-h-full max-w-full object-contain" /></div>`
+ : `<div class="w-6 h-6 rounded bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 text-[10px]"><i class="fa-solid fa-building"></i></div>`
+ }
+ <div class="min-w-0 flex-1">
+ <div class="text-[11px] font-bold text-slate-800 truncate">${escapeHtml(companyInfo.name)}</div>
+ </div>
+ <i class="fa-solid fa-pen text-[9px] text-slate-400"></i>
+ `;
+ }
+
+ function switchTab(tabName) {
+ // Protezione accesso ai tab amministrativi solo per Tonyus
+ if ((tabName === 'manage' || tabName === 'families') && !isTonyusAdmin()) {
+ showToast("Accesso riservato all'amministratore.");
+ return;
+ }
+
+ ['catalog', 'families', 'manage', 'history', 'settings'].forEach(t => {
+ const sec = document.getElementById(`tab-${t}`);
+ const btn = document.getElementById(`nav-${t}`);
+ if (!sec || !btn) return;
+ if (t === tabName) {
+ sec.classList.remove('hidden');
+ btn.classList.add('bg-indigo-600', 'text-white', 'shadow');
+ btn.classList.remove('text-slate-300', 'hover:bg-slate-700');
+ } else {
+ sec.classList.add('hidden');
+ btn.classList.remove('bg-indigo-600', 'text-white', 'shadow');
+ btn.classList.add('text-slate-300', 'hover:bg-slate-700');
+ }
+ });
+ if (tabName === 'manage') renderManageTable();
+ if (tabName === 'families') renderFamilyMediaManager();
+ if (tabName === 'history') renderHistory();
+ }
+
+ document.addEventListener('DOMContentLoaded', () => {
+ const draftIds = [
+ 'quote-client', 'quote-client-email', 'quote-client-address',
+ 'quote-client-vat', 'quote-client-contact', 'quote-agent',
+ 'quote-valid-until', 'global-discount-input', 'quote-notes',
+ 'quote-free-shipping', 'include-images-in-pdf', 'include-details-in-pdf'
+ ];
+ draftIds.forEach(id => {
+ const el = document.getElementById(id);
+ if (el) {
+ const evt = (el.type === 'checkbox' || el.tagName === 'SELECT' || el.type === 'date') ? 'change' : 'input';
+ el.addEventListener(evt, () => saveAllState(false));
+ }
+ });
+ });
+
+ </script>
+</body>
+</html>
