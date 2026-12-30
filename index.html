@@ -342,6 +342,9 @@
  <i class="fa-solid fa-file-import"></i> Importa Listino (CSV/JSON)
  <input type="file" id="import-file-input" accept=".csv,.json" onchange="handleFileImport(event)" class="hidden" />
  </label>
+ <button onclick="aggiornaDaDrive()" class="bg-amber-500 hover:bg-amber-600 text-white px-3.5 py-2.5 rounded-xl text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+ <i class="fa-solid fa-arrows-rotate"></i> Aggiorna da Drive
+ </button>
  <label class="cursor-pointer bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2.5 rounded-xl text-xs font-semibold shadow-sm transition flex items-center gap-1.5" title="Carica il CSV con i link diretti Drive per ST, SS e IMG">
  <i class="fa-brands fa-google-drive"></i> Importa Link Drive (CSV)
  <input type="file" id="import-drive-links-input" accept=".csv" onchange="handleDriveLinksImport(event)" class="hidden" />
@@ -2874,12 +2877,43 @@ if (/in\s*produzione/i.test(rawStatus)) rawStatus = 'A richiesta';
  await saveAllState(true);
  refreshAllUI();
  showToast(`Collegati ${matchedCount} file Drive (ST / SS / IMG) al catalogo!`);
+ if (event.onDone) event.onDone(matchedCount);
  } catch (err) {
  showToast("Errore nella lettura del CSV Link Drive.");
  }
  event.target.value = '';
  };
  reader.readAsText(file, 'UTF-8');
+ }
+
+ // ==================== AGGIORNA DA DRIVE ====================
+ async function aggiornaDaDrive() {
+ if (!isTonyusAdmin()) return;
+ const KEY = 'b2b_drive_script_url';
+ let url = localStorage.getItem(KEY);
+ if (!url) {
+ url = (prompt("Incolla l'URL (/exec) dello script Drive. Viene chiesto solo la prima volta.") || '').trim();
+ if (!url.startsWith('https://script.google.com/')) return showToast("URL non valido.");
+ }
+ showToast("Lettura di CATALOGHI in corso, attendi...");
+ try {
+ const data = await (await fetch(url)).json();
+ if (!data.csv) throw new Error(data.errore || 'Risposta non valida');
+ localStorage.setItem(KEY, url);
+ handleDriveLinksImport({
+ target: { files: [new Blob([data.csv], { type: 'text/csv' })], value: '' },
+ onDone: () => {
+ const a = document.createElement('a');
+ a.href = URL.createObjectURL(new Blob([JSON.stringify(catalog, null, 2)], { type: 'application/json' }));
+ a.download = 'catalogo_cloud.json';
+ a.click();
+ }
+ });
+ } catch (e) {
+ console.warn(e);
+ localStorage.removeItem(KEY);
+ showToast("Aggiornamento da Drive non riuscito: controlla l'URL e il deployment.");
+ }
  }
 
  // ==================== GESTIONE PRODOTTI & COPERTINE (SOLO TONYUS) ====================
