@@ -11,6 +11,23 @@
  if (window.pdfjsLib) {
  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
  }
+
+ document.addEventListener('DOMContentLoaded', () => {
+ const draftIds = [
+ 'quote-client', 'quote-client-email', 'quote-client-address',
+ 'quote-client-vat', 'quote-client-contact', 'quote-agent',
+ 'quote-valid-until', 'global-discount-input', 'quote-notes',
+ 'quote-free-shipping', 'include-images-in-pdf', 'include-details-in-pdf'
+ ];
+ draftIds.forEach(id => {
+ const el = document.getElementById(id);
+ if (el) {
+ const evt = (el.type === 'checkbox' || el.tagName === 'SELECT' || el.type === 'date') ? 'change' : 'input';
+ el.addEventListener(evt, () => saveAllState(false));
+ }
+ });
+ });
+
  </script>
  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
  <style>
@@ -182,7 +199,6 @@
  <option value="ALL">Stato: Tutti</option>
  <option value="In uso">In uso</option>
  <option value="In esaurimento">In esaurimento</option>
- <option value="A richiesta">A richiesta</option>
  </select>
  </div>
  </div>
@@ -213,6 +229,9 @@
  <i class="fa-solid fa-file-invoice-dollar text-indigo-600"></i> Offerta Commerciale
  </h2>
  <div class="flex items-center gap-1.5">
+ <button type="button" onclick="openImportCodesModal()" class="text-[10px] text-emerald-700 hover:text-emerald-900 font-semibold flex items-center gap-1 bg-emerald-50 px-2 py-0.5 rounded" title="Importa una lista di codici articolo (e quantità/prezzo opzionali) nell'offerta">
+ <i class="fa-solid fa-file-import"></i> Importa Codici
+ </button>
  <button onclick="switchTab('settings')" class="text-[10px] text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1 bg-indigo-50 px-2 py-0.5 rounded">
  <i class="fa-solid fa-building"></i> Intestazione
  </button>
@@ -227,6 +246,10 @@
  <div class="grid grid-cols-12 gap-1.5">
  <input type="text" id="quote-client" placeholder="Ragione Sociale Cliente *" class="col-span-7 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
  <input type="email" id="quote-client-email" placeholder="Email Cliente" class="col-span-5 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+
+ <input type="text" id="quote-client-address" placeholder="Sede Legale Cliente" class="col-span-5 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+ <input type="text" id="quote-client-vat" placeholder="P.IVA / C.F." class="col-span-3 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+ <input type="text" id="quote-client-contact" placeholder="Referente" class="col-span-4 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none" /> 
  <input type="text" id="quote-agent" placeholder="Agente" class="col-span-4 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] font-semibold text-indigo-900 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
  <input type="date" id="quote-valid-until" class="col-span-4 px-1.5 py-1 bg-white border border-slate-200 rounded-lg text-[11px] text-slate-600 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
  <div class="col-span-4 flex items-center bg-indigo-50 border border-indigo-200 rounded-lg px-1.5 py-0.5">
@@ -268,6 +291,15 @@
  </div>
  </div>
 
+  <div class="grid grid-cols-12 gap-1.5 items-center">
+  <select onchange="if(this.value) document.getElementById('quote-free-shipping').value = this.value" class="col-span-5 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] font-semibold text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+    <option value="Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)">Consegna: Standard</option>
+    <option value="Consegna gratuita per ordini superiori a € 50 (Roma)">Consegna: Roma (€ 50)</option>
+    <option value="Consegna gratuita per ordini superiori a € 300 (Fuori Roma)">Consegna: Fuori Roma (€ 300)</option>
+  </select>
+  <input type="text" id="quote-free-shipping" value="Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)" placeholder="Condizioni minimo consegna gratuita..." class="col-span-7 px-2 py-1 bg-white border border-slate-200 rounded-lg text-[11px] focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+</div>
+  
  <!-- TASTI DI STAMPA & CONDIVISIONE SEMPRE VISIBILI ANCHE SU 1366x768 -->
  <div class="grid grid-cols-12 gap-1.5">
  <button onclick="generateAndPrintQuote()" class="col-span-5 px-2 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shadow-sm transition flex items-center justify-center gap-1.5" title="Salva l'offerta e genera il PDF con QR Code e tasti link ST/SS">
@@ -486,6 +518,14 @@ function doPost(e) {
  <option value="ALL">Tutte le Sottofamiglie</option>
  </select>
  </div>
+ <div>
+ <label class="block font-bold text-slate-700 mb-1">Articoli per pagina in stampa</label>
+ <select id="print-cat-per-page" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500">
+ <option value="4">4 schede / pagina (editoriale grande)</option>
+ <option value="6" selected>6 schede / pagina (2x3 bilanciato)</option>
+ <option value="8">8 schede / pagina (2x4 compatto)</option>
+ </select>
+ </div>
  <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5">
  <p class="font-bold text-slate-800">Layout editoriale arioso (4 schede grandi per pagina):</p>
  <ul class="text-[11px] text-slate-600 space-y-1 pl-4 list-disc">
@@ -498,6 +538,50 @@ function doPost(e) {
  <button type="button" onclick="closeCatalogPrintModal()" class="px-4 py-2 border border-slate-200 rounded-xl font-semibold text-slate-600 hover:bg-slate-50">Annulla</button>
  <button type="button" onclick="executeCatalogPrint()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold shadow-sm flex items-center gap-1.5">
  <i class="fa-solid fa-print"></i> Genera Stampa / PDF
+ </button>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- MODALE IMPORTA LISTA CODICI IN OFFERTA -->
+ <div id="import-codes-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+ <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full overflow-hidden max-h-[92vh] flex flex-col">
+ <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+ <h3 class="font-bold text-sm flex items-center gap-2">
+ <i class="fa-solid fa-file-import text-emerald-400"></i> Importa Lista Codici Articolo nell'Offerta
+ </h3>
+ <button onclick="closeImportCodesModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+ </div>
+ <div class="p-5 space-y-4 overflow-y-auto custom-scrollbar text-xs">
+ <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1 text-[11px] text-slate-600">
+ <p class="font-bold text-slate-800">Come funziona:</p>
+ <p>Incolla una lista di <strong>codici articolo</strong> (o alias) una per riga, oppure carica un file <strong>.csv / .txt</strong>.</p>
+ <p>Puoi indicare anche quantità e prezzo netto opzionali separati da <code>;</code>, <code>,</code>, tab o spazio: es. <code>ART001; 5</code> oppure <code>ART001; 5; 12,50</code>.</p>
+ </div>
+
+ <div class="flex flex-wrap items-center justify-between gap-2">
+ <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold transition inline-flex items-center gap-1.5">
+ <i class="fa-solid fa-upload text-indigo-600"></i> Carica file (.csv / .txt)
+ <input type="file" id="import-quote-codes-file" accept=".csv,.txt" onchange="handleQuoteCodesFile(event)" class="hidden" />
+ </label>
+ <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium text-slate-700">
+ <input type="checkbox" id="import-codes-replace" class="rounded text-indigo-600 focus:ring-indigo-500" />
+ <span>Sostituisci offerta attuale</span>
+ </label>
+ </div>
+
+ <div>
+ <label class="block font-bold text-slate-700 mb-1">Codici Articolo (uno per riga)</label>
+ <textarea id="import-codes-textarea" rows="8" placeholder="Es:&#10;CH001; 2&#10;CA014; 10; 4,80&#10;GU003" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"></textarea>
+ </div>
+
+ <div id="import-codes-report" class="hidden p-3 rounded-xl border text-[11px] space-y-1"></div>
+
+ <div class="pt-2 flex justify-end gap-2">
+ <button type="button" onclick="closeImportCodesModal()" class="px-4 py-2 border border-slate-200 rounded-xl font-semibold text-slate-600 hover:bg-slate-50">Chiudi</button>
+ <button type="button" onclick="applyImportedCodesToQuote()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold shadow-sm flex items-center gap-1.5">
+ <i class="fa-solid fa-check"></i> Aggiungi all'Offerta
  </button>
  </div>
  </div>
@@ -662,16 +746,43 @@ function doPost(e) {
  let currentQuote = [];
  let quoteHistory = [];
  let customFamilyImages = {};
- let companyInfo = {
- name: "La Tua Azienda S.r.l.",
- tagline: "",
- vat: "P.IVA 00000000000",
- contact: "info@azienda.it | Tel. 02 0000000",
- address: "Via Roma 1, Milano (MI)",
- logo: "",
- docsBaseUrl: "",
- cloudApiUrl: ""
+ let quoteDraftMeta = {
+ client: '',
+ clientEmail: '',
+ clientAddress: '',
+ clientVat: '',
+ clientContact: '',
+ agent: '',
+ validUntil: '',
+ globalDiscount: '',
+ notes: '',
+ freeShippingTerms: 'Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)',
+ includeImages: true,
+ includeDetails: true
  };
+ const DEFAULT_COMPANY_INFO = {
+ name: "Dafra Green Solutions S.r.l.",
+ tagline: "",
+ vat: "P.IVA 17348221007",
+ contact: "info@greencleanitalia.it | Tel. +390669320548",
+ address: "Via Fabbriche di Vallico, 39 -00148- Roma (RM)",
+ logo: "./logo.png",
+ docsBaseUrl: "",
+ cloudApiUrl: "https://script.google.com/macros/s/AKfycbyMI7kUe78jPiC-Q50d2WenZhpJpy4ow3m4XFP7pIomwMgyAEt9KXCp3ctAm6GVkoKD3A/exec"
+ };
+
+ function enforceRealCompanyInfo(info) {
+ const merged = { ...DEFAULT_COMPANY_INFO, ...(info || {}) };
+ if (!merged.name || /la tua azienda/i.test(merged.name)) merged.name = DEFAULT_COMPANY_INFO.name;
+ if (!merged.vat || /00000000000/.test(merged.vat)) merged.vat = DEFAULT_COMPANY_INFO.vat;
+ if (!merged.contact || /azienda\.it|02\s*0000000/.test(merged.contact)) merged.contact = DEFAULT_COMPANY_INFO.contact;
+ if (!merged.address || /via roma 1/i.test(merged.address)) merged.address = DEFAULT_COMPANY_INFO.address;
+ if (!merged.logo) merged.logo = DEFAULT_COMPANY_INFO.logo;
+ if (!merged.cloudApiUrl) merged.cloudApiUrl = DEFAULT_COMPANY_INFO.cloudApiUrl;
+ return merged;
+ }
+
+ let companyInfo = { ...DEFAULT_COMPANY_INFO };
 
  let localFileIndex = {};
  let localFolderFiles = [];
@@ -787,37 +898,115 @@ function doPost(e) {
 
  applyRoleVisibility(agentName);
 
- const d = new Date();
- d.setDate(d.getDate() + 30);
- document.getElementById('quote-valid-until').value = d.toISOString().split('T')[0];
- if (!document.getElementById('quote-agent').value) {
- document.getElementById('quote-agent').value = agentName;
- }
+ restoreQuoteDraftMeta(agentName);
 
- if (companyInfo.cloudApiUrl) {
  document.getElementById('btn-cloud-sync').classList.remove('hidden');
  document.getElementById('btn-cloud-sync').classList.add('flex');
  await syncFromGoogleCloud(false);
+ companyInfo = enforceRealCompanyInfo(companyInfo);
+ if (isTonyusAdmin(agentName)) {
+ await saveAllState(true);
+ } else {
+ await saveAllState(false);
  }
 
  refreshAllUI();
+ restoreQuoteDraftMeta(agentName);
  }
 
  function logoutAgent() {
+ saveAllState(false);
  sessionStorage.removeItem(AUTH_SESSION_KEY);
  location.reload();
  }
 
  // ==================== PERSISTENZA LOCALE + SINCRONIZZAZIONE CLOUD DRIVE ====================
+ function captureQuoteDraftMeta() {
+ const getVal = (id, fallback = '') => {
+ const el = document.getElementById(id);
+ return el ? el.value : fallback;
+ };
+ const getChk = (id, fallback = true) => {
+ const el = document.getElementById(id);
+ return el ? !!el.checked : fallback;
+ };
+ quoteDraftMeta = {
+ client: getVal('quote-client', quoteDraftMeta.client),
+ clientEmail: getVal('quote-client-email', quoteDraftMeta.clientEmail),
+ clientAddress: getVal('quote-client-address', quoteDraftMeta.clientAddress),
+ clientVat: getVal('quote-client-vat', quoteDraftMeta.clientVat),
+ clientContact: getVal('quote-client-contact', quoteDraftMeta.clientContact),
+ agent: getVal('quote-agent', quoteDraftMeta.agent),
+ validUntil: getVal('quote-valid-until', quoteDraftMeta.validUntil),
+ globalDiscount: getVal('global-discount-input', quoteDraftMeta.globalDiscount),
+ notes: getVal('quote-notes', quoteDraftMeta.notes),
+ freeShippingTerms: getVal('quote-free-shipping', quoteDraftMeta.freeShippingTerms),
+ includeImages: getChk('include-images-in-pdf', quoteDraftMeta.includeImages),
+ includeDetails: getChk('include-details-in-pdf', quoteDraftMeta.includeDetails)
+ };
+ }
+
+ function restoreQuoteDraftMeta(agentName = '') {
+ const setVal = (id, val) => {
+ const el = document.getElementById(id);
+ if (el && val !== undefined && val !== null) el.value = val;
+ };
+ const setChk = (id, val) => {
+ const el = document.getElementById(id);
+ if (el && typeof val === 'boolean') el.checked = val;
+ };
+
+ setVal('quote-client', quoteDraftMeta.client);
+ setVal('quote-client-email', quoteDraftMeta.clientEmail);
+ setVal('quote-client-address', quoteDraftMeta.clientAddress);
+ setVal('quote-client-vat', quoteDraftMeta.clientVat);
+ setVal('quote-client-contact', quoteDraftMeta.clientContact);
+ setVal('quote-agent', quoteDraftMeta.agent || agentName);
+ if (quoteDraftMeta.validUntil) {
+ setVal('quote-valid-until', quoteDraftMeta.validUntil);
+ } else {
+ const d = new Date();
+ d.setDate(d.getDate() + 30);
+ setVal('quote-valid-until', d.toISOString().split('T')[0]);
+ }
+ setVal('global-discount-input', quoteDraftMeta.globalDiscount);
+ setVal('quote-notes', quoteDraftMeta.notes);
+ setVal('quote-free-shipping', quoteDraftMeta.freeShippingTerms || 'Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)');
+ setChk('include-images-in-pdf', quoteDraftMeta.includeImages !== false);
+ setChk('include-details-in-pdf', quoteDraftMeta.includeDetails !== false);
+ }
+
+ function mergeHistoryLists(localList, remoteList) {
+ const seen = new Set();
+ const merged = [];
+ const addItems = (arr) => {
+ if (!Array.isArray(arr)) return;
+ for (const item of arr) {
+ if (!item || typeof item !== 'object') continue;
+ const key = item.id ? String(item.id) : JSON.stringify([item.date, item.client, item.totalNet]);
+ if (!seen.has(key)) {
+ seen.add(key);
+ merged.push(item);
+ }
+ }
+ };
+ addItems(localList);
+ addItems(remoteList);
+ return merged;
+ }
+
  function loadLocalState() {
  try {
  const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
  if (raw) {
- catalog = raw.catalog || [];
- currentQuote = raw.currentQuote || [];
- quoteHistory = raw.quoteHistory || [];
- customFamilyImages = raw.customFamilyImages || {};
- companyInfo = { ...companyInfo, ...(raw.companyInfo || {}) };
+ catalog = Array.isArray(raw.catalog) ? raw.catalog : [];
+ currentQuote = Array.isArray(raw.currentQuote) ? raw.currentQuote : [];
+ quoteHistory = Array.isArray(raw.quoteHistory) ? raw.quoteHistory : [];
+ customFamilyImages = raw.customFamilyImages && typeof raw.customFamilyImages === 'object' ? raw.customFamilyImages : {};
+ companyInfo = enforceRealCompanyInfo(raw.companyInfo);
+ if (raw.quoteDraftMeta && typeof raw.quoteDraftMeta === 'object') {
+ quoteDraftMeta = { ...quoteDraftMeta, ...raw.quoteDraftMeta };
+ }
  }
  } catch (e) {
  console.warn("Errore lettura cache locale", e);
@@ -825,14 +1014,20 @@ function doPost(e) {
  }
 
  async function saveAllState(pushToCloud = true) {
+ captureQuoteDraftMeta();
  const stateBundle = {
  catalog,
  currentQuote,
  quoteHistory,
  customFamilyImages,
- companyInfo
+ companyInfo,
+ quoteDraftMeta
  };
+ try {
  localStorage.setItem(STORAGE_KEY, JSON.stringify(stateBundle));
+ } catch (e) {
+ console.warn("Errore scrittura localStorage:", e);
+ }
 
  if (pushToCloud && companyInfo.cloudApiUrl && companyInfo.cloudApiUrl.startsWith('http')) {
  try {
@@ -844,34 +1039,67 @@ function doPost(e) {
  };
  await fetch(companyInfo.cloudApiUrl, {
  method: 'POST',
+ mode: 'no-cors',
+ headers: { 'Content-Type': 'text/plain;charset=utf-8' },
  body: JSON.stringify(cloudPayload)
  });
  } catch (err) {
  console.warn("Sincronizzazione Cloud Drive non riuscita:", err);
+ showToast("Attenzione: salvataggio su Cloud Drive non riuscito.");
  }
  }
  }
 
+ async function loadCatalogFromGithubFile() {
+ try {
+ const resJson = await fetch('./catalogo_cloud.json?v=' + Date.now());
+ if (resJson.ok) {
+ const rawList = await resJson.json();
+ if (Array.isArray(rawList) && rawList.length > 0) {
+ catalog = rawList
+ .filter(p => !/dismess/i.test(p.status || ''))
+ .map(p => ({
+ ...p,
+ status: /in\s*produzione/i.test(p.status || '') ? 'A richiesta' : (p.status || ''),
+ stUrl: (p.stUrl && p.stUrl.startsWith('http')) ? p.stUrl : '',
+ sdsUrl: (p.sdsUrl && p.sdsUrl.startsWith('http')) ? p.sdsUrl : ''
+ }));
+ await saveAllState(false);
+ return true;
+ }
+ }
+ } catch (e) {
+ console.warn("Lettura catalogo_cloud.json non riuscita:", e);
+ }
+ return false;
+ }
+
  async function syncFromGoogleCloud(notify = true) {
+ if (notify) showToast("Aggiornamento listino in corso...");
+ const loadedFromGit = await loadCatalogFromGithubFile();
+ if (loadedFromGit) {
+ refreshAllUI();
+ if (notify) showToast(`Listino aggiornato (${catalog.length} articoli)!`);
+ return;
+ }
  if (!companyInfo.cloudApiUrl) return;
  try {
- if (notify) showToast("Sincronizzazione con Google Drive in corso...");
  const res = await fetch(companyInfo.cloudApiUrl);
  const data = await res.json();
  if (data && typeof data === 'object') {
- if (Array.isArray(data.catalog)) catalog = data.catalog;
- if (Array.isArray(data.quoteHistory)) quoteHistory = data.quoteHistory;
- if (data.customFamilyImages) customFamilyImages = data.customFamilyImages;
+ if (Array.isArray(data.catalog) && data.catalog.length > 0) catalog = data.catalog;
+ if (Array.isArray(data.quoteHistory)) quoteHistory = mergeHistoryLists(quoteHistory, data.quoteHistory);
+ if (data.customFamilyImages) customFamilyImages = { ...data.customFamilyImages, ...customFamilyImages };
  if (data.companyInfo) {
- const currentUrl = companyInfo.cloudApiUrl;
- companyInfo = { ...companyInfo, ...data.companyInfo, cloudApiUrl: currentUrl };
+ companyInfo = enforceRealCompanyInfo(data.companyInfo);
  }
  await saveAllState(false);
  refreshAllUI();
- if (notify) showToast("Dati aggiornati da Google Drive!");
+ restoreQuoteDraftMeta(sessionStorage.getItem(AUTH_SESSION_KEY) || '');
+ if (notify) showToast("Dati aggiornati dal Cloud!");
  }
  } catch (err) {
- if (notify) showToast("Errore connessione al Cloud Google Drive.");
+ if (notify) showToast("Errore connessione al Cloud.");
  }
  }
 
@@ -1170,10 +1398,16 @@ function doPost(e) {
  reader.readAsDataURL(file);
  }
 
+ // Solo articoli con alias e stato "In uso" o "In esaurimento"
+ function catalogoVisibile() {
+ return catalog.filter(p => String(p.alias || '').trim() &&
+ ['in uso', 'in esaurimento'].includes(String(p.status || '').trim().toLowerCase()));
+ }
+
  function populateFilters() {
  const catSelect = document.getElementById('category-filter');
  const currentVal = catSelect.value;
- const categories = [...new Set(catalog.map(p => p.category).filter(Boolean))].sort();
+ const categories = [...new Set(catalogoVisibile().map(p => p.category).filter(Boolean))].sort();
  catSelect.innerHTML = '<option value="ALL">Tutte le Famiglie</option>' +
  categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
  if (categories.includes(currentVal)) catSelect.value = currentVal;
@@ -1183,7 +1417,7 @@ function doPost(e) {
  function populateSubfamilyFilter() {
  const fam = document.getElementById('category-filter').value;
  const subSelect = document.getElementById('subcategory-filter');
- const items = fam === 'ALL' ? catalog : catalog.filter(p => p.category === fam);
+ const items = fam === 'ALL' ? catalogoVisibile() : catalogoVisibile().filter(p => p.category === fam);
  const subs = [...new Set(items.map(p => p.subCategory).filter(Boolean))].sort();
  subSelect.innerHTML = '<option value="ALL">Sottofamiglie</option>' +
  subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
@@ -1215,11 +1449,11 @@ function doPost(e) {
  function renderFamiliesShowcase() {
  const container = document.getElementById('families-showcase');
  const activeFam = document.getElementById('category-filter').value;
- const families = [...new Set(catalog.map(p => p.category).filter(Boolean))].sort();
+ const families = [...new Set(catalogoVisibile().map(p => p.category).filter(Boolean))].sort();
  if (!families.length) { container.innerHTML = ''; return; }
 
  container.innerHTML = families.map(fam => {
- const count = catalog.filter(p => p.category === fam).length;
+ const count = catalogoVisibile().filter(p => p.category === fam).length;
  const imgUrl = resolveCategoryImage(fam);
  const isSelected = activeFam === fam;
  const grad = FAMILY_GRADIENTS[fam] || 'from-indigo-50 to-slate-100 border-slate-200 text-slate-900';
@@ -1245,7 +1479,7 @@ function doPost(e) {
  const activeSub = document.getElementById('subcategory-filter').value;
  if (activeFam === 'ALL') { container.classList.add('hidden'); return; }
 
- const famItems = catalog.filter(p => p.category === activeFam);
+ const famItems = catalogoVisibile().filter(p => p.category === activeFam);
  const subs = [...new Set(famItems.map(p => p.subCategory).filter(Boolean))].sort();
  if (!subs.length) { container.classList.add('hidden'); return; }
 
@@ -1330,8 +1564,8 @@ function doPost(e) {
 
  ${(stAsset.url || ssAsset.url) ? `
  <div class="mt-1.5 flex flex-wrap gap-1">
- ${stAsset.url ? `<a href="${stAsset.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[10px] font-semibold transition"><i class="fa-solid fa-file-pdf"></i> ST</a>` : ''}
- ${ssAsset.url ? `<a href="${ssAsset.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-semibold transition"><i class="fa-solid fa-triangle-exclamation"></i> SS</a>` : ''}
+ ${stAsset.url ? `<a href="${stAsset.url}" target="_blank" rel="noopener" title="${escapeHtml(stAsset.file ? (stAsset.file.webkitRelativePath || stAsset.file.name) : stAsset.fileName)}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[10px] font-semibold transition"><i class="fa-solid fa-file-pdf"></i> ST</a>` : ''}
+ ${ssAsset.url ? `<a href="${ssAsset.url}" target="_blank" rel="noopener" title="${escapeHtml(ssAsset.file ? (ssAsset.file.webkitRelativePath || ssAsset.file.name) : ssAsset.fileName)}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-semibold transition"><i class="fa-solid fa-triangle-exclamation"></i> SS</a>` : ''}
  </div>
  ` : ''}
  </div>
@@ -1361,7 +1595,7 @@ function doPost(e) {
  const groupByFam = document.getElementById('group-by-family-checkbox').checked;
  const showCost = document.getElementById('show-cost-checkbox').checked;
 
- const filtered = catalog.filter(p => {
+ const filtered = catalogoVisibile().filter(p => {
  const parsedSt = stTextCache[p.sku] || { description: '', isEcolabel: false, isPmc: false };
  const certs = getProductCertifications(p, parsedSt);
 
@@ -1381,10 +1615,10 @@ function doPost(e) {
  return searchable.includes(query);
  });
 
- document.getElementById('catalog-stats-label').textContent = `${filtered.length} / ${catalog.length} art.`;
+ document.getElementById('catalog-stats-label').textContent = `${filtered.length} / ${catalogoVisibile().length} art.`;
  const container = document.getElementById('catalog-container');
 
- if (!catalog.length) {
+ if (!catalogoVisibile().length) {
  container.innerHTML = `
  <div class="bg-white p-10 rounded-2xl border border-dashed border-slate-300 text-center space-y-2">
  <h3 class="font-bold text-slate-800 text-sm">Listino vuoto</h3>
@@ -1588,7 +1822,162 @@ function doPost(e) {
  document.getElementById('quote-total-net').textContent = formatCurrency(totalNet);
  }
 
- // ==================== STAMPE PDF (DOPPIO QR CODE ST/SS + PULSANTI LINK CLICCABILI) ====================
+ // ==================== IMPORTA LISTA CODICI IN OFFERTA ====================
+ function openImportCodesModal() {
+ document.getElementById('import-codes-report').classList.add('hidden');
+ document.getElementById('import-codes-report').innerHTML = '';
+ document.getElementById('import-codes-modal').classList.remove('hidden');
+ setTimeout(() => document.getElementById('import-codes-textarea')?.focus(), 50);
+ }
+
+ function closeImportCodesModal() {
+ document.getElementById('import-codes-modal').classList.add('hidden');
+ }
+
+ function handleQuoteCodesFile(event) {
+ const file = event.target.files[0];
+ if (!file) return;
+ const reader = new FileReader();
+ reader.onload = function(e) {
+ document.getElementById('import-codes-textarea').value = e.target.result || '';
+ showToast(`File "${file.name}" caricato nell'area codici.`);
+ };
+ reader.readAsText(file, 'UTF-8');
+ event.target.value = '';
+ }
+
+ function parseCodeLine(rawLine) {
+ const line = String(rawLine || '').trim();
+ if (!line) return null;
+
+ // Split by ; , tab or whitespace
+ let parts = [];
+ if (line.includes(';')) {
+ parts = line.split(';').map(s => s.trim());
+ } else if (line.includes(',')) {
+ // Only split by comma if there are at least 2 parts and the second looks like a number
+ const commaParts = line.split(',').map(s => s.trim());
+ if (commaParts.length >= 2 && !isNaN(parseItalianNumber(commaParts[1]))) {
+ parts = commaParts;
+ } else {
+ parts = [line];
+ }
+ } else if (/\t/.test(line)) {
+ parts = line.split(/\t+/).map(s => s.trim());
+ } else {
+ parts = line.split(/\s+/).map(s => s.trim());
+ }
+
+ const code = (parts[0] || '').trim();
+ if (!code) return null;
+
+ // Skip obvious header rows
+ const lowerCode = code.toLowerCase();
+ if (['codice', 'sku', 'codicearticolo', 'articolo', 'code'].includes(lowerCode)) return null;
+
+ let qty = 1;
+ if (parts.length >= 2 && parts[1] !== '') {
+ const qVal = parseItalianNumber(parts[1]);
+ if (qVal > 0) qty = qVal;
+ }
+
+ let customPrice = null;
+ if (parts.length >= 3 && parts[2] !== '') {
+ const pVal = parseItalianNumber(parts[2]);
+ if (pVal >= 0 && !isNaN(pVal)) customPrice = pVal;
+ }
+
+ return { code, qty, customPrice };
+ }
+
+ function findCatalogProductByCode(code) {
+ const clean = String(code || '').trim().toLowerCase();
+ const norm = normalizeToken(code);
+ if (!clean && !norm) return null;
+
+ return (
+ catalog.find(p => String(p.sku || '').trim().toLowerCase() === clean) ||
+ catalog.find(p => String(p.alias || '').trim().toLowerCase() === clean) ||
+ (norm ? catalog.find(p => normalizeToken(p.sku) === norm) : null) ||
+ (norm ? catalog.find(p => normalizeToken(p.alias) === norm) : null) ||
+ null
+ );
+ }
+
+ function applyImportedCodesToQuote() {
+ if (!catalog.length) {
+ showToast("Il listino è vuoto: importa prima gli articoli.");
+ return;
+ }
+
+ const rawText = document.getElementById('import-codes-textarea').value || '';
+ const replaceExisting = !!document.getElementById('import-codes-replace').checked;
+ const lines = rawText.split(/\r?\n/);
+
+ const parsedRows = lines.map(parseCodeLine).filter(Boolean);
+ if (!parsedRows.length) {
+ showToast("Inserisci almeno un codice articolo.");
+ return;
+ }
+
+ if (replaceExisting) {
+ currentQuote = [];
+ }
+
+ let addedCount = 0;
+ let updatedCount = 0;
+ const notFound = [];
+
+ for (const row of parsedRows) {
+ const prod = findCatalogProductByCode(row.code);
+ if (!prod) {
+ notFound.push(row.code);
+ continue;
+ }
+
+ const unitPrice = row.customPrice !== null ? row.customPrice : (parseFloat(prod.price) || 0);
+ const existingIdx = currentQuote.findIndex(q => q.sku === prod.sku);
+
+ if (existingIdx >= 0) {
+ currentQuote[existingIdx].qty += row.qty;
+ if (row.customPrice !== null) {
+ currentQuote[existingIdx].offeredPrice = row.customPrice;
+ }
+ updatedCount++;
+ } else {
+ currentQuote.push({
+ ...prod,
+ listPrice: parseFloat(prod.price) || 0,
+ offeredPrice: unitPrice,
+ qty: row.qty
+ });
+ addedCount++;
+ }
+ }
+
+ saveAllState(false);
+ renderCatalog();
+ renderQuote();
+
+ const reportEl = document.getElementById('import-codes-report');
+ reportEl.classList.remove('hidden');
+
+ if (!notFound.length) {
+ reportEl.className = 'p-3 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900 text-[11px] font-medium';
+ reportEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Elaborazione completata: <strong>${addedCount}</strong> aggiunti, <strong>${updatedCount}</strong> aggiornati.`;
+ setTimeout(() => {
+ closeImportCodesModal();
+ }, 650);
+ } else {
+ reportEl.className = 'p-3 rounded-xl border bg-amber-50 border-amber-200 text-amber-950 text-[11px] space-y-1';
+ reportEl.innerHTML = `
+ <div><i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1"></i> Aggiunti <strong>${addedCount}</strong>, aggiornati <strong>${updatedCount}</strong>.</div>
+ <div>Codici non trovati (${notFound.length}): <span class="font-mono font-bold">${escapeHtml(notFound.join(', '))}</span></div>
+ `;
+ }
+ }
+
+  // ==================== STAMPE PDF (DOPPIO QR CODE ST/SS + PULSANTI LINK CLICCABILI) ====================
  function buildQuoteRecord() {
  if (!currentQuote.length) { showToast("Aggiungi almeno un articolo!"); return null; }
  const client = document.getElementById('quote-client').value.trim();
@@ -1625,8 +2014,12 @@ function doPost(e) {
  validUntil: document.getElementById('quote-valid-until').value,
  client,
  clientEmail: document.getElementById('quote-client-email').value.trim(),
+ clientAddress: document.getElementById('quote-client-address').value.trim(),
+clientVat: document.getElementById('quote-client-vat').value.trim(),
+clientContact: document.getElementById('quote-client-contact').value.trim(),
  agent: document.getElementById('quote-agent').value.trim() || sessionStorage.getItem(AUTH_SESSION_KEY) || 'Direzione Commerciale',
  notes: document.getElementById('quote-notes').value.trim(),
+ freeShippingTerms: document.getElementById('quote-free-shipping').value.trim(),
  includeImages: document.getElementById('include-images-in-pdf').checked,
  includeDetails: document.getElementById('include-details-in-pdf').checked,
  companySnapshot: JSON.parse(JSON.stringify(companyInfo)),
@@ -1691,15 +2084,15 @@ function doPost(e) {
 
  function printQuoteRecord(record) {
  const comp = record.companySnapshot || companyInfo;
- const saved = record.totalList - record.totalNet;
- const totalDiscountPct = record.totalList > 0 ? ((saved / record.totalList) * 100).toFixed(1) : 0;
+ 
+ 
 
  const rowsHtml = record.items.map(item => {
  const fresh = catalog.find(c => c.sku === item.sku) || item;
  const imgAsset = resolveProductAsset(fresh, 'image');
  const stUrl = resolvePublicDocUrl(fresh, 'st') || item.publicStUrl || '';
  const ssUrl = resolvePublicDocUrl(fresh, 'sds') || item.publicSsUrl || '';
- const itemDiscount = item.listPrice > 0 ? (((item.listPrice - item.offeredPrice) / item.listPrice) * 100) : 0;
+ 
  const parsedSt = stTextCache[fresh.sku] || { description: '' };
  const stDesc = item.stDescription || fresh.techDesc || parsedSt.description || '';
  const certs = getProductCertifications(fresh, parsedSt);
@@ -1708,8 +2101,8 @@ function doPost(e) {
  return `
  <tr class="border-b border-slate-200 print-row">
  ${record.includeImages ? `
- <td class="py-2 px-1.5 w-14 align-top">
- <div class="w-12 h-12 rounded border border-slate-200 bg-white flex items-center justify-center p-0.5 overflow-hidden">
+ <td class="py-2 px-1.5 w-24 align-top">
+ <div class="w-20 h-20 rounded-lg border border-slate-200 bg-white flex items-center justify-center p-0.5 overflow-hidden">
  ${imgAsset.url ? `<img src="${imgAsset.url}" class="max-h-full max-w-full object-contain" />` : `<span class="text-[8px] font-mono text-slate-400">${escapeHtml(fresh.alias || fresh.sku)}</span>`}
  </div>
  </td>` : ''}
@@ -1725,11 +2118,9 @@ function doPost(e) {
  ${certs.isPmc ? `<span class="px-1.5 py-0.2 rounded bg-rose-100 text-rose-800 text-[8px] font-bold">PMC</span>` : ''}
  </div>
  ` : ''}
- ${record.includeDetails && stDesc ? `<div class="text-[10px] text-slate-600 mt-1 leading-snug">${escapeHtml(stDesc)}</div>` : ''}
+ 
  </td>
  <td class="py-2 px-1.5 text-center font-semibold text-xs align-top">${item.qty} ${escapeHtml(fresh.unit || 'PZ')}</td>
- <td class="py-2 px-1.5 text-right text-slate-500 text-xs align-top">${formatCurrency(item.listPrice)}</td>
- <td class="py-2 px-1.5 text-right text-emerald-700 font-medium text-xs align-top">${itemDiscount > 0 ? '-' + itemDiscount.toFixed(1) + '%' : '—'}</td>
  <td class="py-2 px-1.5 text-right font-bold text-slate-900 text-xs align-top">${formatCurrency(item.offeredPrice)}</td>
  <td class="py-2 px-1.5 text-right font-extrabold text-indigo-700 text-xs align-top">${formatCurrency(item.offeredPrice * item.qty)}</td>
  ${record.includeDetails ? `<td class="py-2 px-1 text-center align-top">${qrBlock}</td>` : ''}
@@ -1760,10 +2151,15 @@ function doPost(e) {
 
  <div class="grid grid-cols-2 gap-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-5 text-xs">
  <div>
- <div class="text-[10px] uppercase font-bold text-slate-400">Spett.le Cliente</div>
- <div class="font-bold text-sm text-slate-900">${escapeHtml(record.client)}</div>
- ${record.clientEmail ? `<div class="text-[11px] text-slate-600">${escapeHtml(record.clientEmail)}</div>` : ''}
- </div>
+ 
+  <div class="text-[10px] uppercase font-bold text-slate-400">Spett.le Cliente</div>
+  <div class="font-bold text-sm text-slate-900">${escapeHtml(record.client)}</div>
+  ${record.clientAddress ? `<div class="text-[11px] text-slate-600">${escapeHtml(record.clientAddress)}</div>` : ''}
+  ${record.clientVat ? `<div class="text-[11px] text-slate-600">P.IVA / C.F.: ${escapeHtml(record.clientVat)}</div>` : ''}
+  ${record.clientContact ? `<div class="text-[11px] text-slate-600">Alla c.a. di: <strong>${escapeHtml(record.clientContact)}</strong></div>` : ''}
+  ${record.clientEmail ? `<div class="text-[11px] text-slate-600">${escapeHtml(record.clientEmail)}</div>` : ''}
+</div>
+ 
  <div class="text-right">
  <div class="text-[10px] uppercase font-bold text-slate-400">Agente di Riferimento</div>
  <div class="font-semibold text-slate-800">${escapeHtml(record.agent)}</div>
@@ -1776,8 +2172,6 @@ function doPost(e) {
  ${record.includeImages ? `<th class="py-2 px-1.5 rounded-tl-lg">Foto</th>` : ''}
  <th class="py-2 px-1.5 ${!record.includeImages ? 'rounded-tl-lg' : ''}">Articolo</th>
  <th class="py-2 px-1.5 text-center">Q.tà</th>
- <th class="py-2 px-1.5 text-right">Listino</th>
- <th class="py-2 px-1.5 text-right">Sc.</th>
  <th class="py-2 px-1.5 text-right">Netto Un.</th>
  <th class="py-2 px-1.5 text-right ${!record.includeDetails ? 'rounded-tr-lg' : ''}">Totale</th>
  ${record.includeDetails ? `<th class="py-2 px-1 text-center rounded-tr-lg">QR & Link ST/SS</th>` : ''}
@@ -1787,16 +2181,20 @@ function doPost(e) {
  </table>
 
  <div class="flex justify-between items-start gap-6">
- <div class="flex-1 text-xs">
- ${record.notes ? `<div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><div class="font-bold text-slate-700 mb-1">Note e Condizioni:</div><p class="text-slate-600 whitespace-pre-line">${escapeHtml(record.notes)}</p></div>` : ''}
- <p class="text-[10px] text-slate-400 mt-2">Prezzi IVA esclusa. Inquadra i QR Code ST/SS o clicca sui tasti blu/arancio nel PDF per scaricare Schede Tecniche e di Sicurezza.</p>
+ <div class="flex-1 text-xs space-y-2">
+${record.freeShippingTerms ? `<div class="py-1 font-semibold text-slate-800">${escapeHtml(record.freeShippingTerms)}</div>` : ''}
+${record.notes ? `<div class="py-1"><div class="font-bold text-slate-700 mb-1">Note e Condizioni:</div><p class="text-slate-600 whitespace-pre-line">${escapeHtml(record.notes)}</p></div>` : ''}
  </div>
- <div class="w-64 bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5 text-xs">
- <div class="flex justify-between text-slate-500"><span>Totale Listino:</span><span>${formatCurrency(record.totalList)}</span></div>
- <div class="flex justify-between text-emerald-600 font-semibold"><span>Sconto (${totalDiscountPct}%):</span><span>- ${formatCurrency(saved)}</span></div>
- <div class="flex justify-between text-sm font-extrabold text-slate-900 pt-1.5 border-t border-slate-300"><span>TOTALE NETTO:</span><span class="text-indigo-700">${formatCurrency(record.totalNet)}</span></div>
+ <div class="w-64 bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5 text-xs shrink-0">
+ <div class="flex justify-between text-sm font-extrabold text-slate-900"><span>TOTALE NETTO OFFERTA:</span><span class="text-indigo-700">${formatCurrency(record.totalNet)}</span></div>
+ <div class="text-right text-[10px] text-slate-500">IVA esclusa</div>
+ 
  </div>
  </div>
+ <div class="print-card flex justify-between items-end gap-12 mt-8 text-xs text-slate-800">
+  <div class="w-72"><div class="h-10 border-b border-slate-500"></div><div class="mt-1 font-semibold">Luogo e Data</div></div>
+  <div class="w-72 text-right"><div class="h-10 border-b border-slate-500"></div><div class="mt-1 font-semibold">Firma per Accettazione</div></div>
+  </div>
  </div>
  `;
 
@@ -1808,7 +2206,7 @@ function doPost(e) {
  function openCatalogPrintModal() {
  const famSelect = document.getElementById('print-cat-family');
  const currentMainFam = document.getElementById('category-filter').value;
- const categories = [...new Set(catalog.map(p => p.category).filter(Boolean))].sort();
+ const categories = [...new Set(catalogoVisibile().map(p => p.category).filter(Boolean))].sort();
 
  famSelect.innerHTML = '<option value="ALL">Tutte le Famiglie</option>' +
  categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
@@ -1828,7 +2226,7 @@ function doPost(e) {
  const fam = document.getElementById('print-cat-family').value;
  const subSelect = document.getElementById('print-cat-subfamily');
  const currentMainSub = document.getElementById('subcategory-filter').value;
- const items = fam === 'ALL' ? catalog : catalog.filter(p => p.category === fam);
+ const items = fam === 'ALL' ? catalogoVisibile() : catalogoVisibile().filter(p => p.category === fam);
  const subs = [...new Set(items.map(p => p.subCategory).filter(Boolean))].sort();
 
  subSelect.innerHTML = '<option value="ALL">Tutte le Sottofamiglie</option>' +
@@ -1842,8 +2240,9 @@ function doPost(e) {
  function executeCatalogPrint() {
  const selectedFam = document.getElementById('print-cat-family').value;
  const selectedSub = document.getElementById('print-cat-subfamily').value;
+ const perPage = parseInt(document.getElementById('print-cat-per-page')?.value || '6', 10);
 
- const itemsToPrint = catalog.filter(p => {
+ const itemsToPrint = catalogoVisibile().filter(p => {
  if (selectedFam !== 'ALL' && p.category !== selectedFam) return false;
  if (selectedSub !== 'ALL' && (p.subCategory || '') !== selectedSub) return false;
  return true;
@@ -1856,14 +2255,17 @@ function doPost(e) {
 
  closeCatalogPrintModal();
 
- // Layout editoriale spazioso: 4 schede grandi per pagina (griglia 2x2)
- const CARDS_PER_PAGE = 4;
- const pagesHtml = [];
+ const isCompact = perPage >= 8;
+ const gridColsClass = perPage === 4 ? 'grid-cols-2 gap-5' : (perPage === 6 ? 'grid-cols-2 gap-3.5' : 'grid-cols-2 gap-2.5');
+ const cardHeightClass = perPage === 4 ? 'h-[410px] p-4' : (perPage === 6 ? 'h-[285px] p-3' : 'h-[210px] p-2.5');
+ const imgBoxClass = perPage === 4 ? 'h-36 mb-2.5' : (perPage === 6 ? 'h-24 mb-1.5' : 'h-16 mb-1');
+ const qrLarge = perPage === 4;
 
- for (let i = 0; i < itemsToPrint.length; i += CARDS_PER_PAGE) {
- const chunk = itemsToPrint.slice(i, i + CARDS_PER_PAGE);
- const pageNum = Math.floor(i / CARDS_PER_PAGE) + 1;
- const totalPages = Math.ceil(itemsToPrint.length / CARDS_PER_PAGE);
+ const pagesHtml = [];
+ for (let i = 0; i < itemsToPrint.length; i += perPage) {
+ const chunk = itemsToPrint.slice(i, i + perPage);
+ const pageNum = Math.floor(i / perPage) + 1;
+ const totalPages = Math.ceil(itemsToPrint.length / perPage);
 
  const cardsHtml = chunk.map(prod => {
  const imgAsset = resolveProductAsset(prod, 'image');
@@ -1872,46 +2274,42 @@ function doPost(e) {
  const parsedSt = stTextCache[prod.sku] || { description: '' };
  const descText = prod.techDesc || parsedSt.description || '';
  const certs = getProductCertifications(prod, parsedSt);
- const qrAndLinks = buildDualQrAndLinksBlock(stUrl, ssUrl, true);
+ const qrAndLinks = buildDualQrAndLinksBlock(stUrl, ssUrl, qrLarge);
 
  return `
- <div class="border-2 border-slate-200 rounded-2xl p-4 flex flex-col justify-between bg-white print-card h-[410px]">
- <!-- Intestazione Scheda -->
+ <div class="border border-slate-300 rounded-xl flex flex-col justify-between bg-white print-card ${cardHeightClass}">
  <div>
- <div class="flex items-center justify-between gap-2 mb-2">
- <div class="flex items-center gap-1.5">
- <span class="font-mono text-xs font-extrabold text-white bg-slate-900 px-2 py-0.5 rounded">${escapeHtml(prod.sku)}</span>
- ${prod.alias ? `<span class="font-mono text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">${escapeHtml(prod.alias)}</span>` : ''}
+ <div class="flex items-center justify-between gap-1.5 mb-1">
+ <div class="flex items-center gap-1 min-w-0">
+ <span class="font-mono text-[10px] font-extrabold text-white bg-slate-900 px-1.5 py-0.5 rounded truncate">${escapeHtml(prod.sku)}</span>
+ ${prod.alias ? `<span class="font-mono text-[10px] font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 truncate">${escapeHtml(prod.alias)}</span>` : ''}
  </div>
- <div class="flex items-center gap-1">
- ${certs.isEcolabel ? `<span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[9px] font-bold">ECOLABEL</span>` : ''}
- ${certs.isPmc ? `<span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[9px] font-bold">PMC</span>` : ''}
+ <div class="flex items-center gap-1 shrink-0">
+ ${certs.isEcolabel ? `<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[8px] font-bold">ECOLABEL</span>` : ''}
+ ${certs.isPmc ? `<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[8px] font-bold">PMC</span>` : ''}
  </div>
  </div>
 
- <!-- Immagine Prodotto Grande -->
- <div class="h-36 w-full bg-slate-50/70 rounded-xl border border-slate-100 p-2 flex items-center justify-center overflow-hidden mb-2.5">
+ <div class="${imgBoxClass} w-full bg-white rounded-lg border border-slate-100 p-1 flex items-center justify-center overflow-hidden">
  ${imgAsset.url
  ? `<img src="${imgAsset.url}" class="max-h-full max-w-full object-contain" />`
- : `<div class="text-slate-300 text-xs font-mono">${escapeHtml(prod.alias || prod.sku)}</div>`
+ : `<div class="text-slate-300 text-[10px] font-mono">${escapeHtml(prod.alias || prod.sku)}</div>`
  }
  </div>
 
- <div class="text-[10px] font-semibold uppercase tracking-wider text-indigo-600">
+ <div class="text-[9px] font-semibold uppercase tracking-wider text-indigo-600 truncate">
  ${escapeHtml(prod.category)}${prod.subCategory ? ' • ' + escapeHtml(prod.subCategory) : ''}
  </div>
- <h3 class="font-extrabold text-slate-900 text-sm leading-snug mt-0.5 line-clamp-2">${escapeHtml(prod.name)}</h3>
- ${descText ? `<p class="text-[11px] text-slate-600 leading-snug mt-1 line-clamp-2">${escapeHtml(descText)}</p>` : ''}
+ <h3 class="font-extrabold text-slate-900 ${isCompact ? 'text-xs' : 'text-[13px]'} leading-snug mt-0.5 line-clamp-1">${escapeHtml(prod.name)}</h3>
+ ${(!isCompact && descText) ? `<p class="text-[10px] text-slate-600 leading-snug mt-0.5 line-clamp-1">${escapeHtml(descText)}</p>` : ''}
  </div>
 
- <!-- Footer Scheda: Prezzo di Vendita + Doppio QR & Pulsanti Link Cliccabili -->
- <div class="pt-2.5 mt-2 border-t border-slate-200 flex items-end justify-between gap-2">
+ <div class="pt-1.5 mt-1 border-t border-slate-200 flex items-end justify-between gap-2">
  <div>
- <span class="text-[10px] uppercase font-bold text-slate-400 block">Prezzo Listino / ${escapeHtml(prod.unit || 'PZ')}</span>
- <span class="text-xl font-black text-slate-900">${formatCurrency(prod.price)}</span>
- <span class="text-[9px] text-slate-400 block">IVA esclusa</span>
+ <span class="text-[9px] uppercase font-bold text-slate-400 block">Listino / ${escapeHtml(prod.unit || 'PZ')}</span>
+ <span class="${isCompact ? 'text-base' : 'text-lg'} font-black text-slate-900 leading-none">${formatCurrency(prod.price)}</span>
  </div>
- <div class="shrink-0">
+ <div class="shrink-0 scale-90 origin-bottom-right">
  ${qrAndLinks}
  </div>
  </div>
@@ -1920,13 +2318,13 @@ function doPost(e) {
  }).join('');
 
  pagesHtml.push(`
- <div class="max-w-4xl mx-auto p-6 bg-white text-slate-900 ${i > 0 ? 'print-page-break' : ''}">
- <div class="flex justify-between items-center border-b-2 border-slate-900 pb-3 mb-5">
+ <div class="max-w-4xl mx-auto p-5 bg-white text-slate-900 ${i > 0 ? 'print-page-break' : ''}">
+ <div class="flex justify-between items-center border-b-2 border-slate-900 pb-2.5 mb-3.5">
  <div class="flex items-center gap-3">
- ${companyInfo.logo ? `<img src="${companyInfo.logo}" class="h-11 object-contain" />` : ''}
+ ${companyInfo.logo ? `<img src="${companyInfo.logo}" class="h-10 object-contain" />` : ''}
  <div>
- <h1 class="text-base font-extrabold text-slate-900">${escapeHtml(companyInfo.name)}</h1>
- <p class="text-[11px] text-indigo-700 font-bold">
+ <h1 class="text-sm font-extrabold text-slate-900">${escapeHtml(companyInfo.name)}</h1>
+ <p class="text-[10px] text-indigo-700 font-bold">
  Catalogo Prodotti ${selectedFam !== 'ALL' ? '— ' + escapeHtml(selectedFam) : 'Completo'}
  ${selectedSub !== 'ALL' ? ' (' + escapeHtml(selectedSub) + ')' : ''}
  </p>
@@ -1938,7 +2336,7 @@ function doPost(e) {
  </div>
  </div>
 
- <div class="grid grid-cols-2 gap-5">
+ <div class="grid ${gridColsClass}">
  ${cardsHtml}
  </div>
  </div>
@@ -1981,7 +2379,10 @@ function doPost(e) {
  }))
  };
  const jsonStr = JSON.stringify(compact);
- return btoa(unescape(encodeURIComponent(jsonStr)));
+ const bytes = new TextEncoder().encode(jsonStr);
+ let bin = '';
+ for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+ return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
  }
 
  function openEmailShareModal(historyRecord = null) {
@@ -2084,7 +2485,12 @@ function doPost(e) {
  const viewer = document.getElementById('shared-offer-viewer');
  viewer.classList.remove('hidden');
  try {
- const jsonStr = decodeURIComponent(escape(atob(encodedPayload)));
+ const normB64 = encodedPayload.replace(/-/g, '+').replace(/_/g, '/');
+ const padLen = (4 - (normB64.length % 4)) % 4;
+ const binStr = atob(normB64 + '='.repeat(padLen));
+ const bytes = new Uint8Array(binStr.length);
+ for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+ const jsonStr = new TextDecoder().decode(bytes);
  const data = JSON.parse(jsonStr);
  const totalNet = data.it.reduce((s, i) => s + (i.op * i.q), 0);
 
@@ -2221,8 +2627,12 @@ function doPost(e) {
  currentQuote = JSON.parse(JSON.stringify(q.items));
  document.getElementById('quote-client').value = q.client;
  document.getElementById('quote-client-email').value = q.clientEmail || '';
+ document.getElementById('quote-client-address').value = q.clientAddress || '';
+document.getElementById('quote-client-vat').value = q.clientVat || '';
+document.getElementById('quote-client-contact').value = q.clientContact || '';
  document.getElementById('quote-agent').value = q.agent;
  document.getElementById('quote-notes').value = q.notes;
+ document.getElementById('quote-free-shipping').value = q.freeShippingTerms !== undefined ? q.freeShippingTerms : 'Consegna gratuita per ordini superiori a € 50 (Roma) / € 300 (Fuori Roma)';
  saveAllState(false);
  renderCatalog();
  renderQuote();
@@ -2290,6 +2700,9 @@ function doPost(e) {
  const sku = (cols[0] || '').trim();
  const name = (cols[1] || '').trim();
  if (!sku && !name) continue;
+let rawStatus = (cols[2] || '').trim();
+if (/dismess/i.test(rawStatus)) continue;
+if (/in\s*produzione/i.test(rawStatus)) rawStatus = 'A richiesta';
 
  const grossPurchase = parseItalianNumber(cols[4]);
  const sc1 = parseItalianNumber(cols[5]);
@@ -2311,7 +2724,7 @@ function doPost(e) {
  name: name,
  category: category,
  subCategory: subCategory,
- status: (cols[2] || 'In uso').trim(),
+ status: rawStatus,
  purchaseNet: parseFloat(purchaseNet.toFixed(4)),
  price: sellPrice,
  unit: (cols[3] || 'PZ').trim().toUpperCase(),
@@ -2339,6 +2752,9 @@ function doPost(e) {
  const alias = (idxAlias !== -1 ? cols[idxAlias] : cols[0]) || '';
  const name = (idxName !== -1 ? cols[idxName] : cols[2]) || '';
  if (!sku && !name) continue;
+let rawStatus = (idxStatus !== -1 && cols[idxStatus] ? cols[idxStatus] : '').trim();
+if (/dismess/i.test(rawStatus)) continue;
+if (/in\s*produzione/i.test(rawStatus)) rawStatus = 'A richiesta';
  const existing = catalog.find(p => p.sku === sku.trim());
 
  imported.push({
@@ -2347,7 +2763,7 @@ function doPost(e) {
  name: name.trim(),
  category: (idxFam !== -1 && cols[idxFam] ? cols[idxFam] : 'Generale').trim(),
  subCategory: (idxSubFam !== -1 && cols[idxSubFam] ? cols[idxSubFam] : '').trim(),
- status: (idxStatus !== -1 && cols[idxStatus] ? cols[idxStatus] : 'In uso').trim(),
+ status: rawStatus,
  purchaseNet: idxCostNet !== -1 ? parseItalianNumber(cols[idxCostNet]) : 0,
  price: idxPrice !== -1 ? parseItalianNumber(cols[idxPrice]) : 0,
  unit: (idxUnit !== -1 && cols[idxUnit] ? cols[idxUnit] : 'PZ').trim().toUpperCase(),
@@ -2407,37 +2823,39 @@ function doPost(e) {
 
  if (!rawUrl || !rawUrl.startsWith('http')) continue;
 
+ const combinedCheck = `${rawFileName} ${rawCode}`.toLowerCase();
  let docType = '';
- if (rawType === 'ST' || rawType.includes('TECNIC')) {
- docType = 'ST';
- } else if (rawType === 'SS' || rawType === 'SDS' || rawType.includes('SICUREZ')) {
- docType = 'SS';
- } else if (rawType === 'IMG' || rawType.includes('IMMAGIN') || rawType.includes('FOTO')) {
+
+ if (rawType === 'IMG' || rawType.includes('IMMAGIN') || rawType.includes('FOTO') || /\.(jpg|jpeg|png|webp|gif)$/i.test(rawFileName)) {
  docType = 'IMG';
- } else {
- const lowerFile = rawFileName.toLowerCase();
- if (/\.(jpg|jpeg|png|webp|gif)$/i.test(lowerFile)) {
- docType = 'IMG';
- } else if (/^ss([^a-z0-9]|$)|[^a-z0-9](ss|sds|sicurezza)([^a-z0-9]|$)/i.test(lowerFile)) {
+ } else if (
+ rawType === 'SS' || rawType === 'SDS' || rawType === 'MSDS' || rawType.includes('SICUREZ') ||
+ /(^|[^a-z0-9])(ss|sds|msds|sicurezza)([^a-z0-9]|$)/i.test(combinedCheck)
+ ) {
  docType = 'SS';
  } else {
  docType = 'ST';
- }
  }
 
- let codeCandidate = rawCode;
- if (!codeCandidate && rawFileName) {
- codeCandidate = rawFileName
+ // Pulisce il codice rimuovendo estensione e suffissi/prefissi ST, SS, TDS, MSDS, REV...
+ let codeCandidate = (rawCode || rawFileName)
  .replace(/\.[^.]+$/, '')
- .replace(/^(st|ss|sds|img)[_\-\s]+/i, '')
- .replace(/[_\-\s]+(st|ss|sds|img)$/i, '');
- }
+ .replace(/\s*-\s*(msds|tds|st|ss|sds)\s*-\s*it\b.*$/i, '')
+ .replace(/^(st|ss|sds|msds|tds|img)[_\-\s]+/i, '')
+ .replace(/[_\-\s]+(st|ss|sds|msds|tds|img)$/i, '')
+ .trim();
+
  const normCode = normalizeToken(codeCandidate);
  if (!normCode) continue;
 
- const matchingProducts = catalog.filter(p =>
+ let matchingProducts = catalog.filter(p =>
  normalizeToken(p.sku) === normCode || normalizeToken(p.alias) === normCode
  );
+
+ // Fallback per schede nominate con il nome commerciale (es. "GC GRILL CLEAN - TDS - IT - 504")
+ if (!matchingProducts.length && docType !== 'IMG' && normCode.length >= 6) {
+ matchingProducts = catalog.filter(p => normalizeToken(p.name).includes(normCode));
+ }
 
  matchingProducts.forEach(prod => {
  if (docType === 'ST') {
@@ -2749,6 +3167,23 @@ function doPost(e) {
  if (tabName === 'families') renderFamilyMediaManager();
  if (tabName === 'history') renderHistory();
  }
+
+ document.addEventListener('DOMContentLoaded', () => {
+ const draftIds = [
+ 'quote-client', 'quote-client-email', 'quote-client-address',
+ 'quote-client-vat', 'quote-client-contact', 'quote-agent',
+ 'quote-valid-until', 'global-discount-input', 'quote-notes',
+ 'quote-free-shipping', 'include-images-in-pdf', 'include-details-in-pdf'
+ ];
+ draftIds.forEach(id => {
+ const el = document.getElementById(id);
+ if (el) {
+ const evt = (el.type === 'checkbox' || el.tagName === 'SELECT' || el.type === 'date') ? 'change' : 'input';
+ el.addEventListener(evt, () => saveAllState(false));
+ }
+ });
+ });
+
  </script>
 </body>
 </html>
