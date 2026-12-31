@@ -55,7 +55,7 @@
     "price": 4.05,
     "unit": "PAC",
     "image": "https://drive.google.com/uc?export=view&id=18qPx2OVrw55CM1wC3gbkUwZprI26joWk",
-    "stUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1X-aHllO8zki9S37VXvi9BZ6PAkIAtp4W",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -115,7 +115,7 @@
     "price": 4.22,
     "unit": "PAC",
     "image": "https://drive.google.com/uc?export=view&id=1gkh3mVjTOp-uk8aQe4af3RtrcRlEXkBh",
-    "stUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1kg_mCQniXu2CE_HuTZEvl1BUmfMaMugA",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -370,8 +370,8 @@
     "price": 3.55,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=18NieWWsWKn6qw29eLBC_LVZo4_GEtvX5",
-    "stUrl": "https://drive.google.com/file/d/1p3-sjz0w6Fr51rrwYZGrwSiI_2yC3K3O/view",
-    "sdsUrl": "https://drive.google.com/file/d/1vc3lKHyoVx_3A0Z2zOXUoEx-D1O3n5nQ/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1p3-sjz0w6Fr51rrwYZGrwSiI_2yC3K3O",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1vc3lKHyoVx_3A0Z2zOXUoEx-D1O3n5nQ",
     "techDesc": ""
   },
   {
@@ -624,7 +624,7 @@
     "purchaseNet": 13.47,
     "price": 23.22,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1uw2CY_36GkZAraeQ65qxtcfij3uIJART",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -744,7 +744,7 @@
     "purchaseNet": 0.8791,
     "price": 1.9,
     "unit": "CF",
-    "image": "https://drive.google.com/uc?export=view&id=1SOk38I7jAGLcevwF4xbiCpuXiiKtGlEX",
+    "image": "https://drive.google.com/uc?export=view&id=1Or1zxaHVRZpXHainMxJzgO-3vJKJn3TU",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -804,7 +804,7 @@
     "purchaseNet": 1.528,
     "price": 3.28,
     "unit": "CF",
-    "image": "https://drive.google.com/uc?export=view&id=1S1AQFKJ_sIIV1pL87sUNdioYGgS_eZSc",
+    "image": "https://drive.google.com/uc?export=view&id=1AzlwSWiZ9K_-JCrQjqGZX6RZjGzqWxy6",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -924,8 +924,8 @@
     "purchaseNet": 6.3113,
     "price": 10.88,
     "unit": "CF",
-    "image": "",
-    "stUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1jEEAQUeJITehBvet6x5v3NagO7FqdVbC",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1_3lLFhNnlHgsozyneUCKZZKWSH2CzXJR",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -1044,8 +1044,8 @@
     "purchaseNet": 3.3426,
     "price": 5.9,
     "unit": "CF",
-    "image": "",
-    "stUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1dEjNeJGS-Aobm28-W3CMLtkq6rrYO4K2",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1dS6LgHn8bMH_54B92rl7yzsEnmrJGJ9m",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -1074,7 +1074,7 @@
     "purchaseNet": 1,
     "price": 2.1,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1gbogEoW_8jNDYrGRhnvd3MAc6NcVFKtP",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1089,7 +1089,7 @@
     "purchaseNet": 0.92,
     "price": 1.9,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=14iv9gkONAeZTnwF4zLsiuetdGofMC7rF",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1104,7 +1104,7 @@
     "purchaseNet": 0.56,
     "price": 1.49,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1D5v4_cKDAMCMpQRC6kHmdtMcQvH43Ap2",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1119,7 +1119,7 @@
     "purchaseNet": 0.56,
     "price": 1.49,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1hAQUknAxVEKAOYwSmZBkuBJpeXFOCkMy",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1134,7 +1134,7 @@
     "purchaseNet": 1.12,
     "price": 2.33,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1E1i8CPmrkGjlcyoUICwjgGqFR7izdmvB",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1179,7 +1179,7 @@
     "purchaseNet": 0.56,
     "price": 1.49,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1TfD-TS-sRrdVvURpcVKidYRfcWF23uMX",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1194,7 +1194,7 @@
     "purchaseNet": 1.22,
     "price": 2.54,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1ZyTK938YnmRvuFjrplV8nf_ks_0pXCVN",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1209,7 +1209,7 @@
     "purchaseNet": 0.56,
     "price": 1.49,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1mwa1N3YEBvTEOo4cFudSa0ldGsSaX6nu",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1224,7 +1224,7 @@
     "purchaseNet": 0.56,
     "price": 1.49,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1nm1ZclHBvB_iSV7y59995Xo_DgWUz0FX",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1239,7 +1239,7 @@
     "purchaseNet": 1.55,
     "price": 3.25,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1EEIqC234_CjY7nWuYjeIuwNvxmjxthQg",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1329,7 +1329,7 @@
     "purchaseNet": 0.89,
     "price": 1.85,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1wjbAe5zGF6DCZJiHy4nRVndwD1lJcuPb",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1344,7 +1344,7 @@
     "purchaseNet": 0.89,
     "price": 1.85,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1odNS8bJnkf8o1ZPFbtk-OPx76Vy_H8jc",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1359,7 +1359,7 @@
     "purchaseNet": 0.89,
     "price": 1.85,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1tMeNWKALRctTwk8P76MIjSB3v8p1P0V_",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1374,7 +1374,7 @@
     "purchaseNet": 0.89,
     "price": 1.85,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1xxYDGSmolUxg4_Y-LWMOMNWik61URwHX",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1389,7 +1389,7 @@
     "purchaseNet": 0.89,
     "price": 1.85,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1_fwqKM0V8KuiBFKG4vq8NZEjdDsL-ikn",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1404,7 +1404,7 @@
     "purchaseNet": 0.89,
     "price": 1.85,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1SwPkpSGTlNdoGgStXIqxGL-9s0NQ4K-n",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1689,7 +1689,7 @@
     "purchaseNet": 1.3,
     "price": 2.241,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1uonlv8kxiE6G-3lRY3hYxIZQLy4ensLS",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1704,7 +1704,7 @@
     "purchaseNet": 0.61,
     "price": 1.05,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1IjD-SJTz6o91VXzwdLId3wHiCjvEW_bC",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -1959,7 +1959,7 @@
     "purchaseNet": 5.03,
     "price": 8.67,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1CUwPjcJ1VyddLfpElzXZzOVZenYzrUgx",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -2094,7 +2094,7 @@
     "purchaseNet": 11.3,
     "price": 21.102,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1raXTZfzA9TY15gsZGfaZ11kKI-275M7s",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -2154,7 +2154,7 @@
     "purchaseNet": 8.76,
     "price": 16.88,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=10XqwRI4GBx4WbFezpi8gCAd78Nf8o5Rj",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -2949,7 +2949,7 @@
     "purchaseNet": 11.5,
     "price": 20.7,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1h8-Y1r3KrsV-EOMWoz5qMSZJyxB5sfAm",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -2979,7 +2979,7 @@
     "purchaseNet": 37,
     "price": 63.8,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1cnT035K1XzWm3Bs4CiJ5BWOqAYJhOKkS",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3189,7 +3189,7 @@
     "purchaseNet": 0.9276,
     "price": 1.5334,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1Ejv2SBapeeGPm3hz8SOVpFlar-SMA9VT",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3219,7 +3219,7 @@
     "purchaseNet": 7.778,
     "price": 13.4103,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=18jQpz7Na5RZMB0e75-rw9xd1Esi4kGc4",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3234,7 +3234,7 @@
     "purchaseNet": 1.4121,
     "price": 3.5,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1JjpXst3KKWXLpO8nSTtgf19-Rxzq5I8z",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3249,7 +3249,7 @@
     "purchaseNet": 2.0288,
     "price": 4.365625,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=17L8dHFZsEmgWDkHJ2cR-LX_WMZZai1F-",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3324,7 +3324,7 @@
     "purchaseNet": 2.4863,
     "price": 4.2931,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1N_he_Dc-HWfLFwbX8irdFP5YebBEwuT2",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3399,7 +3399,7 @@
     "purchaseNet": 4.7908,
     "price": 7.792,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1a7_oQ_8xnLjYNPbmozkfv6Vr9I8v2uDP",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3444,7 +3444,7 @@
     "purchaseNet": 0.7,
     "price": 1.2069,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1BTRJYyG5LOWRjz74c7acdxNImsFxlOQY",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3504,7 +3504,7 @@
     "purchaseNet": 14.9135,
     "price": 25.7,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=11QXY820QhO-56Ryk9V9jQVJLRX3OrZ_j",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3564,7 +3564,7 @@
     "purchaseNet": 1.1105,
     "price": 1.8448,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1edzaJ0Eo0xheL65kDc-cauBFR9n_E9Sl",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3579,7 +3579,7 @@
     "purchaseNet": 0.7937,
     "price": 1.3276,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1IRgK9xnBXPyHCw2C37jaV5n7g6vl5xB5",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3594,7 +3594,7 @@
     "purchaseNet": 0.8702,
     "price": 1.49,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1ZcpTYqSO-tv1CV4DMFUfHsHGD28WDijO",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3609,7 +3609,7 @@
     "purchaseNet": 1.1934,
     "price": 1.9828,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1iwJSANWMqpFulptTar2eizfg_ACzIXzH",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3624,7 +3624,7 @@
     "purchaseNet": 0.8128,
     "price": 1.3362,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1PutPcg1rOMUusIeqpFb9IDJbOLpY_Ohm",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3669,7 +3669,7 @@
     "purchaseNet": 6.0562,
     "price": 10.5,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1MVIfNmjQ0KGdRZLb0Xvu6oowbugh-cXg",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -3835,7 +3835,7 @@
     "price": 26.3,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1OZ_mNUHEt6Bc1cNP3gtYsZ3--PmuxCDz",
-    "stUrl": "https://drive.google.com/file/d/1Sn-5ip6oYI68tMD515I3BeEBDV1d1dbW/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1Sn-5ip6oYI68tMD515I3BeEBDV1d1dbW",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -3850,7 +3850,7 @@
     "price": 17.18,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1ba-g60JmMIdYVM51O0-Hs6FeaAnfnPVy",
-    "stUrl": "https://drive.google.com/file/d/1_i3y1cENh60sR-WlkdkDhfuEJDEAVKty/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1_i3y1cENh60sR-WlkdkDhfuEJDEAVKty",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -3865,7 +3865,7 @@
     "price": 9.19,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1CQ0OqJsfgtVGTVl_IUacY0HdxsRJwxSW",
-    "stUrl": "https://drive.google.com/file/d/1fmXdpLCXzWTsDN2jasgmBIYna8DPIr4d/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1fmXdpLCXzWTsDN2jasgmBIYna8DPIr4d",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -3880,7 +3880,7 @@
     "price": 6.5,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1ibAYm0QHU47UhK4AfaXf5bNAux1rXA_X",
-    "stUrl": "https://drive.google.com/file/d/1Mdyqo10gV0YbTvKvc9wh_zuapkqOUBHt/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1Mdyqo10gV0YbTvKvc9wh_zuapkqOUBHt",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -3895,7 +3895,7 @@
     "price": 24.95,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1BTd7N5NGoiLy4kpbj37TDXUqBJ1cxr_t",
-    "stUrl": "https://drive.google.com/file/d/1O9DDmSFhyh4ZZFfMfP1bR2ZW5Q9pdEZ1/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1O9DDmSFhyh4ZZFfMfP1bR2ZW5Q9pdEZ1",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -3910,7 +3910,7 @@
     "price": 21.3621,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=14MirgbNfK4IgSlwSIfVzXd2keogc29Uw",
-    "stUrl": "https://drive.google.com/file/d/1mDIF-6mRJCRQ-AgrswJ79A6V4i9Lq74u/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1mDIF-6mRJCRQ-AgrswJ79A6V4i9Lq74u",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -3925,7 +3925,7 @@
     "price": 13.9,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1yqO9u_MWzASAykgRzbpt35Aj2imXFSXD",
-    "stUrl": "https://drive.google.com/file/d/1jO3fWpw1pHQEZVNI3R3NOBRks3yFiSHe/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1jO3fWpw1pHQEZVNI3R3NOBRks3yFiSHe",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -3940,7 +3940,7 @@
     "price": 2.569,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1tBJm9twLEkuTFSVPZTUOW86Uw3LvWriI",
-    "stUrl": "https://drive.google.com/file/d/1VEeMixZIcaLltOKx7UmatvRSaN2ZpITi/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1VEeMixZIcaLltOKx7UmatvRSaN2ZpITi",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -4090,7 +4090,7 @@
     "price": 19.22,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1xDydDWqSdyZRpPYrnHCSoJ70dYfesK3y",
-    "stUrl": "https://drive.google.com/file/d/1lYqCtzEY7ybCeAXA5lqWGN_D-473D3TO/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1lYqCtzEY7ybCeAXA5lqWGN_D-473D3TO",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -4120,7 +4120,7 @@
     "price": 35,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1vBXcsIXPdgEgBnNwPhZYvKJb08viBcmT",
-    "stUrl": "https://drive.google.com/file/d/1Z9pd-9yB_li3scjfaJUdKoPszsq312Vm/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1Z9pd-9yB_li3scjfaJUdKoPszsq312Vm",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -4195,7 +4195,7 @@
     "price": 12.65,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1_ZUOohDA1ny-NGmGbEOo8rlPgrbS1RRA",
-    "stUrl": "https://drive.google.com/file/d/1dglZHxc33Q1RJtijXaM2pyeAGUPQf-sQ/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1dglZHxc33Q1RJtijXaM2pyeAGUPQf-sQ",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -4210,7 +4210,7 @@
     "price": 35.5,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=17I98YaUuxmbcLZY-9_hZp31D8iRzOuKJ",
-    "stUrl": "https://drive.google.com/file/d/1iHbbpYo49sR06siix9kbcXpupvnX8rTd/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1iHbbpYo49sR06siix9kbcXpupvnX8rTd",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -5829,7 +5829,7 @@
     "purchaseNet": 29.4,
     "price": 53.5,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1Uizz_J7jsL88D8mSJfRN4DU5EYrb2itX",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -5844,7 +5844,7 @@
     "purchaseNet": 34.3823,
     "price": 59.27,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1ibJPgr_d9juUMgQbTRaprebFgv7OZ7X_",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -5859,7 +5859,7 @@
     "purchaseNet": 18.769,
     "price": 30.9,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1nJJJr99mNOs5nR1jzz8qE2a8ErX7Lu2j",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -5979,8 +5979,8 @@
     "purchaseNet": 27.195,
     "price": 48,
     "unit": "CT",
-    "image": "",
-    "stUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1V0XScPb-fySSAFvcLcW2DpCv_ulV3sB5",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1Rzs04kgigyZM-qwzN_kBRy69Y-dSISPT",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -6219,7 +6219,7 @@
     "purchaseNet": 40.131,
     "price": 70,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1g_QlubFtIBf9OwSAknfXFzh2ko7b6-yu",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -6264,7 +6264,7 @@
     "purchaseNet": 24.4,
     "price": 42.07,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=169GSWH1dr1V2xcATEEcZJ7NQe37-V1_q",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -6279,7 +6279,7 @@
     "purchaseNet": 24.4,
     "price": 42.07,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1B7oHXc1MLE7Gye7KVDQvPE_lfwwi01kP",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -6339,7 +6339,7 @@
     "purchaseNet": 14.5,
     "price": 25,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1z9vNNxRI9mmvknZZzF7hzkGTsyhtLgGX",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -6414,7 +6414,7 @@
     "purchaseNet": 12,
     "price": 19.97,
     "unit": "CT",
-    "image": "https://drive.google.com/uc?export=view&id=12TU__-fHPU2ukApXgj-YqQCZAAZ8Lf8L",
+    "image": "https://drive.google.com/uc?export=view&id=1pCqKu_7-yCBCyzfPYv4gKC4LkQPuY_eX",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -6459,7 +6459,7 @@
     "purchaseNet": 13.5,
     "price": 24.5,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1Q47H8Rx6H8jsRpsNV9P8uBvFueJ_JRH_",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -6474,7 +6474,7 @@
     "purchaseNet": 14.19,
     "price": 25.5,
     "unit": "CT",
-    "image": "https://drive.google.com/uc?export=view&id=1S8d_mYQSBpCfTWaeP09kZXATpNps4oV7",
+    "image": "https://drive.google.com/uc?export=view&id=1936pkhxLYdXKRJRXPv9jBnKAOD7WaP__",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -6489,7 +6489,7 @@
     "purchaseNet": 13.5,
     "price": 24.5,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1BiNoauIs7JF-aHsRXRAciKMLT_zMPSNe",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -6504,7 +6504,7 @@
     "purchaseNet": 13.5,
     "price": 24.5,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1wmS0ZWyfJTgrYWN7N10GzPQWBzvLItWf",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -6534,7 +6534,7 @@
     "purchaseNet": 17,
     "price": 29.31,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1suA8lLS1N85N0M7ctDzjiBOmwnpZdhm7",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -6564,7 +6564,7 @@
     "purchaseNet": 10.07,
     "price": 17.5,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1uwsoBpj0VMwBzIqqLiYDW3RVUoAo9eqj",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -6579,7 +6579,7 @@
     "purchaseNet": 14.19,
     "price": 25.5,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1VKVmTuZoxP5Bo4myK4kfJm2Gf6IcXLV6",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -6594,7 +6594,7 @@
     "purchaseNet": 13.5,
     "price": 24.5,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1kZ4dU7VUr1yWJr9tiInJPhx4DD07LLLn",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -6669,7 +6669,7 @@
     "purchaseNet": 13.5,
     "price": 24.5,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1odpvOhV9mDTaXYo7zsRM49VtpGdJ9XaK",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -6774,7 +6774,7 @@
     "purchaseNet": 13.33,
     "price": 33.45,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=106bIPZmYd6yMz42oVOkEo3PL3sK6h08g",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -7884,7 +7884,7 @@
     "purchaseNet": 999,
     "price": 1950,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1CcEF7Kqv9WyCZ-0jea3PeVbeuk_5ES9s",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -7929,7 +7929,7 @@
     "purchaseNet": 2150,
     "price": 3950,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=10_EF98FMo9Hk8kfdNK-zlMSklgg7Obfb",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -7989,8 +7989,8 @@
     "purchaseNet": 1812.348,
     "price": 3350,
     "unit": "CT",
-    "image": "",
-    "stUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1b5daY2WXKlDyQZu8OolrKTrmzcTmO7bH",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1xAYTXDFltKeucaIMuz2FgEj8Y9pmcJXY",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -8049,7 +8049,7 @@
     "purchaseNet": 0.8478,
     "price": 1.6,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1GzdZaEZkrUDdUdEYBKXLY0gPL_bSMk2c",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -8094,7 +8094,7 @@
     "purchaseNet": 0.4423,
     "price": 0.9,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1oJBw2AbtpPXssrDOATsle6gi8rUdz60W",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -8109,7 +8109,7 @@
     "purchaseNet": 1.7785,
     "price": 3.4,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1FVjhJxYmiCJ2eA-6RC4FwgtNdOeNBLB_",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -8124,7 +8124,7 @@
     "purchaseNet": 4.5153,
     "price": 7.79,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1N7mn28Hde-lVneYIsOwbgQ6OXJB2sOfj",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -8169,7 +8169,7 @@
     "purchaseNet": 7.584,
     "price": 13.1,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1gDxQO5wkA3xyJNvySNe81CHMCbbtL2jt",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -8214,7 +8214,7 @@
     "purchaseNet": 2.134,
     "price": 3.95,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1cD81YuWuGrabZ4t4Q0Z2C5ICiIZ4VFqU",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -8229,7 +8229,7 @@
     "purchaseNet": 2.134,
     "price": 3.95,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=17GpGxo2BW1BB4KYfNqfs-kr2MwONr8g1",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -8349,7 +8349,7 @@
     "purchaseNet": 3.15,
     "price": 5.5,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1ZoFbmeH9ncuwOcuA_HDBAAHwkWMHSBzg",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -8739,7 +8739,7 @@
     "purchaseNet": 4.9809,
     "price": 8.584,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1pcniNMb2P5pynXTDJGWybMf25dp0-O_L",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -8829,8 +8829,8 @@
     "purchaseNet": 9.8656,
     "price": 17.008,
     "unit": "CF",
-    "image": "",
-    "stUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1o4FcuDIDw2ZrKAUGoDsyoP7nLrTzpjnN",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1gPQ19SZN1HkyVvTv6yqTOK_-WmrI5qR9",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -9039,7 +9039,7 @@
     "purchaseNet": 2.9551,
     "price": 5.086,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1od8qwWA4HGmw6EqmrbLP6Iq4vodYHcwq",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -9249,7 +9249,7 @@
     "purchaseNet": 2.2,
     "price": 5.05,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1rUmKnxpV07vl4MP-lT4nVd5YGVL-h2xN",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -9264,7 +9264,7 @@
     "purchaseNet": 3.34,
     "price": 5.758,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1tjk4PbQCl5ftaPLe_7tC07rBWwMndC72",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -9279,7 +9279,7 @@
     "purchaseNet": 16,
     "price": 28.103,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1EeJc0MgraWAgZnjd_VfDa5_PjZ385prj",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -9325,7 +9325,7 @@
     "price": 65.9,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1MDNbk6nfALbwW9wZ8BJqO_2X_aTTRASA",
-    "stUrl": "https://drive.google.com/file/d/1SXQ8ZZNGEFJgXejz5o70x8KRN_It_fJw/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1SXQ8ZZNGEFJgXejz5o70x8KRN_It_fJw",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -9340,7 +9340,7 @@
     "price": 65.9,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1dq_lsohMRCt8NsLMaaYwilEjVqIV5ouv",
-    "stUrl": "https://drive.google.com/file/d/1NE9XwfXwQ9CwqZsWGCr5mTWcUPKkHV5l/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1NE9XwfXwQ9CwqZsWGCr5mTWcUPKkHV5l",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -9385,7 +9385,7 @@
     "price": 37.93,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1xSN5ObpjJoDSmIroiGEXSqwg4BMxlAFz",
-    "stUrl": "https://drive.google.com/file/d/1WGKyX_5ulcFRitArhd5PSxfu-cb-24g9/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1WGKyX_5ulcFRitArhd5PSxfu-cb-24g9",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -9400,7 +9400,7 @@
     "price": 6.6,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1Sa7HUl_UrXrsc4FrJBvgBNV_w4Cwcfok",
-    "stUrl": "https://drive.google.com/file/d/1nerlS1cg78pXYI9GSmBdv27zWJJNfe93/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1nerlS1cg78pXYI9GSmBdv27zWJJNfe93",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -9415,7 +9415,7 @@
     "price": 10.3,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=17WnD7jZ-PQtJST_qmMtw1HXFjs_LEBL-",
-    "stUrl": "https://drive.google.com/file/d/1jPOGnb9WKuO6o8EqMtuFZfvN8NErirCK/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1jPOGnb9WKuO6o8EqMtuFZfvN8NErirCK",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -9430,7 +9430,7 @@
     "price": 51.5625,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1AZ68OuWs1DZBKIyXbSNAU5zLAM3PXa5_",
-    "stUrl": "https://drive.google.com/file/d/1Xr_perJnd7Dt9NSZ1hE4L4NJMPOmTtgY/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1Xr_perJnd7Dt9NSZ1hE4L4NJMPOmTtgY",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -9460,7 +9460,7 @@
     "price": 6.5,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1mCQv_tPwMcQnA_PqNOfHnKN-v7I5CFZF",
-    "stUrl": "https://drive.google.com/file/d/1CCeSbUNKA34hXSbkc8l3jYlPT2SLHypL/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1CCeSbUNKA34hXSbkc8l3jYlPT2SLHypL",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -9535,7 +9535,7 @@
     "price": 7.83,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1rXc9VNUj0SSdAqevA5REzmJKXmCcwKdU",
-    "stUrl": "https://drive.google.com/file/d/1PZXnvbN1prXuvM33xCaUPcezNLctFUK_/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1PZXnvbN1prXuvM33xCaUPcezNLctFUK_",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -9550,7 +9550,7 @@
     "price": 71.5,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1kkM94u6akTO7n7wdWXi_taR3bAqFfxLE",
-    "stUrl": "https://drive.google.com/file/d/1PNjK7ScNfwpRsmrKFyjnsBbID2OXjx7l/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1PNjK7ScNfwpRsmrKFyjnsBbID2OXjx7l",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -9580,7 +9580,7 @@
     "price": 29.3125,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1cIaQG0nffwoEppF2sn_NyaZIin1P3OCU",
-    "stUrl": "https://drive.google.com/file/d/1eKAawcMz9GkOirg_JKdTFLGDQbV6hWMi/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1eKAawcMz9GkOirg_JKdTFLGDQbV6hWMi",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -10405,7 +10405,7 @@
     "price": 83.44,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1mXyMZQ45jWpjFZjOwAgM7UDmrcaw1OGg",
-    "stUrl": "https://drive.google.com/file/d/1S1ipwif7u7an03jks3XFgc-fPOc-fMG5/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1S1ipwif7u7an03jks3XFgc-fPOc-fMG5",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -10420,7 +10420,7 @@
     "price": 45.5,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1eD4mhSktBHs7MZ51GpTPpNB9fPq4C74V",
-    "stUrl": "https://drive.google.com/file/d/1Nf9rgYliJ-TYFFLxOqET6xpRgBluvAny/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1Nf9rgYliJ-TYFFLxOqET6xpRgBluvAny",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -10644,7 +10644,7 @@
     "purchaseNet": 5.1,
     "price": 10.132,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1ucFasxcxdW1-tnDFcnlbgzZBKmcOJl1H",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -10944,7 +10944,7 @@
     "purchaseNet": 1.45,
     "price": 2.5,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=17DE7PFdWsLBT6Ve3zjymuvkiyQU7SWxr",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -11139,7 +11139,7 @@
     "purchaseNet": 2.1825,
     "price": 3.9,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1z8cZ7OvXTRL-N2rwA2herDAbkyGoj10Y",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -11304,7 +11304,7 @@
     "purchaseNet": 2.149,
     "price": 3.8,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1G-U1E18WGFmfD6VPnaxVpttiHZ-T0W7q",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -11560,7 +11560,7 @@
     "price": 12.92,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1Ughhe0MA-cdRv4MrkUvi4SO82Z7GszM0",
-    "stUrl": "https://drive.google.com/file/d/1nJXQbpGoFwV2fpklsTqML0As3mJL20ZF/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1nJXQbpGoFwV2fpklsTqML0As3mJL20ZF",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11575,7 +11575,7 @@
     "price": 24.5,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1w6xKiBo_YrSPEgHaWIZv28NDf7gHSxCP",
-    "stUrl": "https://drive.google.com/file/d/15_KfAUpLXVONVcGXk-Jz8i4iasl-yfdY/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=15_KfAUpLXVONVcGXk-Jz8i4iasl-yfdY",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11590,7 +11590,7 @@
     "price": 16,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1RcGFatqW6onVH4GZz4-TqQtwFDMrkFg7",
-    "stUrl": "https://drive.google.com/file/d/1SxM8izfztf8mG_-uiJVWZK2Zbfkg7LC1/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1SxM8izfztf8mG_-uiJVWZK2Zbfkg7LC1",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11605,7 +11605,7 @@
     "price": 35,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1mmrfWPxjxPg_ZQZePwy8B7QvWqk1EtOT",
-    "stUrl": "https://drive.google.com/file/d/1ZU_bxG1nAfN7Thkqf9e_KhS-6vJdC3qY/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1ZU_bxG1nAfN7Thkqf9e_KhS-6vJdC3qY",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11635,7 +11635,7 @@
     "price": 16.5,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1-57TH6DLwI51aH5T3yaZan6UilKMT99-",
-    "stUrl": "https://drive.google.com/file/d/1aalLMfGm54PuKa8RfB-pascFdQ3-ohma/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1aalLMfGm54PuKa8RfB-pascFdQ3-ohma",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11650,7 +11650,7 @@
     "price": 13.67,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1w7v05Aa4hWPwf8yUa7EN1wnQZmoNKY_y",
-    "stUrl": "https://drive.google.com/file/d/1DKdg7QS7C7NJTDEemgYbV-fzM6snZgnF/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1DKdg7QS7C7NJTDEemgYbV-fzM6snZgnF",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11680,7 +11680,7 @@
     "price": 5.1,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1wlVycMLjM3oaZK2w_dTlGkHdCoMe_SDA",
-    "stUrl": "https://drive.google.com/file/d/1xbVfwCT1Abn2ts-crC6dM70Rzb1KKNOo/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1xbVfwCT1Abn2ts-crC6dM70Rzb1KKNOo",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11695,7 +11695,7 @@
     "price": 0.9586,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1CB8_5iBrra2hmhbzpG59pJ74zYYpXVTn",
-    "stUrl": "https://drive.google.com/file/d/1DPGvO_JGylMSrotNB1TF2Iq96vckaouv/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1DPGvO_JGylMSrotNB1TF2Iq96vckaouv",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11740,7 +11740,7 @@
     "price": 31.5,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1PD1RQKh02gQa2k6nu1YrAPb8lXDYJtZe",
-    "stUrl": "https://drive.google.com/file/d/1dKz2v93cRWF5Rjt_Z02QVT92q3nmdGeW/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1dKz2v93cRWF5Rjt_Z02QVT92q3nmdGeW",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11770,7 +11770,7 @@
     "price": 35,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=19alAql8-JomjQwbQMbEwte09u4E-c_E4",
-    "stUrl": "https://drive.google.com/file/d/16HP0f5HDOobkjCZ45xxQFvf8G4V9Chyt/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=16HP0f5HDOobkjCZ45xxQFvf8G4V9Chyt",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11785,7 +11785,7 @@
     "price": 17,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1eSfiYoel2t4X3kPYP57dRJ8fgBMkMUYy",
-    "stUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1CeLwtZwwAzKHe1eXd5z_aNJD2cl7HPDh",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11815,7 +11815,7 @@
     "price": 25.5,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1LJC1_DrxMardSdkJ94QoCx7r91SUzd6h",
-    "stUrl": "https://drive.google.com/file/d/152O_5E5ClaXi7Dz40In-W2KHa_P_8fs-/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=152O_5E5ClaXi7Dz40In-W2KHa_P_8fs-",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11830,7 +11830,7 @@
     "price": 1.4,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1Pmj3CooCvoMc8USOrwHNd5RMgWZseIYe",
-    "stUrl": "https://drive.google.com/file/d/1a_3L9kepCT_DgjTl6yynLdn4hUCzoM2H/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1a_3L9kepCT_DgjTl6yynLdn4hUCzoM2H",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11845,7 +11845,7 @@
     "price": 0.96,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1STseN9PVbE-8pidMqY6dWDFttmU4qknt",
-    "stUrl": "https://drive.google.com/file/d/1ctPSMnbtgImcrKc_NS64-XT6X1qjIH_m/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1ctPSMnbtgImcrKc_NS64-XT6X1qjIH_m",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11890,7 +11890,7 @@
     "price": 16.5,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1x20GpjiPkFYMsv3XgO3s8h6sxuq-53zU",
-    "stUrl": "https://drive.google.com/file/d/1B-QaiRUkxaO_ArtQai-D5Ar7WYbg0RGT/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1B-QaiRUkxaO_ArtQai-D5Ar7WYbg0RGT",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11905,7 +11905,7 @@
     "price": 24.2,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1q0SFAfVq8ih1Ik2hUL1QCdfjZQAQqLLt",
-    "stUrl": "https://drive.google.com/file/d/1pf7GnuB67bgai12eVwc03mTTUmAwmQwG/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1pf7GnuB67bgai12eVwc03mTTUmAwmQwG",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11920,7 +11920,7 @@
     "price": 20,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1TPNO4_C_tqpXLGiV0zCKq8TOaIDAbZE-",
-    "stUrl": "https://drive.google.com/file/d/1e3epchufmaLHcLmN7o4Eh0m5Jypft7t5/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1e3epchufmaLHcLmN7o4Eh0m5Jypft7t5",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11935,7 +11935,7 @@
     "price": 35,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1600BuhZc6SUJG7sKGcTQ-1IQ8lCuAmns",
-    "stUrl": "https://drive.google.com/file/d/1QYlGlb3CQpKpCoL_llma15RaV1C1rWDh/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1QYlGlb3CQpKpCoL_llma15RaV1C1rWDh",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -11994,7 +11994,7 @@
     "purchaseNet": 15.26,
     "price": 27.8,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=190bjqYSgCT2JmJrgVC4-V8ozka7j3NTC",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -12834,7 +12834,7 @@
     "purchaseNet": 5.0809,
     "price": 8.76,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1IWao4uhWxL9OF9OEYfI40xZi9OGN0Az4",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -12849,7 +12849,7 @@
     "purchaseNet": 2.8633,
     "price": 4.6,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1G2DBJOWyygiIFZYAZKgrMbbbQGNNHKiR",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -12864,7 +12864,7 @@
     "purchaseNet": 5.0809,
     "price": 8.76,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1Y8txYAOERCqDueJ1f_9bQqkorF9sElnh",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -12879,7 +12879,7 @@
     "purchaseNet": 5.0809,
     "price": 8.76,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1IK_wsj_43EhiDNQgmA44iutbH4nT8Hr3",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -12894,7 +12894,7 @@
     "purchaseNet": 5.0809,
     "price": 8.76,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1mTNNLpLZio2-ouzJB9INH1ec6GiasGi8",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -12939,7 +12939,7 @@
     "purchaseNet": 4.702,
     "price": 7.6,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1vCrAJoZ_H9PpbBmKK9mBhWYZrkzoCOWU",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -12970,8 +12970,8 @@
     "price": 3.958,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1Sf-tnwG_yAzuopEjsyTA5S5b74Z5Qefp",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=18u29lVUbuoqdgmZs5FRFJojMvoujVVsw",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1WtNtt9IskXXkz5O7MgAmyJmGAWozf-f-",
     "techDesc": ""
   },
   {
@@ -13000,8 +13000,8 @@
     "price": 13,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=17bIt1O4L6cd_AwSZYh7YSbk5Bp6bsapH",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1s6064EOfjXq505WLDyu0IKECequRcw3J",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1ILEHMlNC2kY6OGT4o8Wfoh2EUYuQC8Dx",
     "techDesc": ""
   },
   {
@@ -13030,8 +13030,8 @@
     "price": 12,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=17XpVtKRWolhRYnHwi_SQxjYwC3r141Cd",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1p07KTGr6373AHh1eh5Vuk4JSD5UwcXW8",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1MguRAsIKQimFgxUjn8o3JWIIKVM1CFFt",
     "techDesc": ""
   },
   {
@@ -13045,8 +13045,8 @@
     "price": 3.9,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1An_rjg_zVCCCDgP6KpjHrrKHbLfYdNwt",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=19lrSh7TY3EChY5hDJeaa2-doe5bK2cYQ",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=100yFv3cyfSVeo7ZBDpks1t3MIYK9axyK",
     "techDesc": ""
   },
   {
@@ -13135,8 +13135,8 @@
     "price": 1.1458,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=15OMQUszL3sOd50D6GGKK2ZZjVxQwLWNL",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1ymwZKnJSLC0lvA3c-bsY5_XmwJQ-7Kpr",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1OWKjb2H75mG98K-7avFtkFqNzplpkFA0",
     "techDesc": ""
   },
   {
@@ -13225,8 +13225,8 @@
     "price": 5.1,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1PVP4ZyIPIOSM_zEtPipnnaGvuPG2CIew",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=15YlqZSOA8TyRhmjQFhJYcPVkdJ0275qz",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1KGICnDrRGVX-ZUs9CcaUVhUE7Xul-RD6",
     "techDesc": ""
   },
   {
@@ -13345,8 +13345,8 @@
     "price": 3.9,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1KqiBHsZUvuNHxfhFMdetyY251cc-xi3z",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1CP6iuDmSMLI0YOR5oINUks-zxGT3BKMH",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1gUrn19wkZpP5FYe-to4cFMROaPmGcMYM",
     "techDesc": ""
   },
   {
@@ -13360,8 +13360,8 @@
     "price": 1.98,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1xGg5M7uituxyDa4LHkekrUoQAX4QK-Cl",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=12X_I9EjL9nVNRFavETI-DNqrd0Vd_kUP",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1tKze_RukKzZXAWntCI3HasNowxkU-fnt",
     "techDesc": ""
   },
   {
@@ -13375,8 +13375,8 @@
     "price": 1.625,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1rBDrkHN3aUCT6-ML2KrLq4Hx8I8KCuTm",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1SiLKpeppYaB5gISuVprCIgR-y_7zFPtw",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=19LJW0TT5fdlNbApemvjeFWYEX2G_1eB2",
     "techDesc": ""
   },
   {
@@ -13405,8 +13405,8 @@
     "price": 14.563,
     "unit": "T6",
     "image": "https://drive.google.com/uc?export=view&id=17h-Qz9mJq6Th0mA5A73ysDG0LYIbALgU",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1_nGDHeHoLiaBpzpdP-Q6hy2pHD9V1XOg",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1FY4pQ3RNPVHZxp-oEa9x8ssIpU9VjsKa",
     "techDesc": ""
   },
   {
@@ -13779,7 +13779,7 @@
     "purchaseNet": 18.98,
     "price": 32.725,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1GnWYdrgMB-kLeH7Uevu6-u-DpPoZHmdJ",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -13974,7 +13974,7 @@
     "purchaseNet": 6.44,
     "price": 11.1,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1gOczNPSUAT_RMCsB54gCOFetkMCjgfRA",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -14394,7 +14394,7 @@
     "purchaseNet": 39.72,
     "price": 68.45,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1IQXsP4bPphZrY51qtc2Z6hxLi7qZxUQr",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -14530,8 +14530,8 @@
     "price": 6.99,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=11I2PNjrlyIBfy64zYCKucUxieOQeF_lc",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1XBLOF61YNZpVNgTQ5TAFTx2WcIh_Dy_y",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1q3TmywqaVXXOyg12JQWdAkE8Hm2uqbtC",
     "techDesc": ""
   },
   {
@@ -14560,8 +14560,8 @@
     "price": 15,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1Uz37GaaJSIFFpb8DQkw8PY8ky8TbBzc1",
-    "stUrl": "https://drive.google.com/file/d/1dOy-6EmMPV6qw8vrmCXFMKQTqlGtaTZh/view",
-    "sdsUrl": "https://drive.google.com/file/d/128k-lmhWDUXny6kAk5Cb4NmpiSZT9MlK/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1dOy-6EmMPV6qw8vrmCXFMKQTqlGtaTZh",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=10sqDggZdoBq0RZRo3qq2f88uhzRKZmgt",
     "techDesc": ""
   },
   {
@@ -14590,8 +14590,8 @@
     "price": 1.95,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1t8bSY1LphVxHEETsVeZwScML9xPo8f9e",
-    "stUrl": "https://drive.google.com/file/d/1KGg3MDEGzFz9eqqdH-izB2QS8WqOnDdR/view",
-    "sdsUrl": "https://drive.google.com/file/d/1aSLrhgKsxC95ungB6gN2qc8cubh4J-r0/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=14V6iAlxtnrYthE6uH2h6qsoeksuhg-kP",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1Pqs1YQge5vVh9dZylmcal2l0tvnLdO_Z",
     "techDesc": ""
   },
   {
@@ -14605,8 +14605,8 @@
     "price": 2.4,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1hgSpXuDPUkVm0J7ZeP9ZmKOjFWdm4TP8",
-    "stUrl": "https://drive.google.com/file/d/1qP6SIHEhPJ2fDi7Do4BWbfYMqfremgIC/view",
-    "sdsUrl": "https://drive.google.com/file/d/1HWV49zF4SvDU3joBlPUgf2bxuCCPaZWu/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1qP6SIHEhPJ2fDi7Do4BWbfYMqfremgIC",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1HWV49zF4SvDU3joBlPUgf2bxuCCPaZWu",
     "techDesc": ""
   },
   {
@@ -14620,8 +14620,8 @@
     "price": 9.85,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1OcdBnu-ppj_j5RWOZgvIpfYa0iE9hQ4e",
-    "stUrl": "https://drive.google.com/file/d/1qP6SIHEhPJ2fDi7Do4BWbfYMqfremgIC/view",
-    "sdsUrl": "https://drive.google.com/file/d/1HWV49zF4SvDU3joBlPUgf2bxuCCPaZWu/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1qP6SIHEhPJ2fDi7Do4BWbfYMqfremgIC",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1HWV49zF4SvDU3joBlPUgf2bxuCCPaZWu",
     "techDesc": ""
   },
   {
@@ -14635,8 +14635,8 @@
     "price": 2.55,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1lU6-M0RmwJE4jAmD9Y1oTd0_m7AOmS_Y",
-    "stUrl": "https://drive.google.com/file/d/1Te_N5z61bSIh90UpKgABZCJguSXjKzyF/view",
-    "sdsUrl": "https://drive.google.com/file/d/1anWG31k6NSfkR2qYhO88WSjheQlgKaEf/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1Te_N5z61bSIh90UpKgABZCJguSXjKzyF",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1anWG31k6NSfkR2qYhO88WSjheQlgKaEf",
     "techDesc": ""
   },
   {
@@ -14680,8 +14680,8 @@
     "price": 2.5,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1-B3bFBjXsg7cfV3787EfCaqr_9RYO3Ww",
-    "stUrl": "https://drive.google.com/file/d/1KGg3MDEGzFz9eqqdH-izB2QS8WqOnDdR/view",
-    "sdsUrl": "https://drive.google.com/file/d/1aSLrhgKsxC95ungB6gN2qc8cubh4J-r0/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1KGg3MDEGzFz9eqqdH-izB2QS8WqOnDdR",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1aSLrhgKsxC95ungB6gN2qc8cubh4J-r0",
     "techDesc": ""
   },
   {
@@ -14695,8 +14695,8 @@
     "price": 2.4,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1uOZwEdvHIgFKTvX-SF-HhWGYNrKJFCG-",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1_cn6VFzHXz2_bgHX-NK8POWuDGebjxtn",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=14KcEBzmfJhXk1qxaW7__ZZl_zuawaUDc",
     "techDesc": ""
   },
   {
@@ -14710,8 +14710,8 @@
     "price": 1.58,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1MKGCqomyF7cOh-tLG38pA_FJC0oQpCN_",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1y1fHeOcEpf5yFBkZbrkDrNMfgX3KRNAV",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1P94MdccGQl4R6hpSYYB6luHuoLVD0q2u",
     "techDesc": ""
   },
   {
@@ -14725,8 +14725,8 @@
     "price": 1.6,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1_f9wxtFDm9v0bOOKeZXdlQ0RogX8lop7",
-    "stUrl": "https://drive.google.com/file/d/14jelZlQXQ7uQMAVY4JKwHyYl4S-9aToA/view",
-    "sdsUrl": "https://drive.google.com/file/d/1kVBBPxtxMrU1mKFJHwQeqWXtOKMZbr43/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=14jelZlQXQ7uQMAVY4JKwHyYl4S-9aToA",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1kVBBPxtxMrU1mKFJHwQeqWXtOKMZbr43",
     "techDesc": ""
   },
   {
@@ -14830,8 +14830,8 @@
     "price": 2.32,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1LI7pBiHbhHB8idZkTdytXijzV5Q_y7F9",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=13aE5IU4WWavHMQUa3fjjVC-C-wBUEawx",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=10hxdaKKj5MhSSWFtVGIgPktGjCYGkzV-",
     "techDesc": ""
   },
   {
@@ -14844,7 +14844,7 @@
     "purchaseNet": 0.891,
     "price": 1.79,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1iZxuybtf3d5R8YB_9kzAf9LfeS_1RAU0",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -14860,8 +14860,8 @@
     "price": 3.21,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=17kR0IPDqnRJx46wOZIpCyMyehsO4dIWc",
-    "stUrl": "https://drive.google.com/file/d/1f6IPuyhDn-vjTQW4H-MPqCxs-SIyMXxB/view",
-    "sdsUrl": "https://drive.google.com/file/d/1kBdvrtp_y_qkdp2eEf03Ja9Jp_VayQwH/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1f6IPuyhDn-vjTQW4H-MPqCxs-SIyMXxB",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1kBdvrtp_y_qkdp2eEf03Ja9Jp_VayQwH",
     "techDesc": ""
   },
   {
@@ -14875,8 +14875,8 @@
     "price": 9.99,
     "unit": "T5",
     "image": "",
-    "stUrl": "https://drive.google.com/file/d/1KGg3MDEGzFz9eqqdH-izB2QS8WqOnDdR/view",
-    "sdsUrl": "https://drive.google.com/file/d/1aSLrhgKsxC95ungB6gN2qc8cubh4J-r0/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1KGg3MDEGzFz9eqqdH-izB2QS8WqOnDdR",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1aSLrhgKsxC95ungB6gN2qc8cubh4J-r0",
     "techDesc": ""
   },
   {
@@ -15159,7 +15159,7 @@
     "purchaseNet": 49.965,
     "price": 86.145,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=13KAiiTdXRYJaQUPbTxV_iI9rSXVu_vbI",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -15309,7 +15309,7 @@
     "purchaseNet": 12.71,
     "price": 21.9,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=13DxWb6dljBtNJQDc1dYrjJ5QQhPgvL1z",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -15324,7 +15324,7 @@
     "purchaseNet": 20.79,
     "price": 39,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1nsnRLQSOJyB10ehe9ZoBfJPq5te9CuRP",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -15370,8 +15370,8 @@
     "price": 2.083333,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1FYteLerptQWIzBimx5LdCJrZPazDUPuV",
-    "stUrl": "https://drive.google.com/file/d/1x3E716QxO18uGUpHYBkzM_ZJNVzyQdEX/view",
-    "sdsUrl": "https://drive.google.com/file/d/1LDvWs2Ggh3JRcA9cp1W0ZgcMAHClgN6H/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1x3E716QxO18uGUpHYBkzM_ZJNVzyQdEX",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1LDvWs2Ggh3JRcA9cp1W0ZgcMAHClgN6H",
     "techDesc": ""
   },
   {
@@ -15385,7 +15385,7 @@
     "price": 2.3,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1etRSCw37y3Z5hiEBk4yMK-KsmKjMhACj",
-    "stUrl": "https://drive.google.com/file/d/194LaoJSkH1zNm6ReCCK8sTKu1zot6O2-/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=194LaoJSkH1zNm6ReCCK8sTKu1zot6O2-",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15400,7 +15400,7 @@
     "price": 4.7,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1jhVtvKM0232IeSvY7dRQMZVmYOF-G7D2",
-    "stUrl": "https://drive.google.com/file/d/1Zp2Bd29N9r0AKx83gE0PPurx_w1FfUMH/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1Zp2Bd29N9r0AKx83gE0PPurx_w1FfUMH",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15430,7 +15430,7 @@
     "price": 1.645833,
     "unit": "N.",
     "image": "https://drive.google.com/uc?export=view&id=1bcIpl83IU9eoV-iADD3qFMzyK8qEXBbb",
-    "stUrl": "https://drive.google.com/file/d/1w5JN7MCNs9cDRc-Hu1BoPIjpK5GUmQL_/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1w5JN7MCNs9cDRc-Hu1BoPIjpK5GUmQL_",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15474,7 +15474,7 @@
     "purchaseNet": 2.75,
     "price": 3.793,
     "unit": "PAC",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1yWDzwyHaBnrsYN2Zee3HpDDimVtyPjVn",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -15490,7 +15490,7 @@
     "price": 3.793,
     "unit": "PAC",
     "image": "https://drive.google.com/uc?export=view&id=1JR66crnmwJVErrYoY8zEbfZ4kSJrL3Kp",
-    "stUrl": "https://drive.google.com/file/d/1Ec-8I6qAkUpan_BUYoLeViJxzZzbjMwp/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1Ec-8I6qAkUpan_BUYoLeViJxzZzbjMwp",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15520,7 +15520,7 @@
     "price": 4.74,
     "unit": "PAC",
     "image": "https://drive.google.com/uc?export=view&id=1Mr9W4jSlPJ569wx_f3X2LuAhQu0geCOM",
-    "stUrl": "https://drive.google.com/file/d/1UKYM1YG6s-GSOKaQCJFtpBlSMS3DDd2G/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1UKYM1YG6s-GSOKaQCJFtpBlSMS3DDd2G",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15535,7 +15535,7 @@
     "price": 1.6,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1lFTPiyAtCaDczG_KsyvXH3ohWSocUCzR",
-    "stUrl": "https://drive.google.com/file/d/1VYlGRq47qNOttEyeGkd8NLr97jkdACLV/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1VYlGRq47qNOttEyeGkd8NLr97jkdACLV",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15550,7 +15550,7 @@
     "price": 4.22,
     "unit": "PAC",
     "image": "https://drive.google.com/uc?export=view&id=1aqypcTIEOlnM31SK-eyNj8itUi5qw0tf",
-    "stUrl": "https://drive.google.com/file/d/1hSzTAvQw3HtEmnUCJG6twjRjD79HCIY1/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1hSzTAvQw3HtEmnUCJG6twjRjD79HCIY1",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15610,7 +15610,7 @@
     "price": 3.793,
     "unit": "PAC",
     "image": "https://drive.google.com/uc?export=view&id=1gBWX_E3HGHVTu72SA8Azoj3_faCBTpE4",
-    "stUrl": "https://drive.google.com/file/d/1xY7NXYSNhl71yW29CsV1yafrZTVCUbK6/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1xY7NXYSNhl71yW29CsV1yafrZTVCUbK6",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15640,7 +15640,7 @@
     "price": 1.895833,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1r-WKmg6wG-FQDoVyYSmYFMnzFcBz4nUd",
-    "stUrl": "https://drive.google.com/file/d/1aVZ6D9S8zqKB5WZWNLZd3gEeYxe0yZtL/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1aVZ6D9S8zqKB5WZWNLZd3gEeYxe0yZtL",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15700,7 +15700,7 @@
     "price": 3.793,
     "unit": "PAC",
     "image": "https://drive.google.com/uc?export=view&id=1h0GmYhkSHZ0MeJAhMhxp0-clFeOwz6Sc",
-    "stUrl": "https://drive.google.com/file/d/16JhnnuCo3BdkZIoyXECkgjQQr3cFI8EY/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=16JhnnuCo3BdkZIoyXECkgjQQr3cFI8EY",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15715,7 +15715,7 @@
     "price": 0.520833,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1EupeTHNp6y90rMKRzsCb6iUccJWggApZ",
-    "stUrl": "https://drive.google.com/file/d/1AQGhtAbvCutQNTEGKOZm1uvRmthLW1gE/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1AQGhtAbvCutQNTEGKOZm1uvRmthLW1gE",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15730,7 +15730,7 @@
     "price": 0.520833,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=16rZZXdNHFZYdDKk965ZcGwQkh40tLF2V",
-    "stUrl": "https://drive.google.com/file/d/1cyCrkQ4dB9Q2b33xqf6yIAeYM38oJtm7/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1cyCrkQ4dB9Q2b33xqf6yIAeYM38oJtm7",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15745,7 +15745,7 @@
     "price": 0.520833,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1CUgk3zKhpBNDov9gjLhuaSKGoONM416j",
-    "stUrl": "https://drive.google.com/file/d/1QBVhnaT4SSNYgnEM9O-U2q4iTRZbRf-R/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1QBVhnaT4SSNYgnEM9O-U2q4iTRZbRf-R",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15760,7 +15760,7 @@
     "price": 14.3,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1kpxwsD3YQc8yKni8VQGOIxnVpLOZtd8g",
-    "stUrl": "https://drive.google.com/file/d/1w_B2CJkqnftdrOJpk3RuF0G4SaFCtE-Y/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1w_B2CJkqnftdrOJpk3RuF0G4SaFCtE-Y",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15774,7 +15774,7 @@
     "purchaseNet": 0.34,
     "price": 0.708333,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1-xb9NIbtl02u-Y7hZv0xi-EioDQbUzxo",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -15790,7 +15790,7 @@
     "price": 4.22,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1Fw1iuTOGqaubR-0pWx-B8SxvqqD709sY",
-    "stUrl": "https://drive.google.com/file/d/1dgpmr9DcEVX2Sej3nyfN9oHiOVPeVqpy/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1dgpmr9DcEVX2Sej3nyfN9oHiOVPeVqpy",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15820,7 +15820,7 @@
     "price": 2.1875,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1Pf6PN5uVUcvvfmXLdKxmR-W3JBs9vkF0",
-    "stUrl": "https://drive.google.com/file/d/1zAman9BOvQvyaYj8vw19lYvicV-0OvIb/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1zAman9BOvQvyaYj8vw19lYvicV-0OvIb",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -15879,7 +15879,7 @@
     "purchaseNet": 0.6,
     "price": 1.05,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=19JXgXBqZJ2sKih7v8jUBlz62bWKtmbXS",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -16374,8 +16374,8 @@
     "purchaseNet": 40.73,
     "price": 70.23,
     "unit": "CT",
-    "image": "",
-    "stUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1lf2jZBd_aIe1ls2CQNJayLD5hCN2bsWj",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1SWhoMzvAafUvkcVjxzKBeROQnVic9L63",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -16524,7 +16524,7 @@
     "purchaseNet": 13.9,
     "price": 24,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1EfcK6zLqxX7ENqskbP0ofCUKcP2jafmS",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -16824,7 +16824,7 @@
     "purchaseNet": 5.17,
     "price": 8.9,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1DnUjoJhCEvp8mYs-L47XSvx1h4s4wOZz",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -16839,7 +16839,7 @@
     "purchaseNet": 9.1,
     "price": 15.65,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1pu0uqOEd1ys9t59mxduK_dpR8fFkJ2Zy",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -17064,7 +17064,7 @@
     "purchaseNet": 3.5,
     "price": 6.4,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=194r-T4M9ixHcdoYX1KXp6fuTGmZgvxyA",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -17079,7 +17079,7 @@
     "purchaseNet": 13.8,
     "price": 27.6,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=17wx4yVUJ7pPIdQFjlide1PLwMTs8NqHe",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -17094,7 +17094,7 @@
     "purchaseNet": 16,
     "price": 27.59,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1qhpAHGP5K7ZY2UCnrTGUlC03mFNY7uiZ",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -17379,7 +17379,7 @@
     "purchaseNet": 45.2,
     "price": 77.93,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1dezw-xRNcnKuJ7s--Y-feKuD4aA7vpK5",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -17484,7 +17484,7 @@
     "purchaseNet": 179.5,
     "price": 309.5,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=18GRgkQ85A6yOK0dXBX4bEzdg9Fsn5ne6",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -20035,7 +20035,7 @@
     "price": 91.875,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1njcyyoFtJMjsre3Vz5KkoAot8kKnxbVa",
-    "stUrl": "https://drive.google.com/file/d/1QmbO8V-YnWyo40Q-WBG4f9-TJvZs_oe4/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1QmbO8V-YnWyo40Q-WBG4f9-TJvZs_oe4",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -20065,7 +20065,7 @@
     "price": 85,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1jofHaTTJxG-CI2dofQ1RrRh2Ylq5gNNC",
-    "stUrl": "https://drive.google.com/file/d/19WZfiByvVSm0_GGeexB9wM5NDwTDZQY_/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=19WZfiByvVSm0_GGeexB9wM5NDwTDZQY_",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -20080,7 +20080,7 @@
     "price": 128.625,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=124on9wYdsya2XSIg49kMyyz_AwKA2tZ7",
-    "stUrl": "https://drive.google.com/file/d/1sgY8ouum8VtEdbHiW9iD3myNNNjptlLT/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1sgY8ouum8VtEdbHiW9iD3myNNNjptlLT",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -20095,7 +20095,7 @@
     "price": 128.625,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1YLl5npgiNZq_rqnlSuVCjfDdcBM3p70U",
-    "stUrl": "https://drive.google.com/file/d/1hYX-Sky4sbI8X06fS0Cz4nI1Fa0zWeW8/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1hYX-Sky4sbI8X06fS0Cz4nI1Fa0zWeW8",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -20110,7 +20110,7 @@
     "price": 99.225,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1dDeWpTVrE_fCbWri5gIfrGQjqTTGIBw2",
-    "stUrl": "https://drive.google.com/file/d/1OYXfkV0sq4cwyDSeNzt3XVpTACPLG1To/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1OYXfkV0sq4cwyDSeNzt3XVpTACPLG1To",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -20125,7 +20125,7 @@
     "price": 164.14881,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1ehFFI5sPhgDoCa3RD0qo6ObLs34fHars",
-    "stUrl": "https://drive.google.com/file/d/1MvpV9pFBT_5sPUlde3weYbQnOb3m2QZj/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1MvpV9pFBT_5sPUlde3weYbQnOb3m2QZj",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -20155,7 +20155,7 @@
     "price": 139,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1qademjyiH_miK2YptN3RsWLJoH0MhZQh",
-    "stUrl": "https://drive.google.com/file/d/1QKWE8po0G85EBw20zxlVPWT2rplsap6g/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1QKWE8po0G85EBw20zxlVPWT2rplsap6g",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -20170,7 +20170,7 @@
     "price": 39,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=14fWHml0EwuN4yyvUtF-HGm084n1RzHY2",
-    "stUrl": "https://drive.google.com/file/d/1cxtAcXekFrFmaB5e7Rfa2KWN0P4XdTS0/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1cxtAcXekFrFmaB5e7Rfa2KWN0P4XdTS0",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -21909,7 +21909,7 @@
     "purchaseNet": 3.32,
     "price": 6.92,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1IoV9ORSJWM_jzjVUFoHPd2aoGEQlRlQt",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -22584,7 +22584,7 @@
     "purchaseNet": 397.67,
     "price": 685.9,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=144W6FVv5UjhKcmXxBWrcwJbYdcEkMX2W",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -23814,7 +23814,7 @@
     "purchaseNet": 1.88,
     "price": 3.917,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1vmnPftZCyDxl8pscTOlsZz7VrO7ykb5b",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -23829,9 +23829,9 @@
     "purchaseNet": 0.81,
     "price": 1.6875,
     "unit": "PZ",
-    "image": "",
-    "stUrl": "",
-    "sdsUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1PI1roP8pRmRRWZ5XPVjoMcySFMIW8Bhr",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1sptUQwgYOmCqjbJftRt61-APDIwgkbvg",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1woNIaHJwJD6FaDXbqKkovJm9Wy-2vd67",
     "techDesc": ""
   },
   {
@@ -23844,9 +23844,9 @@
     "purchaseNet": 1.29,
     "price": 2.6875,
     "unit": "PZ",
-    "image": "",
-    "stUrl": "",
-    "sdsUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1QjtxSH_m1gxm31z7knjZDniTupzsYfsp",
+    "stUrl": "https://drive.google.com/uc?export=view&id=11CElY_AgUDLlxsbfvSbPP5z3TtNXnR3c",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=18iI0U905ZmxjlISXu46V36IwKn9_97CO",
     "techDesc": ""
   },
   {
@@ -23934,9 +23934,9 @@
     "purchaseNet": 5,
     "price": 10.4167,
     "unit": "T5",
-    "image": "",
-    "stUrl": "",
-    "sdsUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1__BB2TW-P5C3n1FZ4PMj8yTj4H4qCTk4",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1ZqdXU3OOOBceplor_tL6GOWCOlkOr0iD",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1eCaUZlMvCD6VP7gKr7gFf5-NWCKrLSY1",
     "techDesc": ""
   },
   {
@@ -23979,9 +23979,9 @@
     "purchaseNet": 10.4,
     "price": 39,
     "unit": "T10",
-    "image": "",
-    "stUrl": "",
-    "sdsUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1E9zqRQaEgM0tVbJMqkHZqxD3zg-j94dV",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1BS9x_mnsehbWhJlSF0FZmBvWYQIKaIdS",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=18kdt0APqJjfeqtGGwG02tLMhIl3MBc5n",
     "techDesc": ""
   },
   {
@@ -23995,8 +23995,8 @@
     "price": 23,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1xzo0ui8bJ-VobUJrymqrteeMuFFV1E1d",
-    "stUrl": "",
-    "sdsUrl": "",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1cy4dyS5t0t35L3lheQow8gUcW7SGRHzK",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1vdwX3y6r2lYVbllwG112pZYgHWkgyYza",
     "techDesc": ""
   },
   {
@@ -24039,9 +24039,9 @@
     "purchaseNet": 3.25,
     "price": 6.7708,
     "unit": "T5",
-    "image": "",
-    "stUrl": "",
-    "sdsUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1P6d3088mpthzUAYB1Y2NisnDfXM5kV4Q",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1E2DpXxSUR5EGdFN6K3m57kntZiKgZdYJ",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1slQ8SVXI1XHjjNrT0Ca-9LBnljQ5fkVc",
     "techDesc": ""
   },
   {
@@ -24054,7 +24054,7 @@
     "purchaseNet": 5.3,
     "price": 20.1,
     "unit": "T5",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1AW8m8odqrNGluBg7EbLFYrd7ce-0jk5D",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -24174,7 +24174,7 @@
     "purchaseNet": 2.7227,
     "price": 4.66,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1ZhtUqzWGYuIIyPf_tv9CqZKhlks-s2yy",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -24265,8 +24265,8 @@
     "price": 7.54,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1iJqXHu3uvPAtHSlFZWpwJf-34e08P4Yz",
-    "stUrl": "https://drive.google.com/file/d/1-bsaF1s5Lo8zLB0AtkrZM5TR-aOhhlJU/view",
-    "sdsUrl": "https://drive.google.com/file/d/1Q-Mpk5b2lGQ_ocryeySP4_4vk1kgDIXw/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1-bsaF1s5Lo8zLB0AtkrZM5TR-aOhhlJU",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1Q-Mpk5b2lGQ_ocryeySP4_4vk1kgDIXw",
     "techDesc": ""
   },
   {
@@ -24280,8 +24280,8 @@
     "price": 4.89,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1HWByLi_w6hDnKezi3bcT0yxEfgmVirN7",
-    "stUrl": "https://drive.google.com/file/d/1QDyo6q4owGXq-RxyOLuMjx-w9flecLsv/view",
-    "sdsUrl": "https://drive.google.com/file/d/1GdB2NTrJ8hxwVS6yseAkpBm26LiQrz0l/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1QDyo6q4owGXq-RxyOLuMjx-w9flecLsv",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1GdB2NTrJ8hxwVS6yseAkpBm26LiQrz0l",
     "techDesc": ""
   },
   {
@@ -24355,8 +24355,8 @@
     "price": 5.724,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1UrFFptedhi9t8Una4DlsgqIdIasXKgns",
-    "stUrl": "https://drive.google.com/file/d/1NLdKCg7Tsc--cBzrmFVI39A1cp_g3fzK/view",
-    "sdsUrl": "https://drive.google.com/file/d/1vPQLduF_-Ebf9RBpb1bq2352bYg8Q_iS/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1NLdKCg7Tsc--cBzrmFVI39A1cp_g3fzK",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1vPQLduF_-Ebf9RBpb1bq2352bYg8Q_iS",
     "techDesc": ""
   },
   {
@@ -24371,7 +24371,7 @@
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1grEtUIiTWHpDCgme-P0P5A-RpjHhaRK5",
     "stUrl": "",
-    "sdsUrl": "https://drive.google.com/file/d/1-noPHhvkCQy9G1_NiMWewI_e8umtmAqM/view",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1-noPHhvkCQy9G1_NiMWewI_e8umtmAqM",
     "techDesc": ""
   },
   {
@@ -24385,8 +24385,8 @@
     "price": 37.4,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=16pdHon1aeDhvZnCwSLscm38AD_w79PlD",
-    "stUrl": "https://drive.google.com/file/d/1QnxDCkSH6Qko1fSiQ5RLJfZxT5k-lJUI/view",
-    "sdsUrl": "https://drive.google.com/file/d/1mN7E5NyvPnz4f34T3cwdj3J3v0WwE80q/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1QnxDCkSH6Qko1fSiQ5RLJfZxT5k-lJUI",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1mN7E5NyvPnz4f34T3cwdj3J3v0WwE80q",
     "techDesc": ""
   },
   {
@@ -24400,8 +24400,8 @@
     "price": 63.9375,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1Bp7HnNsW4czWBFOIBP9BRgYj0jI_JYPf",
-    "stUrl": "https://drive.google.com/file/d/1CKlrRy9X65y3t8wKuWAQdYhKBgCOAcR3/view",
-    "sdsUrl": "https://drive.google.com/file/d/15eBOGaDjj8r9ZGFLzFQts-NLUetNyrke/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1CKlrRy9X65y3t8wKuWAQdYhKBgCOAcR3",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=15eBOGaDjj8r9ZGFLzFQts-NLUetNyrke",
     "techDesc": ""
   },
   {
@@ -24415,8 +24415,8 @@
     "price": 38.729167,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1M2UZoRh2oISYnzot9vIhKN_aJckm19xw",
-    "stUrl": "https://drive.google.com/file/d/1Km1e6LXT6i0a8WLRaMlN_cWFBXnsUjzi/view",
-    "sdsUrl": "https://drive.google.com/file/d/1m2Dl5gPuqcfMcdVbNk2Qctc0v04Hc4Eu/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1Km1e6LXT6i0a8WLRaMlN_cWFBXnsUjzi",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1m2Dl5gPuqcfMcdVbNk2Qctc0v04Hc4Eu",
     "techDesc": ""
   },
   {
@@ -24430,8 +24430,8 @@
     "price": 28.760417,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1lQPnzdEVU8oLtu5yTCOtpNGfpuaAO7sY",
-    "stUrl": "https://drive.google.com/file/d/1Nd6TFbfpjXvs-q5fenTXTFHDWfkDzSHA/view",
-    "sdsUrl": "https://drive.google.com/file/d/1RSHdfHcZru3cJZKrJtk875QLEinL3XDO/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1Nd6TFbfpjXvs-q5fenTXTFHDWfkDzSHA",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1RSHdfHcZru3cJZKrJtk875QLEinL3XDO",
     "techDesc": ""
   },
   {
@@ -24445,8 +24445,8 @@
     "price": 37.291667,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=16XY70Eb_q0NSj2odWPRE0BY_wwc-bx0t",
-    "stUrl": "https://drive.google.com/file/d/10ysWA3Ao9ERaPyO-jYcXDezeSrq9bCyp/view",
-    "sdsUrl": "https://drive.google.com/file/d/1Alal_DQ5evM_zTNNE3Y1pqqWsq7SoXzo/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=10ysWA3Ao9ERaPyO-jYcXDezeSrq9bCyp",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1Alal_DQ5evM_zTNNE3Y1pqqWsq7SoXzo",
     "techDesc": ""
   },
   {
@@ -24461,7 +24461,7 @@
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1S9NfxEI2zfSoX0usQdMLABE3Eyoc0zgr",
     "stUrl": "",
-    "sdsUrl": "https://drive.google.com/file/d/1kK74yhysaAN9MnBujsXoaRKjWb6KmGAe/view",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1kK74yhysaAN9MnBujsXoaRKjWb6KmGAe",
     "techDesc": ""
   },
   {
@@ -24490,8 +24490,8 @@
     "price": 40.15,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1Ohl_6g-jCGBp5z9QpJzu_xKPkxlmwiR3",
-    "stUrl": "https://drive.google.com/file/d/1VB-3AUkJf1Arb7oFBYvWWeHTssYsUWOF/view",
-    "sdsUrl": "https://drive.google.com/file/d/1cojlmAZh2h0vqMZv4OnURWg3Cs_EQGoR/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1VB-3AUkJf1Arb7oFBYvWWeHTssYsUWOF",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1cojlmAZh2h0vqMZv4OnURWg3Cs_EQGoR",
     "techDesc": ""
   },
   {
@@ -24520,8 +24520,8 @@
     "price": 7.73,
     "unit": "PZ",
     "image": "",
-    "stUrl": "https://drive.google.com/file/d/1Fc83cNKcGmQ3m-fksW2FJkN6jQKEcV9w/view",
-    "sdsUrl": "https://drive.google.com/file/d/1hMZxZAM6a5W5EegEbPt7S_pArB_ozo2S/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1Fc83cNKcGmQ3m-fksW2FJkN6jQKEcV9w",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1hMZxZAM6a5W5EegEbPt7S_pArB_ozo2S",
     "techDesc": ""
   },
   {
@@ -24624,9 +24624,9 @@
     "purchaseNet": 12.72,
     "price": 21.94,
     "unit": "T5",
-    "image": "",
-    "stUrl": "",
-    "sdsUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=18-MJlmouB4d43LUP29N34C3racarwL4N",
+    "stUrl": "https://drive.google.com/uc?export=view&id=18EbZY5XuIK9AUpxBE-s8u7T_Xc_Yu50Z",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1d5rCNuvq12ljQp7NQKQhV9hmieBX88Iw",
     "techDesc": ""
   },
   {
@@ -24699,9 +24699,9 @@
     "purchaseNet": 44.3292,
     "price": 63,
     "unit": "T5",
-    "image": "",
-    "stUrl": "",
-    "sdsUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1o2QL5cZ7hqxOeqwnEQcZDA1hCGCjQYOt",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1fZzEb5GeVLjx_6wn36OXmFMfbPCJZyvA",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1bzWUM9nCuWICuJIlOEBZgXPfONCQJuE7",
     "techDesc": ""
   },
   {
@@ -24969,8 +24969,8 @@
     "purchaseNet": 1.794,
     "price": 2.99,
     "unit": "PZ",
-    "image": "",
-    "stUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1yj676wvFrAyiDYbUvPRZLKpTk9bCLNHr",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1JS7rSjxceUr3zt9PtVy4SGE2TmfoIyaW",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -25059,7 +25059,7 @@
     "purchaseNet": 109.824,
     "price": 168.97,
     "unit": "TAN",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=103P5v-5ksxIgien78DalBM4u4paGR3-5",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -25074,7 +25074,7 @@
     "purchaseNet": 60.24,
     "price": 92.68,
     "unit": "TAN",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1KUv3pKfKSW_3lnU0oLTp2U_5ChUPiUMH",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -25089,7 +25089,7 @@
     "purchaseNet": 53.169,
     "price": 81.8,
     "unit": "TAN",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=12J4cR7dmtmrxJmzn5cttn_b83g5GaasX",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -25149,7 +25149,7 @@
     "purchaseNet": 58.8046,
     "price": 98,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1FMxC4d4afFj5pfp6zkLQzZDRm_Y8rTsm",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -25344,7 +25344,7 @@
     "purchaseNet": 135.6,
     "price": 208.62,
     "unit": "TAN",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1dLLGMRz-QDfyXsh7W7O6aZop_K8wXESV",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -25449,9 +25449,9 @@
     "purchaseNet": 2.9956,
     "price": 4.61,
     "unit": "PZ",
-    "image": "",
-    "stUrl": "",
-    "sdsUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1Mhqlke8KT7wSFFazh7BHMcEPfuHSbhlc",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1TDfi60mkHybRknTNUEqfk9OrwSzhnz3W",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1PDH1I4IwjAcajkl411PzIHX3orzaWgWc",
     "techDesc": ""
   },
   {
@@ -26319,7 +26319,7 @@
     "purchaseNet": 32.256,
     "price": 49.63,
     "unit": "CT",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1A1_My-lVx0_Ib-SrJcN1GcvwhBpIAuEk",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -26424,9 +26424,9 @@
     "purchaseNet": 2.268,
     "price": 3.5,
     "unit": "PZ",
-    "image": "",
-    "stUrl": "",
-    "sdsUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1aviszbRSWj_zuBLkPrXjNp7_BuMvnsqu",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1XNb-2kQQA8sE8eKm1Y3-pP-MvBZUJzsZ",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1Hj47QKppvSHpUO-Q465YHIyqIF2Yohzw",
     "techDesc": ""
   },
   {
@@ -26454,7 +26454,7 @@
     "purchaseNet": 56.8,
     "price": 87.38,
     "unit": "TAN",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1ftKlV1Qoou9cGh6gf8Icp0__fcWFlr3N",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -26844,9 +26844,9 @@
     "purchaseNet": 3.15,
     "price": 4.85,
     "unit": "PZ",
-    "image": "",
-    "stUrl": "",
-    "sdsUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1edEujwlGmyelcBqpR5i4rnIz50jaNoYK",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1BGLE0NiXYoMxVCEbwm9FX1CfJa01WD7p",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1YoLW5JuelkvCmb_n3833ZwOg55T1Z5oz",
     "techDesc": ""
   },
   {
@@ -27174,7 +27174,7 @@
     "purchaseNet": 14.2825,
     "price": 24,
     "unit": "N.",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1IotpTtQU3NYIcG66IqoHL2Vp6B9Behxr",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -27189,7 +27189,7 @@
     "purchaseNet": 47.82,
     "price": 80,
     "unit": "N.",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1mc_lF0pxKx-f7_L0OLMmo2DjPBmhJkmq",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -27279,7 +27279,7 @@
     "purchaseNet": 3.29,
     "price": 6,
     "unit": "N.",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1IMI7SQXITFinHBqMdYeMEAqk1udVsw07",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -27309,7 +27309,7 @@
     "purchaseNet": 1.7631,
     "price": 3,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1A2CrxXtrujnJbDM19kDZbQTOnXBnPMg-",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -27339,7 +27339,7 @@
     "purchaseNet": 2.7875,
     "price": 5,
     "unit": "N.",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1TyAAVnH9PC0ZjPpcgdgJPBhXc4GERIFc",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -27399,7 +27399,7 @@
     "purchaseNet": 2.5216,
     "price": 4.2,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=188j8sKTFVWjju-OQ_Skyv4nBDzD4A4D_",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -27744,7 +27744,7 @@
     "purchaseNet": 5.25,
     "price": 9,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1pVSMrYm8b6bW9OM9oxWpSmQx_u3VKCn4",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -28479,7 +28479,7 @@
     "purchaseNet": 9.14,
     "price": 15.75,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1hWTUWEfzatCSMvj4ulWPmxqQxhsLcm5_",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -28704,7 +28704,7 @@
     "purchaseNet": 9.7515,
     "price": 16.83,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1WqOlpqlRjiNYW0KWr0yo3fXphVZBH9Q7",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -28914,7 +28914,7 @@
     "purchaseNet": 5.57,
     "price": 9.6,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1R-nADx4Bx3Rs7mOZdenkk1_FiGoX_yYP",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -29214,7 +29214,7 @@
     "purchaseNet": 2.2655,
     "price": 3.97,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1ndnaXbPSvM7kRSfqAlZgD0yFFSi7cWMJ",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -29229,7 +29229,7 @@
     "purchaseNet": 3.6839,
     "price": 6.33,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1ZFqxnDXSgSrT1Aa8oh3UGCYY-zC_5gG1",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -29244,7 +29244,7 @@
     "purchaseNet": 4.5211,
     "price": 7.9,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1KWyofGxtncjMegdLypLN-MkzSJjC_o9_",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -29289,7 +29289,7 @@
     "purchaseNet": 2.4527,
     "price": 4.3,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1pWTrrwY7VBI-UdK40Cesx_4jcEgLJN5B",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -29334,7 +29334,7 @@
     "purchaseNet": 3.2111,
     "price": 4.79,
     "unit": "PZ",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1uSDiSSZioPnJf9uwipOkxlecDdI0fmYE",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -29710,8 +29710,8 @@
     "price": 17.278,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1A2IF7DZfwOy_fdNjvPUTv21g1iyfmV0D",
-    "stUrl": "https://drive.google.com/file/d/1TCyxpAiuGu1DJ7LJJZD5rhgPtkgXYziw/view",
-    "sdsUrl": "https://drive.google.com/file/d/1W015db4K9BkTjRn2OG351TS6YJv2cMDo/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1TCyxpAiuGu1DJ7LJJZD5rhgPtkgXYziw",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1W015db4K9BkTjRn2OG351TS6YJv2cMDo",
     "techDesc": ""
   },
   {
@@ -29740,8 +29740,8 @@
     "price": 29.659,
     "unit": "TAN",
     "image": "https://drive.google.com/uc?export=view&id=1fENG0A8ej_tQ7Ck92iWqbpiZvz09HWg2",
-    "stUrl": "https://drive.google.com/file/d/1qO7R_tKE0G_dpP2k4bpGa2iDMld3WqAX/view",
-    "sdsUrl": "https://drive.google.com/file/d/1epzhNPSMcF0F9qDYn96r8BRDt7wM9lPe/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1qO7R_tKE0G_dpP2k4bpGa2iDMld3WqAX",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1epzhNPSMcF0F9qDYn96r8BRDt7wM9lPe",
     "techDesc": ""
   },
   {
@@ -29755,8 +29755,8 @@
     "price": 10.6,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1LsrI7FIGGEAlgsEQW8B_ifrN9Bb10SQa",
-    "stUrl": "https://drive.google.com/file/d/1q-RSIaN2lXN6t1FkiK7jI2jxXPdQnAyu/view",
-    "sdsUrl": "https://drive.google.com/file/d/1CqdeiVFMDQha-35l7VuWbLWll_1zJl4p/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1q-RSIaN2lXN6t1FkiK7jI2jxXPdQnAyu",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1CqdeiVFMDQha-35l7VuWbLWll_1zJl4p",
     "techDesc": ""
   },
   {
@@ -29770,8 +29770,8 @@
     "price": 9.048,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1TWMaFpDM6LXrWzSL3IyUFOEFZnTQEKJe",
-    "stUrl": "https://drive.google.com/file/d/1kLP3XnUqIMwCYt2BsnJyGoNM_7-ctkg5/view",
-    "sdsUrl": "https://drive.google.com/file/d/1mJP5YPRZ6riid_ZwausQzDgDyihBWUGv/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1kLP3XnUqIMwCYt2BsnJyGoNM_7-ctkg5",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1mJP5YPRZ6riid_ZwausQzDgDyihBWUGv",
     "techDesc": ""
   },
   {
@@ -29785,8 +29785,8 @@
     "price": 3.4,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1UeSl2lUVrYnnlzCHGyh0JGw61IvjJEMh",
-    "stUrl": "https://drive.google.com/file/d/1ilap43yRvAc2AI1Ewh51XqtQBC9rLI4D/view",
-    "sdsUrl": "https://drive.google.com/file/d/1FqKcll56zbwU1tvzreL98yMuE3C0UuAV/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1ilap43yRvAc2AI1Ewh51XqtQBC9rLI4D",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1FqKcll56zbwU1tvzreL98yMuE3C0UuAV",
     "techDesc": ""
   },
   {
@@ -29800,8 +29800,8 @@
     "price": 3.23,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1PATp1lePmfQFTIex3MICwW9vgdwVqx-6",
-    "stUrl": "https://drive.google.com/file/d/1xeKdJ-gYQVICU4fJF0rlaeGYiUCJVCZr/view",
-    "sdsUrl": "https://drive.google.com/file/d/1RJtrx13BetMVo7je_mbPeXLwonbO4wYJ/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1xeKdJ-gYQVICU4fJF0rlaeGYiUCJVCZr",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1RJtrx13BetMVo7je_mbPeXLwonbO4wYJ",
     "techDesc": ""
   },
   {
@@ -29815,8 +29815,8 @@
     "price": 4.33,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1K8R6HAhP5dH3ZmiPHagYivBHeuScq2-S",
-    "stUrl": "https://drive.google.com/file/d/1-SJ7VCe1UWLM559TZJHY0DDHKAPX6npG/view",
-    "sdsUrl": "https://drive.google.com/file/d/1TfSfbCEfnG4kCGxGVF0xjcVA6NHVnLrT/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1-SJ7VCe1UWLM559TZJHY0DDHKAPX6npG",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1TfSfbCEfnG4kCGxGVF0xjcVA6NHVnLrT",
     "techDesc": ""
   },
   {
@@ -29830,8 +29830,8 @@
     "price": 45.686,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1Ay5V-J6HL-H9SsBoaN5RV_ACilhJDCny",
-    "stUrl": "https://drive.google.com/file/d/1j9ol9D_zj8gcOWgzATts4Kl2L4ifz_J5/view",
-    "sdsUrl": "https://drive.google.com/file/d/1TGwu6FND24VxoanuVb52c5BFfP_1_6K4/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1j9ol9D_zj8gcOWgzATts4Kl2L4ifz_J5",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1TGwu6FND24VxoanuVb52c5BFfP_1_6K4",
     "techDesc": ""
   },
   {
@@ -29845,8 +29845,8 @@
     "price": 3.9,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=1ieYi29Ogp9kQx3zlD4wQs2PSvYnb1Owe",
-    "stUrl": "https://drive.google.com/file/d/1mdeNlxcTt436O4pcDinPG5_H2HvPhJdY/view",
-    "sdsUrl": "https://drive.google.com/file/d/1ZZLuVp69lEQQjNHlaMFkrJdA45PpVG-S/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1mdeNlxcTt436O4pcDinPG5_H2HvPhJdY",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1ZZLuVp69lEQQjNHlaMFkrJdA45PpVG-S",
     "techDesc": ""
   },
   {
@@ -29860,8 +29860,8 @@
     "price": 28.893,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1trkZ4tUSRwzLyE7Hp5zMuWe1vz5i0_HL",
-    "stUrl": "https://drive.google.com/file/d/1NumoAOmT_7JM5OLohSS_EUv3sKWFIlH2/view",
-    "sdsUrl": "https://drive.google.com/file/d/1RocDf0KEAF7xltlVBa-43c3kgcc-DIb_/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1NumoAOmT_7JM5OLohSS_EUv3sKWFIlH2",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1RocDf0KEAF7xltlVBa-43c3kgcc-DIb_",
     "techDesc": ""
   },
   {
@@ -29875,8 +29875,8 @@
     "price": 20.326,
     "unit": "TAN",
     "image": "https://drive.google.com/uc?export=view&id=13FY2zVbr6ys50jaM7yzi1hhtT2qWK5Lk",
-    "stUrl": "https://drive.google.com/file/d/1_kD0URgFyKjIPElvPoGnVw7ul7_kvLlA/view",
-    "sdsUrl": "https://drive.google.com/file/d/1T-vTV7i6YqL_9aevDHuCm0X0LGdTVEgr/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1_kD0URgFyKjIPElvPoGnVw7ul7_kvLlA",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1T-vTV7i6YqL_9aevDHuCm0X0LGdTVEgr",
     "techDesc": ""
   },
   {
@@ -29890,8 +29890,8 @@
     "price": 26.68,
     "unit": "T5",
     "image": "https://drive.google.com/uc?export=view&id=1S6lxD0UXB7_bN-tP_Zy0f5wyc2WeaifI",
-    "stUrl": "https://drive.google.com/file/d/1DSergQaSIf3fW7Hpk7oC_xzwQaUJglA_/view",
-    "sdsUrl": "https://drive.google.com/file/d/1UP1V0XGVjv1I0QkeWA5BQFSF9EsSo4WL/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1DSergQaSIf3fW7Hpk7oC_xzwQaUJglA_",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1UP1V0XGVjv1I0QkeWA5BQFSF9EsSo4WL",
     "techDesc": ""
   },
   {
@@ -29905,8 +29905,8 @@
     "price": 9.098,
     "unit": "PZ",
     "image": "https://drive.google.com/uc?export=view&id=19nr2Gilb_91Ry9y5s6Q82cRvjAVSE074",
-    "stUrl": "https://drive.google.com/file/d/1kFFGkTgQCQJGM1La2TAqmFRVoRJm4pF6/view",
-    "sdsUrl": "https://drive.google.com/file/d/1_aLQmDk2tFNWSXXdtSKtvmf-bQWbBE3D/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1kFFGkTgQCQJGM1La2TAqmFRVoRJm4pF6",
+    "sdsUrl": "https://drive.google.com/uc?export=view&id=1_aLQmDk2tFNWSXXdtSKtvmf-bQWbBE3D",
     "techDesc": ""
   },
   {
@@ -30325,7 +30325,7 @@
     "price": 3.569,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1jCboO6slVOLHUejs4z-eUr0WaN90AT67",
-    "stUrl": "https://drive.google.com/file/d/16jtTYpP6oB0u037utpLWgcXeetn-1Rr9/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=16jtTYpP6oB0u037utpLWgcXeetn-1Rr9",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -30340,7 +30340,7 @@
     "price": 1.1552,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1OLEaNxYOj8o54yGZXFpdOi3lAfVtBASv",
-    "stUrl": "https://drive.google.com/file/d/1NUZIw4UCi-bEjtn0TUNgj5uElYVNrpTm/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1NUZIw4UCi-bEjtn0TUNgj5uElYVNrpTm",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -30355,7 +30355,7 @@
     "price": 1.431,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1suGV3FUKfTONKXlogDWG_plQjJCtyInf",
-    "stUrl": "https://drive.google.com/file/d/1ISTsiQ28b4MJokkM23jXZF0I13zR2P02/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1ISTsiQ28b4MJokkM23jXZF0I13zR2P02",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -30370,7 +30370,7 @@
     "price": 1.9138,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1iTUAmjXJZWLvIsSDb03n9saDgwzKFKAQ",
-    "stUrl": "https://drive.google.com/file/d/15F1voWggx1JaJV__PJZIE_Bjebx8sIk6/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=15F1voWggx1JaJV__PJZIE_Bjebx8sIk6",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -30385,7 +30385,7 @@
     "price": 1.07,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1cGkZira9Z3QMTC5UsduGORoqiGHiHCbw",
-    "stUrl": "https://drive.google.com/file/d/1vK1d6HTtK0gXTIEMBQz2ahtAhnJZwuEH/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1vK1d6HTtK0gXTIEMBQz2ahtAhnJZwuEH",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -30445,7 +30445,7 @@
     "price": 4.1,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=15qwmcgbc_kVSSfcoxKo2vdnimXPAikwa",
-    "stUrl": "https://drive.google.com/file/d/17nQk8xG-mIp5NOzQBNZBP5ko97x8XbnD/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=17nQk8xG-mIp5NOzQBNZBP5ko97x8XbnD",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -30460,7 +30460,7 @@
     "price": 4.1,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1Gx2cO8jU2aQ10BH_HZD5pWhIZmMl9FF6",
-    "stUrl": "https://drive.google.com/file/d/1WdWdB8rTb7EYingp9nk5wnXUdGKFcy5M/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1WdWdB8rTb7EYingp9nk5wnXUdGKFcy5M",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -30475,7 +30475,7 @@
     "price": 7.5862,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1zKdNucqszcYZvNuaa2sNuWNRszUO7Vs9",
-    "stUrl": "https://drive.google.com/file/d/1MMiBbIEDyOlodKtjIeIHzQPk9OSofpZl/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1MMiBbIEDyOlodKtjIeIHzQPk9OSofpZl",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -30490,7 +30490,7 @@
     "price": 5.0172,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1pOaq5cRXS4_A5vouJwmK5ZKiH_b8vxQ4",
-    "stUrl": "https://drive.google.com/file/d/1D1EUuwjJVo6BhEHtzRK-p0meo2onbYXT/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1D1EUuwjJVo6BhEHtzRK-p0meo2onbYXT",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -30520,7 +30520,7 @@
     "price": 9.2241,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1dS_SOeq7tJSu0NMS9o1V30RVJ145nEvj",
-    "stUrl": "https://drive.google.com/file/d/172staeIOZqwBbFb_eLziEwl7XNTYY8tO/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=172staeIOZqwBbFb_eLziEwl7XNTYY8tO",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -30535,7 +30535,7 @@
     "price": 6.0517,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1TdJ0ibD2GhvbrCXYrT8yL5sM1yoZQVcT",
-    "stUrl": "https://drive.google.com/file/d/17c-d_WMC2RDl7AIbWSO8CsH9Kxygly9Q/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=17c-d_WMC2RDl7AIbWSO8CsH9Kxygly9Q",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -30550,7 +30550,7 @@
     "price": 34.155,
     "unit": "CT",
     "image": "https://drive.google.com/uc?export=view&id=1yunliihp_NVDVZTW2ySW6uB9zcodlDXp",
-    "stUrl": "https://drive.google.com/file/d/1a2LEfrP6YkEb9WGxcyvKGtMFh0pGPurf/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1a2LEfrP6YkEb9WGxcyvKGtMFh0pGPurf",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -30565,7 +30565,7 @@
     "price": 6.2069,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1Ud_8vpqfFxCjHIqJzri-PrvXz0xOidGF",
-    "stUrl": "https://drive.google.com/file/d/1oz_PXzDhoj9xvxabYF7El-W0YJzBSd1v/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1oz_PXzDhoj9xvxabYF7El-W0YJzBSd1v",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -30580,7 +30580,7 @@
     "price": 4.47,
     "unit": "CF",
     "image": "https://drive.google.com/uc?export=view&id=1mTrkN696WGSlv--XRxBoP3IxogRVYeGw",
-    "stUrl": "https://drive.google.com/file/d/1aaSQYMxVLptssfzUMyJS31MOMASQFn5n/view",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1aaSQYMxVLptssfzUMyJS31MOMASQFn5n",
     "sdsUrl": "",
     "techDesc": ""
   },
@@ -30849,7 +30849,7 @@
     "purchaseNet": 1.6502,
     "price": 2.84,
     "unit": "CF",
-    "image": "",
+    "image": "https://drive.google.com/uc?export=view&id=1JFnFmA5Kar8Q8fw9RAo2zavXHieITxGo",
     "stUrl": "",
     "sdsUrl": "",
     "techDesc": ""
@@ -30984,8 +30984,8 @@
     "purchaseNet": 0,
     "price": 0,
     "unit": "CF",
-    "image": "",
-    "stUrl": "",
+    "image": "https://drive.google.com/uc?export=view&id=1J-IWTAww3FBegwzSh78PvcpSaTEbDh36",
+    "stUrl": "https://drive.google.com/uc?export=view&id=1sSnIEsmfMsSNqQveSnnOP3zlhPNmz3iO",
     "sdsUrl": "",
     "techDesc": ""
   }
