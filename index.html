@@ -1446,7 +1446,7 @@ function doPost(e) {
         if (row.descrizione_navigazione && row.descrizione_stampa) continue;
         let text = row.descrizione_navigazione;
         if (!text) {
-          const asset = resolveProductAsset(prod, 'st');
+          const asset = findInLocalFolder(prod, 'st') || resolveProductAsset(prod, 'st');
           if (!asset.url || (!asset.file && asset.url.includes('drive.google.com'))) { row.stato = 'scheda non disponibile in locale'; continue; }
           try { text = shorten(cutSection(await readStText(asset, rule.minX), rule), 600); }
           catch { row.stato = 'scheda non leggibile'; continue; }
