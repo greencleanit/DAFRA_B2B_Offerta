@@ -1453,7 +1453,7 @@ function doPost(e) {
           if (!text) { row.stato = 'paragrafo non trovato'; continue; }
           row.descrizione_navigazione = text;
         }
-        if (!row.descrizione_stampa) row.descrizione_stampa = shorten(text, 130);
+        if (!row.descrizione_stampa) row.descrizione_stampa = shorten(text, 200);
         row.stato = 'bozza da controllare';
       }
       descLoaded = true;
@@ -2420,7 +2420,7 @@ ${record.notes ? `<div class="py-1"><div class="font-bold text-slate-700 mb-1">N
  ${escapeHtml(prod.category)}${prod.subCategory ? ' • ' + escapeHtml(prod.subCategory) : ''}
  </div>
  <h3 class="font-extrabold text-slate-900 ${isCompact ? 'text-xs' : 'text-[13px]'} leading-snug mt-0.5 line-clamp-1">${escapeHtml(prod.name)}</h3>
- ${(!isCompact && descText) ? `<p class="text-[10px] text-slate-600 leading-snug mt-0.5 line-clamp-2">${escapeHtml(descText)}</p>` : ''}
+${(perPage === 4 && descText) ? `<p class="text-[10px] text-slate-600 leading-snug mt-0.5 line-clamp-3">${escapeHtml(descText)}</p>` : ''}
  </div>
 
  <div class="pt-1.5 mt-1 border-t border-slate-200 flex items-end justify-between gap-2">
